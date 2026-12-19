@@ -20,7 +20,7 @@
 <style>
 :root{--accent:#3b5bab;--accent-dark:#1e3166;--ink:#16202a;--muted:#5b6672;--line:#e3e7eb;--bg:#f6f7f8}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:76px}
+html{scroll-padding-top:76px;scroll-padding-bottom:96px}
 body{font-family:"Work Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;color:var(--ink);background:#fff;line-height:1.5;padding-bottom:76px}
 a{color:inherit}
 .sample{position:sticky;top:0;z-index:20;background:#16202a;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
@@ -63,9 +63,15 @@ textarea{min-height:96px}
 form button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:14px;background:var(--accent-dark);color:#fff}
 .formnote{font-size:13px;color:var(--muted);min-height:18px}
 footer{padding:26px 20px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
-.callbar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.06)}
-.callbar a{display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;background:var(--accent-dark);color:#fff;font-weight:800;font-size:18px;border-radius:12px;padding:13px}
+.callbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.06)}
+.callbar a{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;background:var(--accent-dark);color:#fff;font-weight:800;font-size:18px;border-radius:12px;padding:13px}
 .callbar svg{width:20px;height:20px}
+.callbar a.alt{flex:0 0 36%;background:#fff;color:var(--accent-dark);border:2px solid var(--accent-dark);padding:11px}
+a.brand{display:block;padding:4px 0;text-decoration:none;color:inherit}
+.card{position:relative}
+.card h3 a{display:flex;align-items:center;min-height:44px;margin:-12px 0;text-decoration:none;color:inherit}
+.card h3 a:before{content:"";position:absolute;inset:0;border-radius:14px}
+.card h3 a:after{content:" \2192";color:var(--accent-dark)}
 @media (min-width:760px){
  body{padding-bottom:0}
  .callbar{display:none}
@@ -85,6 +91,8 @@ footer{padding:26px 20px;color:var(--muted);font-size:13px;text-align:center;bor
 .also{margin-top:22px;font-weight:600;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:10px}
 .chips li{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:14px}
+.chips.links li{padding:0}
+.chips.links a{display:block;padding:12px 15px;text-decoration:none;color:var(--accent-dark);font-weight:600}
 .promise{border-left:4px solid var(--accent);background:var(--bg);padding:18px 20px;border-radius:10px;margin-top:26px}
 .promise h3{font-size:19px;margin-bottom:4px}
 .about p+p{margin-top:12px}
@@ -135,7 +143,7 @@ h1,h2,h3,.brand{font-family:"Barlow Condensed","Work Sans",sans-serif;letter-spa
  </div>
 </div>
 
-<section>
+<section id="services">
  <div class="wrap">
   <h2>What we do</h2>
   <p class="lead">The jobs we get called for most.</p>
