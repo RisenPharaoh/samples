@@ -73,6 +73,7 @@ footer{padding:26px 20px;color:var(--muted);font-size:13px;text-align:center;bor
  .hero h1{font-size:46px}
  .grid{grid-template-columns:repeat(2,1fr)}
  .contact-grid{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:repeat(3,1fr)}
 }
 .trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:15px;font-weight:600}
 .trust li{display:flex;align-items:center;gap:9px}
@@ -90,6 +91,22 @@ footer{padding:26px 20px;color:var(--muted);font-size:13px;text-align:center;bor
 .work{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .work img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 .work div{aspect-ratio:4/3;border:2px dashed #c9d0d6;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13px;padding:8px}
+.steps{list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:16px 18px 16px 66px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.steps li:before{content:counter(s);position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--accent-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.steps h3{font-size:17px;margin-bottom:2px}
+.steps p{color:var(--muted);font-size:15px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";margin-left:auto;font-size:24px;line-height:1;color:var(--accent-dark)}
+.faq details[open] summary:after{content:"\2013"}
+.faq details p{color:var(--muted);padding:0 0 16px;max-width:640px}
+.offer{margin-top:18px;font-size:15px}
+.offer a{display:inline-block;padding:12px 0;font-weight:700;color:var(--accent-dark)}
+.ends{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.price{font-size:22px;font-weight:800;color:var(--accent-dark);margin:6px 0}
 .hero.has-img{background-image:linear-gradient(100deg,color-mix(in srgb,var(--accent-dark) 92%,transparent) 0%,color-mix(in srgb,var(--accent-dark) 78%,transparent) 55%,color-mix(in srgb,var(--accent-dark) 55%,transparent) 100%),var(--hero-img);background-size:cover;background-position:center}
 h1,h2,h3,.brand{font-family:"Barlow Condensed","Work Sans",sans-serif;letter-spacing:.2px}
 @media (prefers-reduced-motion:no-preference){
@@ -132,6 +149,17 @@ h1,h2,h3,.brand{font-family:"Barlow Condensed","Work Sans",sans-serif;letter-spa
   </div>
  </div>
 </section>
+<section>
+ <div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+   <li><h3>Call or schedule</h3><p>Tell us what&#x27;s going on with your heating or cooling.</p></li>
+   <li><h3>Free estimate on new equipment</h3><p>If a replacement makes sense, the estimate is free.</p></li>
+   <li><h3>Repair, tune-up or install</h3><p>Your system gets fixed, checked or replaced by our local team.</p></li>
+  </ol>
+ </div>
+</section>
+
 <section class="alt about">
  <div class="wrap">
   <h2>Your local heating and cooling team</h2>
@@ -154,6 +182,15 @@ h1,h2,h3,.brand{font-family:"Barlow Condensed","Work Sans",sans-serif;letter-spa
   <h2>What customers say</h2>
   <p class="lead">Your best Google reviews show up here.</p>
   <div class="review">Review spot: we pull in your real reviews once the site is live.</div>
+ </div>
+</section>
+<section class="faq">
+ <div class="wrap">
+  <h2>Common questions</h2>
+  <details><summary>Are estimates free?</summary><p>Yes, estimates on new equipment are free.</p></details>
+  <details><summary>Do you do emergency heating repairs?</summary><p>Yes, for homes and businesses around Lititz.</p></details>
+  <details><summary>What brands do you install?</summary><p>Armstrong Air heating and cooling, Mitsubishi ductless mini-splits, and NTI and Williamson boilers.</p></details>
+  <details><summary>Do you service ductless mini-splits?</summary><p>Yes: repairs, maintenance and new installs.</p></details>
  </div>
 </section>
 <section class="alt" id="contact">
