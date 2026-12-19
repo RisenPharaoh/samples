@@ -115,6 +115,20 @@ a.brand{display:block;padding:4px 0;text-decoration:none;color:inherit}
 .offer a{display:inline-block;padding:12px 0;font-weight:700;color:var(--accent-dark)}
 .ends{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 .price{font-size:22px;font-weight:800;color:var(--accent-dark);margin:6px 0}
+.brand.logo{display:flex;align-items:center;min-width:0;flex:0 1 auto}
+.brand.logo svg{display:block;height:46px;width:auto;max-width:100%}
+.versions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.versions a{min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);border:1px solid #cfd6dc;background:#fff}
+.versions a[aria-current]{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.work img{display:block}
+.work img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.grid.rates{grid-template-columns:repeat(2,1fr)}
+a.card.rate{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+.stars{font-size:30px;font-weight:800;color:var(--accent-dark);line-height:1}
+.stars:after{content:" \2605";font-size:22px;color:#c98a00}
+.quote{font-size:19px;line-height:1.45;margin:0 0 20px;padding-left:16px;border-left:4px solid var(--accent);max-width:640px}
+.quote cite{display:block;font-size:14px;font-style:normal;color:var(--muted);margin-top:4px}
+.quote cite a{display:inline-block;padding:12px 0;color:var(--accent-dark);font-weight:600}
 .hero.has-img{background-image:linear-gradient(100deg,color-mix(in srgb,var(--accent-dark) 92%,transparent) 0%,color-mix(in srgb,var(--accent-dark) 78%,transparent) 55%,color-mix(in srgb,var(--accent-dark) 55%,transparent) 100%),var(--hero-img);background-size:cover;background-position:center}
 h1,h2,h3,.brand{font-family:"Barlow Condensed","Work Sans",sans-serif;letter-spacing:.2px}
 @media (prefers-reduced-motion:no-preference){
@@ -130,6 +144,7 @@ h1,h2,h3,.brand{font-family:"Barlow Condensed","Work Sans",sans-serif;letter-spa
  <div class="brand">Zimco Plumbing<small>Manheim, PA</small></div>
  <a class="hcall" href="tel:+17177683276">(717) 768-3276</a>
 </header>
+<nav class="versions" aria-label="Sample versions"><a href="./" aria-current="page">Clean design</a><a href="v2/">Your photos &amp; logo</a></nav>
 <main>
 <div class="hero has-img" style="--hero-img:url('hero.webp')">
  <div class="wrap">
