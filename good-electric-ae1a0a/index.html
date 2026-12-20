@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef2f6">
+<meta name="robots" content="noindex, nofollow">
+<title>Good Electric | Electrical in Manheim, PA (sample design)</title>
+<meta name="description" content="A sample website design for Good Electric in Manheim, PA, made by Bishouy. Not the official website.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Good Electric: sample website design">
+<meta property="og:description" content="A sample website design for Good Electric in Manheim, PA, made by Bishouy. Not the official website.">
+<meta property="og:url" content="https://risenpharaoh.github.io/samples/good-electric-ae1a0a/">
+<meta property="og:image" content="https://risenpharaoh.github.io/samples/good-electric-ae1a0a/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231f3209'/%3E%3Cpath%20d='M32%2013%2011%2031h6v20h30V31h6z'%20fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="hero.webp" fetchpriority="high">
+<style>
+@font-face{font-family:"Archivo";src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("LiberationSans");font-weight:100 599;size-adjust:98.4%;ascent-override:89.2%;descent-override:21.3%;line-gap-override:0%}
+@font-face{font-family:"Archivo Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:600 749;size-adjust:97.7%;ascent-override:89.9%;descent-override:21.5%;line-gap-override:0%}
+@font-face{font-family:"Archivo Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:750 900;size-adjust:115.5%;ascent-override:76.0%;descent-override:18.2%;line-gap-override:0%}
+/* The Clean look: the business name set like the lettering on its work truck, with the trade's two
+   livery stripes (hot and cold for plumbing and HVAC). That lockup is the one bold thing on the page;
+   everything after it stays quiet. The other looks (looks/*.css) are added after these rules and
+   override them. See DESIGN_RULES.md. */
+:root{--ink:#1f3209;--ink-deep:#172607;--s1:#f2b100;--s1-ink:#9a6c00;--s1-light:#ffd25a;--s2:#1c2430;--s2-foot:#ffffff;--cta:#f2b100;--cta-ink:#1c2430;--cta-hover:#dba000;--focus:62% 50%;--steel:#4b5563;--line:#d8dee6;--mist:#eef2f6;--pad:clamp(20px,5vw,48px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px;scroll-padding-bottom:96px}
+.num-tab{font-variant-numeric:tabular-nums}
+body{margin:0;font-family:"Archivo","Archivo Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;font-stretch:100%;font-weight:420;font-size:17px;line-height:1.55;color:var(--ink);background:#fff;font-synthesis:none}
+a{color:inherit;text-underline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+svg{flex:none}
+p,li,blockquote,summary{text-wrap:pretty}
+h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+:focus-visible{outline:3px solid var(--s2);outline-offset:3px}
+::selection{background:var(--ink);color:#fff}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* sample notice (required on every sample) */
+.sample{background:var(--mist);color:var(--steel);font-size:13px;line-height:1.4;padding:8px var(--pad);text-align:center}
+.sample p{margin:0 auto;max-width:31em}
+.sample a{color:var(--ink);font-weight:650;white-space:nowrap}
+/* a finished site to look at: words and a link beside a phone-sized picture of it */
+.show{display:grid;gap:28px;align-items:center}
+.show-copy p{margin:0 0 20px}
+.show-links{display:flex;flex-wrap:wrap;gap:12px}
+.show-shot{margin:0;justify-self:center;width:min(100%,300px)}
+.show-shot img{display:block;width:100%;height:auto;border:10px solid var(--ink-deep);border-radius:34px;background:var(--mist)}
+.versions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:6px}
+.versions span{margin-right:4px}
+.versions a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;text-decoration:none;font-weight:600;color:var(--ink);border:1px solid #c3ccd8;background:#fff}
+.versions a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* desktop top bar: shows once the hero's buttons scroll away, like the phone call bar */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:6;background:#fff;border-bottom:1px solid var(--line);transform:translateY(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+.topbar:not([hidden]){transform:none;visibility:visible;transition:transform .25s ease,visibility 0s}
+.topbar[hidden]{display:block}
+.topbar .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.tb-name{display:inline-flex;align-items:baseline;gap:.55em;min-height:44px;align-self:center;padding-top:12px;text-decoration:none;white-space:nowrap;font-stretch:125%;font-weight:860;text-transform:uppercase;font-size:19px;line-height:1;color:var(--ink)}
+.tb-name small{font-size:.62em}
+.tb-links{display:none;list-style:none;margin:0 0 0 auto;padding:0;gap:2px}
+.tb-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;font-weight:600;font-size:16px;color:var(--ink)}
+.tb-links a:hover{text-decoration:underline}
+.tb-phone{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;text-decoration:none;white-space:nowrap;font-stretch:112%;font-weight:800;font-size:20px;color:var(--ink)}
+.tb-links + .tb-phone{margin-left:10px}
+.topbar .btn{flex:none;white-space:nowrap;min-height:46px;padding:0 18px;font-size:16px}
+
+/* the truck door */
+.door{padding:28px 0 0;overflow:hidden}
+.lockup{container-type:inline-size}
+.mark{margin:0;font-stretch:125%;font-weight:860;text-transform:uppercase;line-height:.86;letter-spacing:0;color:var(--ink)}
+.mark span{display:block;white-space:nowrap}
+.mark .t{margin-top:.14em}
+.mark .n{font-size:min(22.13vw,128px);font-size:24.59cqi}
+.mark .t{font-size:min(13.37vw,77px);font-size:14.85cqi}
+.stripes{display:grid;gap:6px;margin:18px calc(-1 * var(--pad)) 0 0}
+.stripes span{display:block;height:11px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
+.stripes span:first-child{background:var(--s1)}
+.stripes span:last-child{background:var(--s2);margin-left:14px}
+.what{margin:20px 0 0;font-size:19px;line-height:1.45;color:var(--steel);max-width:36ch}
+.what strong{color:var(--ink);font-weight:650}
+.rating{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;text-decoration:none;color:var(--ink);font-size:16px}
+.rating b{font-weight:750}
+.stars{width:100px;height:20px}
+.bigphone{display:inline-block;white-space:nowrap;margin-top:10px;padding:4px 0;font-stretch:112%;font-weight:800;font-size:clamp(34px,10vw,52px);line-height:1;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:6px;border:2px solid transparent;font:inherit;font-weight:650;font-size:17px;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn .icon{width:20px;height:20px}
+.btn-go{background:var(--cta);color:var(--cta-ink)}
+.btn-go:hover{background:var(--cta-hover)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:#fff}
+.btn-line:hover{background:var(--mist)}
+.actions .more{display:inline-flex;align-items:center;min-height:52px;padding:0 4px;font-weight:650;color:var(--ink)}
+.proof{padding-top:2px}
+.trust{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;font-weight:560;color:var(--ink)}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust .icon{width:18px;height:18px;color:var(--s2);stroke-width:2.6}
+.emerg{display:flex;gap:10px;align-items:flex-start;margin:20px 0 0;max-width:46ch;font-size:16px;color:var(--steel)}
+.emerg .icon{color:var(--s1-ink);margin-top:1px}
+.emerg strong{color:var(--ink)}
+.door .photo{margin:28px calc(-1 * var(--pad)) 0;aspect-ratio:4/3;overflow:hidden;background:var(--mist)}
+.door .photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
+
+/* service pages on client sites */
+.slim{padding-top:20px}
+.home{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-stretch:125%;font-weight:860;text-transform:uppercase;font-size:20px;color:var(--ink)}
+.page-title{margin:18px 0 0;font-stretch:112%;font-weight:800;font-size:clamp(32px,8vw,52px);line-height:1.05;letter-spacing:-.01em}
+.slim .stripes{margin-top:16px}
+
+/* sections */
+section{padding:56px 0}
+section.mist{background:var(--mist)}
+h2{margin:0 0 8px;font-stretch:112%;font-weight:780;font-size:clamp(27px,6.6vw,38px);line-height:1.1;letter-spacing:-.01em}
+h3{margin:0;font-stretch:108%;font-weight:700;font-size:19px;line-height:1.25}
+.lead{margin:0 0 24px;color:var(--steel);max-width:52ch}
+.fix{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.fix li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.fix .icon{width:30px;height:30px;color:var(--s2);margin-top:1px}
+.fix li:nth-child(odd) .icon{color:var(--s1-ink)}
+.fix p{margin:3px 0 0;color:var(--steel)}
+.fix a{display:block;padding:10px 0;margin:-10px 0;text-decoration:none}
+.fix a:hover h3{text-decoration:underline}
+.also{margin:28px 0 0}
+.also h3{font-size:17px;margin-bottom:10px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 18px;color:var(--steel)}
+.ticks li{display:flex;gap:8px;align-items:flex-start}
+.ticks .icon{width:18px;height:18px;color:var(--s2);stroke-width:2.6;margin-top:3px}
+.panel{background:var(--mist);border-radius:8px;padding:22px;margin-top:28px;max-width:640px}
+.panel p{margin:6px 0 0;color:var(--steel)}
+.panel .price{font-stretch:112%;font-weight:800;font-size:26px;color:var(--ink);margin:6px 0 0}
+.panel a{display:inline-block;margin-top:8px;padding:10px 0;font-weight:650}
+section.mist .panel{background:#fff}
+.offer{margin:22px 0 0;color:var(--steel)}
+.offer strong{color:var(--ink)}
+.offer a{display:inline-block;padding:10px 0;font-weight:650;color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;align-content:start}
+.steps .no{font-stretch:125%;font-weight:860;font-size:40px;line-height:1;color:var(--s1-ink)}
+.steps p{margin:4px 0 0;color:var(--steel)}
+.story p{max-width:58ch;margin:0 0 14px;font-size:18px}
+.story .ticks{grid-template-columns:1fr;margin-top:18px;color:var(--ink);max-width:58ch}
+.specials{display:grid;gap:14px}
+.specials .panel{margin:0}
+.ends{display:block;margin-top:6px;font-size:14px;color:var(--steel)}
+/* prices: name, price and what it includes, ruled like a price sheet */
+.prices{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.prices li{display:grid;gap:2px;padding:18px 0;border-bottom:1px solid var(--line)}
+.prices .amt{margin:0;font-stretch:112%;font-weight:800;font-size:21px;line-height:1.25;color:var(--ink)}
+.prices p{margin:0;color:var(--steel);max-width:58ch}
+.prices-note{margin:18px 0 0;color:var(--steel);max-width:58ch}
+/* places to stay: the rooms as a ruled list, what's nearby with how far, and plain notes */
+.rooms .bedline{color:var(--ink);font-weight:600}
+.near small{font-weight:420;font-size:16px;color:#dfe5ee;margin-left:6px}
+.notes{margin:0;padding:0 0 0 22px;max-width:58ch;color:var(--steel)}
+.notes li{margin:0 0 10px}
+.stay .book{margin:24px 0 0}
+.stay .panel .ticks{grid-template-columns:1fr;margin-top:10px}
+.local{background:var(--ink);color:#fff}
+.local h2{color:#fff}
+.local p{margin:0;color:#dfe5ee;max-width:48ch}
+.towns{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600;font-size:18px}
+.towns a{display:inline-block;padding:10px 0}
+.addr{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:18px;font-weight:560;color:#fff;max-width:none}
+.addr .icon{width:26px;height:26px;color:var(--s1-light)}
+.quote{margin:0 0 30px;max-width:30ch;font-stretch:108%;font-weight:600;font-size:clamp(24px,5.6vw,32px);line-height:1.3}
+.quote cite{display:block;margin-top:10px;font-style:normal;font-stretch:100%;font-weight:450;font-size:15px;color:var(--steel)}
+.rates{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 40px}
+.rates a{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:12px;text-decoration:none;min-height:44px}
+.rates .num{grid-row:span 2;font-stretch:112%;font-weight:800;font-size:44px;line-height:1}
+.rates .stars{width:90px;height:18px}
+.rates small{font-size:15px;color:var(--steel)}
+.rates small b{color:var(--ink);font-weight:650}
+.fine{margin:20px 0 0;font-size:14px;color:var(--steel)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;gap:12px;font-weight:650;font-size:18px;padding:6px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";margin-left:auto;font-size:28px;line-height:1;font-weight:400;color:var(--s1-ink)}
+.faq details[open] summary:after{content:"\2013"}
+.faq details p{margin:0;padding:0 0 18px;color:var(--steel);max-width:58ch}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.work img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.contact .bigphone{margin-top:0}
+.contact .info p{margin:10px 0 0}
+.contact .info a{display:inline-block;padding:8px 0}
+form{display:grid;gap:8px;max-width:520px;margin-top:26px}
+label{font-weight:600;font-size:15px;margin-top:6px}
+input,textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid #b4bfcc;border-radius:6px;color:var(--ink);background:#fff}
+textarea{min-height:110px;resize:vertical}
+form .btn{justify-self:start;margin-top:10px}
+.note{margin:0;min-height:1.4em;font-size:15px;color:var(--steel)}
+
+/* footer */
+footer{background:var(--ink-deep);color:#cdd5e1;padding:44px 0 120px;font-size:15px}
+footer .mini{font-stretch:125%;font-weight:860;text-transform:uppercase;color:#fff;font-size:24px;line-height:.95}
+footer .mini span{display:block}
+footer .mini .t{font-size:.6em;margin-top:.3em}
+footer .mini small{display:block;margin-top:8px;font-stretch:100%;font-weight:600;font-size:14px;text-transform:none;color:#cdd5e1}
+footer .stripes{margin:14px 0 18px;max-width:220px}
+footer .stripes span{height:6px}
+footer .stripes span:last-child{background:var(--s2-foot)}
+footer p{margin:0 0 6px}
+footer a{display:inline-block;padding:6px 0}
+footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
+
+/* call bar: phones only, once the buttons at the top have scrolled away */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);transition:transform .25s ease,visibility 0s}
+.callbar[hidden]{display:flex;transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+.callbar .btn{flex:1;min-height:54px;font-size:18px}
+.callbar .btn-line{flex:0 0 36%}
+
+@media (min-width:900px){
+ html{scroll-padding-top:92px}
+ .door{padding-top:48px}
+ .door .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:56px;align-items:stretch}
+ .door .copy{grid-column:1;grid-row:1;padding-bottom:44px}
+ .door .photo{grid-column:2;grid-row:1;align-self:stretch;margin:0 0 44px;aspect-ratio:auto;min-height:500px;height:auto}
+ .proof{grid-column:1 / -1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 36px;padding:24px 0 30px;border-top:1px solid var(--line)}
+ .proof .trust,.proof .emerg{margin:0}
+ .proof .emerg{max-width:42ch}
+ .slim .copy{padding-bottom:40px}
+ .stripes{margin-right:-56px}
+ section{padding:80px 0}
+ .fix{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+ .fix li:nth-child(2){border-top:0}
+ .steps{grid-template-columns:repeat(3,1fr);gap:40px}
+ .steps li{grid-template-columns:1fr}
+.show{grid-template-columns:minmax(0,1fr) 300px;gap:64px}
+.prices li{grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:baseline}
+.prices .amt{grid-column:2;grid-row:1;text-align:right}
+.prices li p:not(.amt){grid-column:1}
+.door.bare .wrap{grid-template-columns:minmax(0,1fr)}
+.door.bare .copy{max-width:660px}
+.stay.look-bold .door.bare .copy{max-width:520px}
+ .story .wrap,.local .wrap,.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+ .story .ticks{margin-top:0}
+ .local .wrap{align-items:center}
+ .work{grid-template-columns:repeat(3,1fr)}
+ .callbar,.callbar[hidden]{display:none}
+ .reviews .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 64px;align-items:center}
+ .reviews .quote{margin-bottom:0}
+ .faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:24px 64px;align-items:start}
+ footer{padding-bottom:48px}
+ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:24px 56px;align-items:start}
+ footer .fine{margin-top:0}
+}
+/* phones: one trust line per row, since lines that only just fit side by side jump to a new row when the font loads */
+@media (max-width:899px){.topbar{display:none!important}.trust{flex-direction:column}}
+@media (min-width:1180px){.tb-links{display:flex}}
+@media (prefers-reduced-motion:reduce){.topbar,.callbar,.callbar[hidden],.topbar:not([hidden]){transition:none}}
+@media (prefers-reduced-motion:no-preference){
+ .door .stripes span{animation:draw .7s cubic-bezier(.2,.8,.2,1) both}
+ .door .stripes span:last-child{animation-delay:.08s}
+ @keyframes draw{from{transform:translateX(40%);opacity:0}to{transform:none;opacity:1}}
+}
+</style>
+</head>
+<body class="look-clean">
+<aside class="sample" aria-label="Sample notice">Sample design by Bishouy, not the official website of Good Electric.<nav class="versions" aria-label="Design options"><span>Try a look:</span><a href="./" aria-current="page">Clean</a><a href="classic/">Classic</a><a href="bold/">Bold</a></nav></aside>
+<nav class="topbar" aria-label="Quick links" hidden>
+ <div class="wrap">
+  <a class="tb-name" href="#top">Good <small>Electric</small></a>
+  <ul class="tb-links"><li data-keep="5"><a href="#services">Services</a></li><li data-keep="3"><a href="#contact">Contact</a></li></ul>
+  <a class="tb-phone num-tab" href="tel:+17176645220">(717) 664-5220</a>
+  <a class="btn btn-go" href="tel:+17176645220"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call now</a>
+ </div>
+</nav>
+<header class="door" id="top">
+ <div class="wrap">
+  <div class="copy">
+   <div class="lockup"><h1 class="mark"><span class="n">Good</span><span class="t">Electric</span></h1></div>
+   <div class="stripes" aria-hidden="true"><span></span><span></span></div>
+   <p class="what"><strong>Electrician in Manheim.</strong> A panel that needs upgrading, new wiring or a breaker that keeps tripping: call a local electrician for a straight answer.</p>
+   <a class="bigphone" href="tel:+17176645220">(717) 664-5220</a>
+   <div class="actions"><a class="btn btn-go" href="tel:+17176645220"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call now</a><a class="btn btn-line" href="#contact">Request service</a></div>
+  </div>
+  <figure class="photo"><img src="hero.webp" alt="An open breaker panel with neatly run wiring" width="1536" height="1024" fetchpriority="high"></figure>
+ </div>
+</header>
+<main>
+<section class="plain" id="services">
+ <div class="wrap">
+  <h2>What we do</h2>
+  <p class="lead">The jobs we get called for most.</p>
+  <ul class="fix">
+   <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></svg><div><h3>Service upgrades</h3><p>Panel and service upgrades for today&#x27;s power needs.</p></div></li>
+   <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054"/> <path d="M4 20l3.5 -3.5"/> <path d="M15 4l-3.5 3.5"/> <path d="M20 9l-3.5 3.5"/></svg><div><h3>Wiring</h3><p>New wiring and rewiring for homes and additions.</p></div></li>
+   <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7h1a2 2 0 0 1 2 2v.5a.5 .5 0 0 0 .5 .5a.5 .5 0 0 1 .5 .5v3a.5 .5 0 0 1 -.5 .5a.5 .5 0 0 0 -.5 .5v.5a2 2 0 0 1 -2 2h-2"/> <path d="M8 7h-2a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h1"/> <path d="M12 8l-2 4h3l-2 4"/></svg><div><h3>Generator hookups</h3><p>Backup power wired in safely.</p></div></li>
+   <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></svg><div><h3>Lighting</h3><p>Lighting upgrades, inside and out.</p></div></li>
+  </ul>
+ </div>
+</section>
+<section class="local" id="areas">
+ <div class="wrap">
+  <div>
+   <h2>Local to Manheim</h2>
+   <p>Electrical work in Manheim and the towns around it.</p>
+  </div>
+
+ </div>
+</section>
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div class="info">
+   <h2>Request service</h2>
+   <p class="lead">Call for the fastest answer, or leave your number and say what&#x27;s going on.</p>
+   <a class="bigphone" href="tel:+17176645220">(717) 664-5220</a>
+   <p>Serving Manheim and the surrounding area</p>
+  </div>
+  <form onsubmit="event.preventDefault();this.querySelector('.note').textContent=this.dataset.note" data-note="This is a sample, so the form isn't connected yet. Call (717) 664-5220 instead.">
+   <label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name">
+   <label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel">
+   <label for="f-msg">What do you need help with?</label><textarea id="f-msg" name="message"></textarea>
+   <button class="btn btn-go" type="submit">Get a call back</button>
+   <p class="note" role="status"></p>
+  </form>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="f-name">
+   <div class="mini"><span>Good</span><span class="t">Electric</span><small>Manheim, Pennsylvania</small></div>
+   <div class="stripes" aria-hidden="true"><span></span><span></span></div>
+  </div>
+  <div class="f-reach">
+   <p><a href="tel:+17176645220">(717) 664-5220</a></p>
+  </div>
+  <p class="fine">Sample design by Bishouy for Good Electric, Manheim, Pennsylvania. This page shows what a website could look like. It is not Good Electric's official website. The lettering and colors are a concept made for this sample. The photo is a stand-in, not Good Electric's work.</p>
+ </div>
+</footer>
+<aside class="callbar" aria-label="Call"><a class="btn btn-go" href="tel:+17176645220"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call (717) 664-5220</a></aside>
+<script>
+// The phone call bar (bottom) and the desktop top bar show up once the buttons at the top have scrolled out of view.
+(function(){var bars=document.querySelectorAll('.callbar,.topbar'),top=document.querySelector('.actions');
+if(!bars.length||!top||!('IntersectionObserver' in window))return;
+function set(h){for(var i=0;i<bars.length;i++)bars[i].hidden=h}set(true);
+new IntersectionObserver(function(e){set(e[0].isIntersecting)}).observe(top);})();
+// Top bar links that don't fit next to the name, phone and buttons step aside, the least needed first.
+(function(){var ul=document.querySelector('.tb-links');if(!ul)return;var wrap=ul.parentNode;
+var items=[].slice.call(ul.children).sort(function(a,b){return a.getAttribute('data-keep')-b.getAttribute('data-keep')});
+function fit(){items.forEach(function(li){li.hidden=false});
+for(var i=0;i<items.length&&wrap.scrollWidth>wrap.clientWidth+1;i++)items[i].hidden=true}
+fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);})();
+</script>
+</body>
+</html>
