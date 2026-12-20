@@ -250,6 +250,8 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 .tb-name{font-family:"Big Shoulders Display","Big Shoulders Fallback",Impact,sans-serif;font-stretch:100%;font-weight:900;font-size:27px;color:#fff}
 .tb-name small{font-weight:800}
 .tb-links a,.tb-phone{color:#fff}
+.topbar .btn-line{background:transparent;border-color:rgba(255,255,255,.85);color:#fff}
+.topbar .btn-line:hover{background:rgba(255,255,255,.12)}
 .tb-phone{font-family:"Big Shoulders Display","Big Shoulders Fallback",Impact,sans-serif;font-stretch:100%;font-weight:900;font-size:28px}
 
 /* sections */
@@ -285,7 +287,7 @@ footer .stripes{display:none}
 <nav class="topbar" aria-label="Quick links" hidden>
  <div class="wrap">
   <a class="tb-name" href="#top">Joe DiBart <small>Plumbing &amp; Heating</small></a>
-  <ul class="tb-links"><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul class="tb-links"><li data-keep="5"><a href="#services">Services</a></li><li data-keep="2"><a href="#about">About</a></li><li data-keep="4"><a href="#reviews">Reviews</a></li><li data-keep="1"><a href="#faq">Questions</a></li><li data-keep="3"><a href="#contact">Contact</a></li></ul>
   <a class="tb-phone num-tab" href="tel:+17173610096">(717) 361-0096</a>
   <a class="btn btn-go" href="tel:+17173610096"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call now</a>
  </div>
@@ -418,6 +420,12 @@ footer .stripes{display:none}
 if(!bars.length||!top||!('IntersectionObserver' in window))return;
 function set(h){for(var i=0;i<bars.length;i++)bars[i].hidden=h}set(true);
 new IntersectionObserver(function(e){set(e[0].isIntersecting)}).observe(top);})();
+// Top bar links that don't fit next to the name, phone and buttons step aside, the least needed first.
+(function(){var ul=document.querySelector('.tb-links');if(!ul)return;var wrap=ul.parentNode;
+var items=[].slice.call(ul.children).sort(function(a,b){return a.getAttribute('data-keep')-b.getAttribute('data-keep')});
+function fit(){items.forEach(function(li){li.hidden=false});
+for(var i=0;i<items.length&&wrap.scrollWidth>wrap.clientWidth+1;i++)items[i].hidden=true}
+fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);})();
 </script>
 </body>
 </html>
