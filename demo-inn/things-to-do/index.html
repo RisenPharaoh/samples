@@ -182,6 +182,44 @@ section.mist .panel{background:#fff}
 .book-all a{display:inline-block;padding:10px 0;font-weight:600}
 @media (min-width:600px){.dates .who,.dates .btn{grid-column:auto}.dates .btn{margin-top:0}}
 @media (min-width:900px){.dates{grid-template-columns:1fr 1fr 120px auto}}
+/* the same boxes as one calendar (calendar.js): a field that shows the stay, and the calendar in a dialog */
+.dates .f[hidden]{display:none}
+.dates .when{grid-column:1 / -1}
+.dates .lab{font-weight:600;font-size:15px}
+.dates .pick{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;width:100%;min-height:52px;padding:8px 14px;border:1.5px solid #b4bfcc;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:17px;text-align:left;cursor:pointer}
+.dates .pick .ph{color:var(--steel)}
+.dates .pick .n{margin-left:auto;padding-left:8px;font-size:15px;color:var(--steel)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (min-width:900px){.dates .when{grid-column:span 2}}
+html:has(dialog.cal[open]){overflow:hidden}
+dialog.cal{padding:0;border:0;border-radius:14px;width:min(720px,calc(100% - 32px));max-height:calc(100% - 32px);color:var(--ink);background:#fff;box-shadow:0 20px 60px rgba(15,23,32,.3)}
+dialog.cal::backdrop{background:rgba(15,23,32,.55)}
+.cal .in{padding:16px 18px 18px}
+.cal-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cal-top h3{margin:0;font-size:20px}
+.cal .x{display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+.cal .x .icon{width:22px;height:22px}
+.cal-sum{margin:2px 0 10px;min-height:3em;font-size:15px;line-height:1.5;color:var(--steel)}
+.cal calendar-range{display:block}
+.cal calendar-range::part(header){display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.cal calendar-range::part(button){display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.cal calendar-range::part(disabled){opacity:.35;cursor:default}
+.cal calendar-range::part(heading){font-weight:700;font-size:17px}
+.cal .cal-months{display:grid;justify-content:center;gap:12px 36px}
+.cal calendar-month{--color-accent:var(--pick,var(--cta));--color-text-on-accent:var(--pick-ink,var(--cta-ink))}
+.cal calendar-month[hidden]{display:none}
+.cal calendar-month::part(heading){font-weight:700}
+.cal calendar-month::part(th){width:44px;height:32px;font-size:13px;font-weight:600;color:var(--steel)}
+.cal calendar-month::part(button){width:44px;height:44px;font-size:16px;border-radius:999px}
+.cal calendar-month::part(today){font-weight:800;text-decoration:underline}
+.cal calendar-month::part(range-inner){border-radius:0;background:var(--mist);background:color-mix(in srgb,var(--pick,var(--cta)) 24%,#fff);color:var(--ink)}
+.cal calendar-month::part(range-start){border-radius:999px 0 0 999px}
+.cal calendar-month::part(range-end){border-radius:0 999px 999px 0}
+.cal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.cal .clear{padding:12px 2px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.cal .done:disabled{opacity:.45;cursor:default}
+@media (min-width:700px){.cal .cal-months{grid-template-columns:auto auto}}
+@media (max-width:699px){.cal calendar-month::part(heading){display:none}dialog.cal{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:94%}.cal .in{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}}
 @media (min-width:900px){.rooms .feats{grid-column:1}.rooms li.ph{grid-template-columns:220px minmax(0,1fr) auto}.rooms li.ph img{grid-column:1;grid-row:1 / span 6;margin:0}.rooms li.ph h3,.rooms li.ph p:not(.amt),.rooms li.ph .feats{grid-column:2}.rooms li.ph .amt{grid-column:3}}
 .local{background:var(--ink);color:#fff}
 .local h2{color:#fff}
@@ -302,6 +340,7 @@ body{font-family:"Bitter","Bitter Fallback",Georgia,serif;font-weight:400}
 .btn{font-weight:700}
 .btn-go{background:var(--brass);color:var(--ink)}
 .btn-go:hover{background:#e9c26f}
+:root{--pick:var(--brass);--pick-ink:var(--ink)}
 .door .btn-line{background:transparent;border-color:#fff;color:#fff}
 .door .btn-line:hover{background:rgba(255,255,255,.1)}
 .trust{color:#fff;font-weight:600}
