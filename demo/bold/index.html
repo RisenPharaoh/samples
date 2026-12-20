@@ -46,10 +46,11 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 /* sample notice (required on every sample) */
 .sample{background:var(--mist);color:var(--steel);font-size:13px;line-height:1.4;padding:8px var(--pad);text-align:center}
 .sample p{margin:0 auto;max-width:31em}
-.sample a{color:var(--ink);font-weight:650}
+.sample a{color:var(--ink);font-weight:650;white-space:nowrap}
 /* a finished site to look at: words and a link beside a phone-sized picture of it */
 .show{display:grid;gap:28px;align-items:center}
-.show-copy p{margin:0 0 16px}
+.show-copy p{margin:0 0 20px}
+.show-links{display:flex;flex-wrap:wrap;gap:12px}
 .show-shot{margin:0;justify-self:center;width:min(100%,300px)}
 .show-shot img{display:block;width:100%;height:auto;border:10px solid var(--ink-deep);border-radius:34px;background:var(--mist)}
 .versions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:6px}
@@ -154,6 +155,13 @@ section.mist .panel{background:#fff}
 .prices .amt{margin:0;font-stretch:112%;font-weight:800;font-size:21px;line-height:1.25;color:var(--ink)}
 .prices p{margin:0;color:var(--steel);max-width:58ch}
 .prices-note{margin:18px 0 0;color:var(--steel);max-width:58ch}
+/* places to stay: the rooms as a ruled list, what's nearby with how far, and plain notes */
+.rooms .bedline{color:var(--ink);font-weight:600}
+.near small{font-weight:420;font-size:16px;color:#dfe5ee;margin-left:6px}
+.notes{margin:0;padding:0 0 0 22px;max-width:58ch;color:var(--steel)}
+.notes li{margin:0 0 10px}
+.stay .book{margin:24px 0 0}
+.stay .panel .ticks{grid-template-columns:1fr;margin-top:10px}
 .local{background:var(--ink);color:#fff}
 .local h2{color:#fff}
 .local p{margin:0;color:#dfe5ee;max-width:48ch}
@@ -230,6 +238,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 .prices li p:not(.amt){grid-column:1}
 .door.bare .wrap{grid-template-columns:minmax(0,1fr)}
 .door.bare .copy{max-width:660px}
+.stay.look-bold .door.bare .copy{max-width:520px}
  .story .wrap,.local .wrap,.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
  .story .ticks{margin-top:0}
  .local .wrap{align-items:center}
