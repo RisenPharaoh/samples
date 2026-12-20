@@ -42,6 +42,13 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 
 /* sample notice (required on every sample) */
 .sample{background:var(--mist);color:var(--steel);font-size:13px;line-height:1.4;padding:8px var(--pad);text-align:center}
+.sample p{margin:0 auto;max-width:78ch}
+.sample a{color:var(--ink);font-weight:650}
+/* a finished site to look at: words and a link beside a phone-sized picture of it */
+.show{display:grid;gap:28px;align-items:center}
+.show-copy p{margin:0 0 16px}
+.show-shot{margin:0;justify-self:center;width:min(100%,300px)}
+.show-shot img{display:block;width:100%;height:auto;border:10px solid var(--ink-deep);border-radius:34px;background:var(--mist)}
 .versions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:6px}
 .versions span{margin-right:4px}
 .versions a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;text-decoration:none;font-weight:600;color:var(--ink);border:1px solid #c3ccd8;background:#fff}
@@ -214,6 +221,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
  .fix li:nth-child(2){border-top:0}
  .steps{grid-template-columns:repeat(3,1fr);gap:40px}
  .steps li{grid-template-columns:1fr}
+.show{grid-template-columns:minmax(0,1fr) 300px;gap:64px}
 .prices li{grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:baseline}
 .prices .amt{grid-column:2;grid-row:1;text-align:right}
 .prices li p:not(.amt){grid-column:1}
@@ -243,7 +251,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 </style>
 </head>
 <body class="look-clean">
-<aside class="sample" aria-label="Demo notice">Demo site by Bishouy: Fieldside Plumbing &amp; Heating is a made-up business, so you can see what a site like yours could look like.<nav class="versions" aria-label="Design options"><span>Try a look:</span><a href="./" aria-current="page">Clean</a><a href="classic/">Classic</a><a href="bold/">Bold</a></nav></aside>
+<aside class="sample" aria-label="Demo notice"><p>Demo site by Bishouy: Fieldside Plumbing &amp; Heating is a made-up business, so you can see what a site like yours could look like. Want one like it? Call or text Bishouy at <a href="tel:+17173419042">(717) 341-9042</a>.</p><nav class="versions" aria-label="Design options"><span>Try a look:</span><a href="./" aria-current="page">Clean</a><a href="classic/">Classic</a><a href="bold/">Bold</a></nav></aside>
 <nav class="topbar" aria-label="Quick links" hidden>
  <div class="wrap">
   <a class="tb-name" href="#top">Fieldside <small>Plumbing &amp; Heating</small></a>
