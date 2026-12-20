@@ -167,6 +167,19 @@ section.mist .panel{background:#fff}
 .feats{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .rooms .feats li{display:block;font-size:14px;font-weight:600;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
 .rooms li.ph img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin-bottom:8px}
+/* date boxes under the rooms: check in, check out and adults, sent to the owner's own booking page */
+.dates{max-width:760px;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:end;margin-top:28px}
+.dates .f{display:grid;gap:6px}
+.dates label{margin:0}
+.dates .who,.dates .btn,.dates .note{grid-column:1 / -1}
+.dates .btn{justify-self:stretch;margin-top:4px}
+.dates input,.dates select{min-width:0;height:52px;padding-top:0;padding-bottom:0;-webkit-appearance:none;appearance:none}
+.dates input::-webkit-date-and-time-value{text-align:left}
+.dates select{width:100%;font:inherit;font-size:17px;padding:0 40px 0 14px;border:1.5px solid #b4bfcc;border-radius:6px;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E") no-repeat right 14px center/16px}
+.book-all{margin:12px 0 0}
+.book-all a{display:inline-block;padding:10px 0;font-weight:600}
+@media (min-width:600px){.dates .who,.dates .btn{grid-column:auto}.dates .btn{margin-top:0}}
+@media (min-width:900px){.dates{grid-template-columns:1fr 1fr 120px auto}}
 @media (min-width:900px){.rooms .feats{grid-column:1}.rooms li.ph{grid-template-columns:220px minmax(0,1fr) auto}.rooms li.ph img{grid-column:1;grid-row:1 / span 6;margin:0}.rooms li.ph h3,.rooms li.ph p:not(.amt),.rooms li.ph .feats{grid-column:2}.rooms li.ph .amt{grid-column:3}}
 .local{background:var(--ink);color:#fff}
 .local h2{color:#fff}
@@ -304,9 +317,23 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
    <li><h3>The Loft</h3><p class="amt">From $209 a night</p><p class="bedline">King bed and a twin daybed, private bath, sleeps 3</p><p>The whole third floor, with a reading nook under the eaves.</p><ul class="feats"><li>Whole third floor</li><li>Sleeps 3</li></ul></li>
   </ul>
   <p class="prices-note">On this demo, every price is made up. On your site, each one is the full price for the night with every fee in it, and this line says what tax is added.</p>
-  <p class="book"><a class="btn btn-go" href="#booking"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6"/> <path d="M16 3v4"/> <path d="M8 3v4"/> <path d="M4 11h16"/> <path d="M15 19l2 2l4 -4"/></svg>Check availability</a></p>
+  <form class="dates" onsubmit="event.preventDefault();this.querySelector('.note').textContent=this.dataset.note" data-note="This is a demo, so there&#x27;s nothing to book. On your site, this opens your booking page on these dates." aria-label="Check availability">
+   <div class="f"><label for="d-in">Check in</label><input id="d-in" name="start_date" type="date" required></div>
+   <div class="f"><label for="d-out">Check out</label><input id="d-out" name="end_date" type="date" required></div>
+   <div class="f who"><label for="d-adults">Adults</label><select id="d-adults" name="number_of_adults"><option>1</option><option selected>2</option><option>3</option></select></div>
+   <button class="btn btn-go btn-dates" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6"/> <path d="M16 3v4"/> <path d="M8 3v4"/> <path d="M4 11h16"/> <path d="M15 19l2 2l4 -4"/></svg>Check availability</button>
+   <p class="note" role="status"></p>
+  </form>
+<script>
+(function(){var a=document.getElementById('d-in'),b=document.getElementById('d-out');if(!a||!b)return;
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function next(s){var d=new Date(s+'T12:00:00');d.setDate(d.getDate()+1);return iso(d)}
+a.min=iso(new Date());b.min=next(a.min);
+a.addEventListener('change',function(){if(!a.value)return;b.min=next(a.value);if(!b.value||b.value<b.min)b.value=b.min})})();
+</script>
+  <p class="book-all"><a href="#booking">Or open the booking page</a></p>
   <div class="panel"><h3>Book with us and you get</h3><ul class="ticks"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>Check-out at noon when the room is free</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>First pick of the rooms</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>One of us on the phone if your plans change</span></li></ul></div>
-  <div class="panel" id="booking"><h3>What this button does on your site</h3><p>It opens the booking page you already use, such as ThinkReservations, ResNexus or Cloudbeds, so guests book with you and you keep your own calendar. This is a demo, so there's nothing to book here.</p></div>
+  <div class="panel" id="booking"><h3>What this button does on your site</h3><p>It opens the booking page you already use, such as ThinkReservations, ResNexus or Cloudbeds, so guests book with you and you keep your own calendar. Where your booking page takes dates in its link, as ThinkReservations does, the date boxes open it on the guest's dates. This is a demo, so there's nothing to book here.</p></div>
  </div>
 </section>
 <section class="mist" id="services">
