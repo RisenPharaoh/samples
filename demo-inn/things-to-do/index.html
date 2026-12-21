@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f1f3f5">
+<meta name="theme-color" content="#fbf8f2">
 <meta name="robots" content="noindex, nofollow">
 <title>Things to do around Strasburg, PA | Wren Hollow Inn (demo site)</title>
 <meta name="description" content="Strasburg is small enough to walk, and the farm roads are made for slow drives. These are the places we send our guests, timed from our front porch.">
@@ -12,14 +12,15 @@
 <meta property="og:description" content="Strasburg is small enough to walk, and the farm roads are made for slow drives. These are the places we send our guests, timed from our front porch.">
 <meta property="og:url" content="https://risenpharaoh.github.io/samples/demo-inn/things-to-do/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231f3d35'/%3E%3Cpath%20d='M32%2013%2011%2031h6v20h30V31h6z'%20fill='white'/%3E%3C/svg%3E">
-<link rel="preload" href="../../fonts/ultra.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Bitter";src:url(../../fonts/bitter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Bitter Fallback";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("LiberationSerif");font-weight:100 599;size-adjust:113.7%;ascent-override:82.3%;descent-override:23.3%;line-gap-override:0%}
-@font-face{font-family:"Bitter Fallback";src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Liberation Serif Bold"),local("LiberationSerif-Bold");font-weight:600 900;size-adjust:108.0%;ascent-override:86.6%;descent-override:24.5%;line-gap-override:0%}
-@font-face{font-family:"Ultra";src:url(../../fonts/ultra.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Ultra Fallback";src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Liberation Serif Bold"),local("LiberationSerif-Bold");font-weight:100 900;size-adjust:144.5%;ascent-override:69.8%;descent-override:19.0%;line-gap-override:0%}
+@font-face{font-family:"Libre Caslon Display";src:url(../../fonts/libre-caslon-display.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Caslon Fallback";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("LiberationSerif");font-weight:100 900;size-adjust:91.3%;ascent-override:106.3%;descent-override:29.1%;line-gap-override:0%}
+@font-face{font-family:"Archivo";src:url(../../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("LiberationSans");font-weight:100 599;size-adjust:98.4%;ascent-override:89.2%;descent-override:21.3%;line-gap-override:0%}
+@font-face{font-family:"Archivo Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:600 749;size-adjust:97.7%;ascent-override:89.9%;descent-override:21.5%;line-gap-override:0%}
+@font-face{font-family:"Archivo Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:750 900;size-adjust:115.5%;ascent-override:76.0%;descent-override:18.2%;line-gap-override:0%}
 /* The Clean look: the business name set like the lettering on its work truck, with the trade's two
    livery stripes (hot and cold for plumbing and HVAC). That lockup is the one bold thing on the page;
    everything after it stays quiet. The other looks (looks/*.css) are added after these rules and
@@ -74,12 +75,47 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .mark{margin:0;font-stretch:125%;font-weight:860;text-transform:uppercase;line-height:.86;letter-spacing:0;color:var(--ink)}
 .mark span{display:block;white-space:nowrap}
 .mark .t{margin-top:.14em}
-.mark .n{font-size:min(14.07vw,94px);font-size:18.03cqi}
-.mark .t{font-size:min(7.03vw,47px);font-size:9.02cqi}
+/* the trade's symbol (the livery's stripes bent into a roof, a pipe bend or a bolt), above the name and beside it
+   in the top bar */
+.sym{display:block;width:auto;overflow:visible}
+.sym .a{fill:var(--s1)}
+.sym .b{fill:var(--s2)}
+.tb-name .sym{flex:none;height:.95em}
+.home .sym{flex:none;height:.9em;margin-right:.4em}
+/* the symbol worked into the name ("symbol_style": "integrated"): a roof over it, pipes around it, a bolt into the stripes */
+.integ{position:relative}
+.frame-roof{display:block;width:100%;height:auto;overflow:visible}
+.frame-roof .a{fill:var(--s1)}
+.frame-roof .b{fill:var(--s2)}
+.in-pipes .mark{container-type:inline-size;padding:0 0 42px 44px}
+.pipes-l{position:absolute;inset:0;pointer-events:none}
+.pipes-l span{position:absolute;display:block;box-sizing:border-box;border:0 solid var(--s2);border-width:0 0 11px 11px}
+.pipes-l .o{inset:0;border-bottom-left-radius:36px}
+.pipes-l .i{inset:0 0 17px 17px;border-color:var(--s1);border-bottom-left-radius:19px}
+.in-bolt{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.in-bolt .mark{container-type:inline-size}
+.in-bolt .sym{width:1em;height:auto;margin:0 .22em -18px 0;overflow:visible}
+/* a tool standing beside the name; the lower stripe as a plug's cord; a letter of the name as a tool */
+.in-side{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.in-side .mark{container-type:inline-size}
+.in-side .sym{width:1em;height:auto;margin:0 .22em 0 0;overflow:visible}
+.in-cord+.stripes{position:relative;margin-right:0;padding-right:39.5px}
+.in-cord+.stripes span:first-child{margin-right:8px}
+.plug-end{position:absolute;right:0;top:50%;width:40.5px;height:auto;transform:translateY(-50%);overflow:visible}
+.plug-end .a{fill:var(--s1)}
+.plug-end .b{fill:var(--s2)}
+.tl{display:inline-block;overflow:visible}
+.tl .a{fill:var(--s1)}
+.tl .b{fill:var(--s2)}
+.lockup{max-width:512px}
+.mark .n{font-size:min(9.07vw,54px);font-size:10.54cqi}
+.mark .at{display:block}
+.mark .sep{display:none}
+body.stay{--ink:#1f3d35;--ink-deep:#172e28;--paper:#fbf8f2;--stone:#f0efe9;--mist:#f0efe9;--line:#d8dad4;--text:#0e1b18;--steel:#555d59;--brass:#a8875a;--brass-ink:#7e6544;--brass-light:#b99f7b;--second:#f0efe9;--on-second:#1f3d35;--on-ink:#fbf8f2;--ink-faint:rgba(31,61,53,.16);--pick:#1f3d35;--pick-ink:#fff;--foot:#172e28}
 .stripes{display:grid;gap:6px;margin:18px calc(-1 * var(--pad)) 0 0}
 .stripes span{display:block;height:11px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
 .stripes span:first-child{background:var(--s1)}
-.stripes span:last-child{background:var(--s2);margin-left:14px}
+.stripes span:nth-child(2){background:var(--s2);margin-left:14px}
 .what{margin:20px 0 0;font-size:19px;line-height:1.45;color:var(--steel);max-width:36ch}
 .what strong{color:var(--ink);font-weight:650}
 .rating{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;text-decoration:none;color:var(--ink);font-size:16px}
@@ -103,6 +139,16 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .emerg strong{color:var(--ink)}
 .door .photo{margin:28px calc(-1 * var(--pad)) 0;aspect-ratio:4/3;overflow:hidden;background:var(--mist)}
 .door .photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
+
+/* quick paths right under the hero: the visitor's situation, a line on what happens, and the next step */
+.paths{background:var(--mist);padding:24px 0}
+.paths ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.paths a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);text-decoration:none}
+.paths strong{font-stretch:108%;font-weight:700;font-size:18px;line-height:1.25}
+.paths span{color:var(--steel);font-size:16px;line-height:1.45}
+.paths .go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;color:var(--ink);font-weight:650;font-size:17px;text-decoration:underline;text-underline-offset:3px}
+.paths .go .icon{width:20px;height:20px;color:var(--s1-ink)}
+.paths a:hover .go{text-decoration-thickness:2px}
 
 /* service pages on client sites */
 .slim{padding-top:20px}
@@ -142,6 +188,10 @@ section.mist .panel{background:#fff}
 .steps p{margin:4px 0 0;color:var(--steel)}
 .story p{max-width:58ch;margin:0 0 14px;font-size:18px}
 .story .ticks{grid-template-columns:1fr;margin-top:18px;color:var(--ink);max-width:58ch}
+.hosts{margin:18px 0 0;max-width:520px}
+.hosts img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.hosts figcaption{margin-top:8px;font-size:15px;color:var(--steel)}
+.story .side .ticks{margin-top:18px}
 .specials{display:grid;gap:14px}
 .specials .panel{margin:0}
 .ends{display:block;margin-top:6px;font-size:14px;color:var(--steel)}
@@ -287,6 +337,8 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
  .slim .copy{padding-bottom:40px}
  .stripes{margin-right:-56px}
  section{padding:80px 0}
+ .paths{padding:32px 0}
+ .paths ul{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px}
  .fix{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
  .fix li:nth-child(2){border-top:0}
  .steps{grid-template-columns:repeat(3,1fr);gap:40px}
@@ -299,7 +351,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 .door.bare .copy{max-width:660px}
 .stay.look-bold .door.bare .copy{max-width:520px}
  .story .wrap,.local .wrap,.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
- .story .ticks{margin-top:0}
+ .story .ticks,.story .hosts{margin-top:0}
  .local .wrap{align-items:center}
  .work{grid-template-columns:repeat(3,1fr)}
  .callbar,.callbar[hidden]{display:none}
@@ -316,82 +368,147 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 @media (prefers-reduced-motion:reduce){.topbar,.callbar,.callbar[hidden],.topbar:not([hidden]){transition:none}}
 @media (prefers-reduced-motion:no-preference){
  .door .stripes span{animation:draw .7s cubic-bezier(.2,.8,.2,1) both}
- .door .stripes span:last-child{animation-delay:.08s}
+ .door .stripes span:nth-child(2){animation-delay:.08s}
  @keyframes draw{from{transform:translateX(40%);opacity:0}to{transform:none;opacity:1}}
 }
-/* Classic: a painted sign on a Main Street shop. The name in brass on the business's own dark color,
-   inside a double frame, with the year they started when the source says it. Ultra (a Clarendon-style
-   wood type) for the sign and headings, Bitter for reading. */
-:root{--brass:#dcae55;--brass-ink:#7a5a14;--mist:#f1f3f5}
-body{font-family:"Bitter","Bitter Fallback",Georgia,serif;font-weight:400}
-.door{background:var(--ink);color:#fff;padding-top:24px}
-.lockup{border:3px solid var(--brass);outline:1px solid var(--brass);outline-offset:-9px;padding:26px 20px 22px;text-align:center}
-.mark{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;line-height:1.04;color:var(--brass)}
-.mark .t{margin-top:.34em;color:#fff}
-.est{display:flex;align-items:center;gap:12px;margin:16px 0 0;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
-.est:before,.est:after{content:"";flex:1;height:1px;background:var(--brass)}
-.door .stripes{display:none}
-.what{margin-top:24px;color:#e3e8ef}
-.what strong{color:#fff;font-weight:700}
-.rating{color:#fff}
-.rating b{font-weight:800}
-.bigphone{font-stretch:100%;font-weight:800}
-.door .bigphone{color:#fff}
-.btn{font-weight:700}
-.btn-go{background:var(--brass);color:var(--ink)}
-.btn-go:hover{background:#e9c26f}
-:root{--pick:var(--brass);--pick-ink:var(--ink)}
-.door .btn-line{background:transparent;border-color:#fff;color:#fff}
-.door .btn-line:hover{background:rgba(255,255,255,.1)}
-.trust{color:#fff;font-weight:600}
-.trust .icon,.emerg .icon{color:var(--brass)}
-.emerg{color:#e3e8ef}
-.emerg strong{color:#fff}
-:focus-visible{outline-color:var(--brass)}
-.door .photo{background:var(--ink-deep)}
-.door .proof{border-top-color:rgba(220,174,85,.45)}
+/* Places to stay (the fifteen inn designs) share these rules. They come from how Lancaster County's inns and
+   boutique hotels present themselves (December 2026, skills/context/research.md): warm paper instead of white,
+   the name centered like a letterhead in the place's own color, a thin brass rule, quiet sections, and small
+   spaced capitals only for the name's second line and the buttons. Each look's file comes after this one. */
+:root{--paper:#fbf8f2;--stone:#f2ece2;--mist:#f2ece2;--line:#e2d8c8;--steel:#5a5148;--text:#2a241f;--brass:#a8875a;--brass-ink:#7a5f36;--brass-light:#e3c992;--pick:var(--ink);--pick-ink:#fff}
+body{background:var(--paper);color:var(--text)}
+:focus-visible{outline-color:var(--ink)}
+.sample{background:var(--stone)}
+.versions a{border-color:#d3c6b1;background:#fff}
 
-/* desktop top bar */
-.topbar{background:var(--ink);border-bottom-color:var(--ink-deep)}
-.tb-name{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;font-size:18px;color:var(--brass)}
-.tb-name small{color:#fff}
-.tb-links a,.tb-phone{color:#fff}
-.topbar .btn-line{background:transparent;border-color:rgba(255,255,255,.85);color:#fff}
-.topbar .btn-line:hover{background:rgba(255,255,255,.12)}
-.tb-phone{font-stretch:100%;font-weight:800}
+/* the top: the name as a letterhead, centered */
+.door{background:var(--paper);padding:34px 0 10px;text-align:center}
+.door .copy{display:flex;flex-direction:column;align-items:center}
+.lockup{width:100%}
+.mark{font-stretch:100%;font-weight:400;text-transform:none;line-height:1.1;letter-spacing:0;color:var(--ink)}
+.mark span{display:inline;white-space:normal}
+.mark .n{display:block;white-space:nowrap}
+.mark .t{display:block;margin:14px 0 0;padding-left:.3em;font-stretch:100%;font-weight:560;font-size:12.5px;line-height:1.7;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
+.mark .at{white-space:nowrap}
+@media (max-width:599px){.mark .at{display:block}.mark .sep{display:none}}
+.door .stripes{display:none}
+.what{margin:24px auto 0;max-width:40ch;color:var(--steel)}
+.what strong{color:var(--text);font-weight:600}
+.rating{justify-content:center;color:var(--text)}
+.bigphone{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;font-stretch:100%;font-weight:500;font-size:clamp(26px,7vw,32px);letter-spacing:.03em;color:var(--ink)}
+.actions{justify-content:center}
+.btn{border-radius:3px;font-weight:620;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.btn-go{background:var(--ink);color:#fff}
+.btn-go:hover{background:var(--ink-deep)}
+.btn-line{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--stone)}
+.trust{justify-content:center;align-items:center;color:var(--text);font-weight:500}
+.trust .icon,.emerg .icon{color:var(--brass-ink)}
+.door .photo{background:var(--stone)}
+
+/* desktop top bar and the phone's bottom bar */
+.topbar{background:var(--paper);border-bottom-color:var(--line)}
+.tb-name{font-stretch:100%;font-weight:400;text-transform:none;color:var(--ink)}
+.tb-phone{font-stretch:100%;font-weight:500;color:var(--ink)}
+.callbar{background:rgba(251,248,242,.97);border-top-color:var(--line)}
+.callbar .btn{font-size:14.5px;letter-spacing:.1em;white-space:nowrap}
 
 /* sections */
-h2{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;font-size:clamp(26px,6.4vw,36px);line-height:1.15;letter-spacing:0}
-h3{font-stretch:100%;font-weight:700}
-.fix .icon,.fix li:nth-child(odd) .icon,.ticks .icon{color:var(--brass-ink)}
-.steps .no{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;font-size:38px;color:var(--brass-ink)}
-.panel .price,.rates .num{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%}
-.quote{font-weight:500;font-stretch:100%}
-.faq summary{font-weight:700}
+section.mist{background:var(--stone)}
+h2{font-stretch:100%;font-weight:400;letter-spacing:0;color:var(--ink)}
+h3{font-stretch:100%;color:var(--text)}
+.fix .icon,.fix li:nth-child(odd) .icon,.ticks .icon,.paths .go .icon{color:var(--brass-ink)}
 .faq summary:after{color:var(--brass-ink)}
-.addr .icon{color:var(--brass)}
-.towns{font-weight:600}
-.story p,.story .ticks,.faq details p{max-width:54ch}
-.lead{max-width:48ch}
-
-/* service pages on client sites */
-.home{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;color:var(--brass)}
-.page-title{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;line-height:1.12;color:#fff}
+.guide .far{color:var(--brass-ink)}
+.rooms .bedline{color:var(--ink)}
+.prices .amt,.panel .price,.rates .num,.steps .no{font-stretch:100%;font-weight:500;color:var(--ink)}
+.quote{font-stretch:100%;font-weight:500}
+.panel,section.mist .panel{background:#fff}
+.dates input,.dates select,.dates .pick,input,textarea{border-color:#b8a990}
+.cal calendar-month::part(range-inner){color:var(--text)}
+.local .addr .icon{color:var(--brass-light)}
 
 /* footer */
-footer .mini{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;color:var(--brass);line-height:1.05}
-footer .mini .t{color:#fff}
-footer .mini small{font-family:"Bitter","Bitter Fallback",Georgia,serif;font-weight:600;line-height:1.4}
-footer .stripes span:first-child{height:2px;background:var(--brass)}
+footer{background:var(--foot,var(--ink-deep))}
+footer .mini{font-stretch:100%;font-weight:400;text-transform:none;line-height:1.1}
+footer .mini .t{margin-top:.6em;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+footer .stripes span:first-child{height:1px;background:var(--brass)}
 footer .stripes span:last-child{display:none}
 
 @media (min-width:900px){
- .door{padding-top:44px}
- .lockup{padding:34px 28px 30px}
+ .door{padding-top:60px}
+ .door .wrap{grid-template-columns:minmax(0,1fr)}
+ .door .copy{grid-column:1;grid-row:1;justify-self:center;width:100%;max-width:820px;padding-bottom:40px}
+ .door.bare .copy{max-width:820px}
+ .door .proof{grid-column:1;grid-row:2;justify-content:center;border-top-color:var(--line)}
+ .door .photo{grid-column:1;grid-row:3;margin:0 0 48px;aspect-ratio:16/7;min-height:0}
 }
+
+/* The fifteen designs' tops of the page (stay_door in stay.py): the same pieces in each design's own order,
+   placed by its file. The buttons always come inside the first phone screen, and the place's own photo starts inside
+   it, the way every local inn's site opens with a photo (December 21, 2026 research). */
+.door.sd{padding:0;text-align:center}
+.sd .lockup{margin-left:auto;margin-right:auto}
+.sd .band{padding:30px 0 0}
+.sd .band .copy{padding-bottom:24px}
+.sd .photo{margin:0;aspect-ratio:auto;height:clamp(200px,40vh,460px);min-height:0;overflow:hidden;background:var(--stone)}
+.sd .body{padding-top:24px}
+.sd .body .copy{padding-bottom:6px}
+.sd .what{margin:0 auto}
+.sd .actions{margin:16px 0 0}
+.sd .body .actions:first-child{margin-top:0}
+.sd .body .actions:first-child+.what{margin-top:22px}
+.sd .facts .proof{padding:18px 0 26px}
+.sd .facts .trust{margin-top:0}
+.sd .dbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px}
+.sd .dbar a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:0 12px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:inherit}
+.sd .dbar .icon{width:18px;height:18px}
+.sd .dbook{border:1px solid currentColor;border-radius:2px}
+.sd .dgap{display:block;width:44px}
+.sd .dplace{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.sd .hero{position:relative}
+.sd .over{position:absolute;left:0;right:0}
+@media (min-width:900px){
+ .door.sd{padding:0}
+ .sd .photo{height:min(46vh,440px);aspect-ratio:auto;margin:0}
+ .sd .band{padding-top:44px}
+ .sd .band .copy,.sd .body .copy{padding-bottom:18px}
+ .sd .facts .proof{padding:20px 0 32px}
+}
+/* Phones: Check availability and Call side by side, trust lines lined up on their ticks, and the small names in a
+   header bar keep "Inn · Strasburg" on one line when it fits (Dec 21, 2026 audit at 390 px). */
+@media (max-width:599px){
+ .sd .actions{gap:8px;width:100%}
+ .sd .actions .btn{flex:1 1 auto;gap:7px;padding:0 11px;font-size:clamp(12.5px,3.45vw,14.5px);letter-spacing:.05em;white-space:nowrap}
+ .sd .actions .btn .icon{width:18px;height:18px}
+ .sd .actions .more{flex-basis:100%;justify-content:center}
+ .sd .facts .trust{flex-direction:column;align-items:flex-start}
+}
+.sd .dbar .mark .at,.sd .dbar .mark .k{display:inline}
+.sd .dbar .mark .sep{display:inline}
+
+/* Heritage: an engraved letterhead for a historic house. A round seal with the initials, the name in Libre
+   Caslon Display (a revival of Caslon, the type colonial Pennsylvania printers set with) in spaced capitals, a
+   brass rule with a diamond, then the kind of place and the town in small spaced capitals. Archivo for reading. */
+.seal{display:block;width:clamp(86px,22vw,112px);height:auto;margin:0 auto 18px;color:var(--ink)}
+.mark .n{font-family:"Libre Caslon Display","Libre Caslon Fallback",Georgia,serif;text-transform:uppercase;letter-spacing:.07em;padding-left:.07em;line-height:1.14}
+.mark .orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 0}
+.orn i{display:block;width:clamp(40px,12vw,64px);height:1px;background:var(--brass)}
+.orn b{display:block;width:7px;height:7px;background:var(--brass);transform:rotate(45deg)}
+.mark .t{margin-top:13px}
+h2,.page-title{font-family:"Libre Caslon Display","Libre Caslon Fallback",Georgia,serif;font-weight:400;font-size:clamp(28px,6.8vw,40px);line-height:1.15;letter-spacing:.01em}
+.bigphone,.tb-phone{font-family:"Libre Caslon Display","Libre Caslon Fallback",Georgia,serif;font-weight:400}
+.prices .amt,.panel .price,.rates .num,.steps .no{font-family:"Libre Caslon Display","Libre Caslon Fallback",Georgia,serif;font-weight:400}
+.tb-name,.home,footer .mini{font-family:"Libre Caslon Display","Libre Caslon Fallback",Georgia,serif;text-transform:uppercase;letter-spacing:.06em}
+.tb-name{font-size:18px}
+.tb-name small,footer .mini .t,footer .mini small{font-family:"Archivo","Archivo Fallback",sans-serif;letter-spacing:.2em}
+footer .mini{font-size:22px;color:#fff}
+footer .mini small{text-transform:none;letter-spacing:0}
+/* Option 1: the letterhead and the buttons, then the place's own photo, then the words. */
+.sd-heritage .band{padding-top:32px}
 </style>
 </head>
-<body class="look-classic stay">
+<body class="look-heritage stay">
 <aside class="sample" aria-label="Demo notice"><p>Demo site by Bishouy: Wren Hollow Inn is a made-up business, so you can see what a site like yours could look like. Want one like it? Call or text Bishouy at <a href="tel:+17173419042">(717) 341-9042</a>.</p></aside>
 <nav class="topbar" aria-label="Quick links" hidden>
  <div class="wrap">
@@ -480,7 +597,7 @@ footer .stripes span:last-child{display:none}
 <footer>
  <div class="wrap">
   <div class="f-name">
-   <div class="mini"><span>Wren</span><span>Hollow</span><span class="t">Inn</span><small>Strasburg, Pennsylvania</small></div>
+   <div class="mini"><span>Wren Hollow</span><span class="t">Inn</span><small>Strasburg, Pennsylvania</small></div>
    <div class="stripes" aria-hidden="true"><span></span><span></span></div>
   </div>
   <div class="f-reach">

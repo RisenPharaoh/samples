@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#eef2f6">
+<meta name="theme-color" content="#faf5ec">
 <meta name="robots" content="noindex, nofollow">
 <title>Speedwell Forge Bed &amp; Breakfast | Bed &amp; Breakfast in Lititz, PA (sample design)</title>
 <meta name="description" content="A sample website design for Speedwell Forge Bed &amp; Breakfast in Lititz, PA, made by Bishouy. Not the official website.">
@@ -11,9 +11,12 @@
 <meta property="og:title" content="Speedwell Forge Bed &amp; Breakfast: sample website design">
 <meta property="og:description" content="A sample website design for Speedwell Forge Bed &amp; Breakfast in Lititz, PA, made by Bishouy. Not the official website.">
 <meta property="og:url" content="https://risenpharaoh.github.io/samples/speedwell-forge-bed-and-breakfast-7a39d3/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23740000'/%3E%3Cpath%20d='M32%2013%2011%2031h6v20h30V31h6z'%20fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23394227'/%3E%3Cpath%20d='M32%2013%2011%2031h6v20h30V31h6z'%20fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/im-fell-english.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"IM Fell English";src:url(../fonts/im-fell-english.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fell Fallback";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("LiberationSerif");font-weight:100 900;size-adjust:101.7%;ascent-override:89.0%;descent-override:35.7%;line-gap-override:0%}
 @font-face{font-family:"Archivo";src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Archivo Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("LiberationSans");font-weight:100 599;size-adjust:98.4%;ascent-override:89.2%;descent-override:21.3%;line-gap-override:0%}
 @font-face{font-family:"Archivo Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:600 749;size-adjust:97.7%;ascent-override:89.9%;descent-override:21.5%;line-gap-override:0%}
@@ -22,7 +25,7 @@
    livery stripes (hot and cold for plumbing and HVAC). That lockup is the one bold thing on the page;
    everything after it stays quiet. The other looks (looks/*.css) are added after these rules and
    override them. See DESIGN_RULES.md. */
-:root{--ink:#740000;--ink-deep:#570000;--s1:#b8862f;--s1-ink:#855c12;--s1-light:#ecc97c;--s2:#5b6b5e;--s2-foot:#b3c2b6;--cta:#9b3d24;--cta-ink:#ffffff;--cta-hover:#822f19;--focus:50% 50%;--steel:#4b5563;--line:#d8dee6;--mist:#eef2f6;--pad:clamp(20px,5vw,48px)}
+:root{--ink:#394227;--ink-deep:#2b321d;--s1:#b8862f;--s1-ink:#855c12;--s1-light:#ecc97c;--s2:#5b6b5e;--s2-foot:#b3c2b6;--cta:#9b3d24;--cta-ink:#ffffff;--cta-hover:#822f19;--focus:50% 50%;--steel:#4b5563;--line:#d8dee6;--mist:#eef2f6;--pad:clamp(20px,5vw,48px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:16px;scroll-padding-bottom:96px}
 .num-tab{font-variant-numeric:tabular-nums}
@@ -72,12 +75,47 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .mark{margin:0;font-stretch:125%;font-weight:860;text-transform:uppercase;line-height:.86;letter-spacing:0;color:var(--ink)}
 .mark span{display:block;white-space:nowrap}
 .mark .t{margin-top:.14em}
-.mark .n{font-size:min(10.94vw,63px);font-size:12.15cqi}
-.mark .t{font-size:min(6.78vw,39px);font-size:7.53cqi}
+/* the trade's symbol (the livery's stripes bent into a roof, a pipe bend or a bolt), above the name and beside it
+   in the top bar */
+.sym{display:block;width:auto;overflow:visible}
+.sym .a{fill:var(--s1)}
+.sym .b{fill:var(--s2)}
+.tb-name .sym{flex:none;height:.95em}
+.home .sym{flex:none;height:.9em;margin-right:.4em}
+/* the symbol worked into the name ("symbol_style": "integrated"): a roof over it, pipes around it, a bolt into the stripes */
+.integ{position:relative}
+.frame-roof{display:block;width:100%;height:auto;overflow:visible}
+.frame-roof .a{fill:var(--s1)}
+.frame-roof .b{fill:var(--s2)}
+.in-pipes .mark{container-type:inline-size;padding:0 0 42px 44px}
+.pipes-l{position:absolute;inset:0;pointer-events:none}
+.pipes-l span{position:absolute;display:block;box-sizing:border-box;border:0 solid var(--s2);border-width:0 0 11px 11px}
+.pipes-l .o{inset:0;border-bottom-left-radius:36px}
+.pipes-l .i{inset:0 0 17px 17px;border-color:var(--s1);border-bottom-left-radius:19px}
+.in-bolt{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.in-bolt .mark{container-type:inline-size}
+.in-bolt .sym{width:1em;height:auto;margin:0 .22em -18px 0;overflow:visible}
+/* a tool standing beside the name; the lower stripe as a plug's cord; a letter of the name as a tool */
+.in-side{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.in-side .mark{container-type:inline-size}
+.in-side .sym{width:1em;height:auto;margin:0 .22em 0 0;overflow:visible}
+.in-cord+.stripes{position:relative;margin-right:0;padding-right:39.5px}
+.in-cord+.stripes span:first-child{margin-right:8px}
+.plug-end{position:absolute;right:0;top:50%;width:40.5px;height:auto;transform:translateY(-50%);overflow:visible}
+.plug-end .a{fill:var(--s1)}
+.plug-end .b{fill:var(--s2)}
+.tl{display:inline-block;overflow:visible}
+.tl .a{fill:var(--s1)}
+.tl .b{fill:var(--s2)}
+.lockup{max-width:333px}
+.mark .n{font-size:min(7.92vw,40px);font-size:12.00cqi}
+.mark .at{display:block}
+.mark .sep{display:none}
+body.stay{--ink:#394227;--ink-deep:#2b321d;--paper:#faf5ec;--stone:#f0ece2;--mist:#f0ece2;--line:#dbd8cc;--text:#1a1e12;--steel:#5d5e53;--brass:#c9a45c;--brass-ink:#7e663a;--brass-light:#caa660;--second:#f3e8d2;--on-second:#394227;--on-ink:#faf5ec;--ink-faint:rgba(57,66,39,.16);--pick:#394227;--pick-ink:#fff;--foot:#2b321d}
 .stripes{display:grid;gap:6px;margin:18px calc(-1 * var(--pad)) 0 0}
 .stripes span{display:block;height:11px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
 .stripes span:first-child{background:var(--s1)}
-.stripes span:last-child{background:var(--s2);margin-left:14px}
+.stripes span:nth-child(2){background:var(--s2);margin-left:14px}
 .what{margin:20px 0 0;font-size:19px;line-height:1.45;color:var(--steel);max-width:36ch}
 .what strong{color:var(--ink);font-weight:650}
 .rating{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;text-decoration:none;color:var(--ink);font-size:16px}
@@ -101,6 +139,16 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .emerg strong{color:var(--ink)}
 .door .photo{margin:28px calc(-1 * var(--pad)) 0;aspect-ratio:4/3;overflow:hidden;background:var(--mist)}
 .door .photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
+
+/* quick paths right under the hero: the visitor's situation, a line on what happens, and the next step */
+.paths{background:var(--mist);padding:24px 0}
+.paths ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.paths a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);text-decoration:none}
+.paths strong{font-stretch:108%;font-weight:700;font-size:18px;line-height:1.25}
+.paths span{color:var(--steel);font-size:16px;line-height:1.45}
+.paths .go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;color:var(--ink);font-weight:650;font-size:17px;text-decoration:underline;text-underline-offset:3px}
+.paths .go .icon{width:20px;height:20px;color:var(--s1-ink)}
+.paths a:hover .go{text-decoration-thickness:2px}
 
 /* service pages on client sites */
 .slim{padding-top:20px}
@@ -289,6 +337,8 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
  .slim .copy{padding-bottom:40px}
  .stripes{margin-right:-56px}
  section{padding:80px 0}
+ .paths{padding:32px 0}
+ .paths ul{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px}
  .fix{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
  .fix li:nth-child(2){border-top:0}
  .steps{grid-template-columns:repeat(3,1fr);gap:40px}
@@ -318,13 +368,155 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 @media (prefers-reduced-motion:reduce){.topbar,.callbar,.callbar[hidden],.topbar:not([hidden]){transition:none}}
 @media (prefers-reduced-motion:no-preference){
  .door .stripes span{animation:draw .7s cubic-bezier(.2,.8,.2,1) both}
- .door .stripes span:last-child{animation-delay:.08s}
+ .door .stripes span:nth-child(2){animation-delay:.08s}
  @keyframes draw{from{transform:translateX(40%);opacity:0}to{transform:none;opacity:1}}
 }
+/* Places to stay (the fifteen inn designs) share these rules. They come from how Lancaster County's inns and
+   boutique hotels present themselves (December 2026, skills/context/research.md): warm paper instead of white,
+   the name centered like a letterhead in the place's own color, a thin brass rule, quiet sections, and small
+   spaced capitals only for the name's second line and the buttons. Each look's file comes after this one. */
+:root{--paper:#fbf8f2;--stone:#f2ece2;--mist:#f2ece2;--line:#e2d8c8;--steel:#5a5148;--text:#2a241f;--brass:#a8875a;--brass-ink:#7a5f36;--brass-light:#e3c992;--pick:var(--ink);--pick-ink:#fff}
+body{background:var(--paper);color:var(--text)}
+:focus-visible{outline-color:var(--ink)}
+.sample{background:var(--stone)}
+.versions a{border-color:#d3c6b1;background:#fff}
+
+/* the top: the name as a letterhead, centered */
+.door{background:var(--paper);padding:34px 0 10px;text-align:center}
+.door .copy{display:flex;flex-direction:column;align-items:center}
+.lockup{width:100%}
+.mark{font-stretch:100%;font-weight:400;text-transform:none;line-height:1.1;letter-spacing:0;color:var(--ink)}
+.mark span{display:inline;white-space:normal}
+.mark .n{display:block;white-space:nowrap}
+.mark .t{display:block;margin:14px 0 0;padding-left:.3em;font-stretch:100%;font-weight:560;font-size:12.5px;line-height:1.7;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
+.mark .at{white-space:nowrap}
+@media (max-width:599px){.mark .at{display:block}.mark .sep{display:none}}
+.door .stripes{display:none}
+.what{margin:24px auto 0;max-width:40ch;color:var(--steel)}
+.what strong{color:var(--text);font-weight:600}
+.rating{justify-content:center;color:var(--text)}
+.bigphone{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;font-stretch:100%;font-weight:500;font-size:clamp(26px,7vw,32px);letter-spacing:.03em;color:var(--ink)}
+.actions{justify-content:center}
+.btn{border-radius:3px;font-weight:620;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.btn-go{background:var(--ink);color:#fff}
+.btn-go:hover{background:var(--ink-deep)}
+.btn-line{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--stone)}
+.trust{justify-content:center;align-items:center;color:var(--text);font-weight:500}
+.trust .icon,.emerg .icon{color:var(--brass-ink)}
+.door .photo{background:var(--stone)}
+
+/* desktop top bar and the phone's bottom bar */
+.topbar{background:var(--paper);border-bottom-color:var(--line)}
+.tb-name{font-stretch:100%;font-weight:400;text-transform:none;color:var(--ink)}
+.tb-phone{font-stretch:100%;font-weight:500;color:var(--ink)}
+.callbar{background:rgba(251,248,242,.97);border-top-color:var(--line)}
+.callbar .btn{font-size:14.5px;letter-spacing:.1em;white-space:nowrap}
+
+/* sections */
+section.mist{background:var(--stone)}
+h2{font-stretch:100%;font-weight:400;letter-spacing:0;color:var(--ink)}
+h3{font-stretch:100%;color:var(--text)}
+.fix .icon,.fix li:nth-child(odd) .icon,.ticks .icon,.paths .go .icon{color:var(--brass-ink)}
+.faq summary:after{color:var(--brass-ink)}
+.guide .far{color:var(--brass-ink)}
+.rooms .bedline{color:var(--ink)}
+.prices .amt,.panel .price,.rates .num,.steps .no{font-stretch:100%;font-weight:500;color:var(--ink)}
+.quote{font-stretch:100%;font-weight:500}
+.panel,section.mist .panel{background:#fff}
+.dates input,.dates select,.dates .pick,input,textarea{border-color:#b8a990}
+.cal calendar-month::part(range-inner){color:var(--text)}
+.local .addr .icon{color:var(--brass-light)}
+
+/* footer */
+footer{background:var(--foot,var(--ink-deep))}
+footer .mini{font-stretch:100%;font-weight:400;text-transform:none;line-height:1.1}
+footer .mini .t{margin-top:.6em;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+footer .stripes span:first-child{height:1px;background:var(--brass)}
+footer .stripes span:last-child{display:none}
+
+@media (min-width:900px){
+ .door{padding-top:60px}
+ .door .wrap{grid-template-columns:minmax(0,1fr)}
+ .door .copy{grid-column:1;grid-row:1;justify-self:center;width:100%;max-width:820px;padding-bottom:40px}
+ .door.bare .copy{max-width:820px}
+ .door .proof{grid-column:1;grid-row:2;justify-content:center;border-top-color:var(--line)}
+ .door .photo{grid-column:1;grid-row:3;margin:0 0 48px;aspect-ratio:16/7;min-height:0}
+}
+
+/* The fifteen designs' tops of the page (stay_door in stay.py): the same pieces in each design's own order,
+   placed by its file. The buttons always come inside the first phone screen, and the place's own photo starts inside
+   it, the way every local inn's site opens with a photo (December 21, 2026 research). */
+.door.sd{padding:0;text-align:center}
+.sd .lockup{margin-left:auto;margin-right:auto}
+.sd .band{padding:30px 0 0}
+.sd .band .copy{padding-bottom:24px}
+.sd .photo{margin:0;aspect-ratio:auto;height:clamp(200px,40vh,460px);min-height:0;overflow:hidden;background:var(--stone)}
+.sd .body{padding-top:24px}
+.sd .body .copy{padding-bottom:6px}
+.sd .what{margin:0 auto}
+.sd .actions{margin:16px 0 0}
+.sd .body .actions:first-child{margin-top:0}
+.sd .body .actions:first-child+.what{margin-top:22px}
+.sd .facts .proof{padding:18px 0 26px}
+.sd .facts .trust{margin-top:0}
+.sd .dbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px}
+.sd .dbar a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:0 12px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:inherit}
+.sd .dbar .icon{width:18px;height:18px}
+.sd .dbook{border:1px solid currentColor;border-radius:2px}
+.sd .dgap{display:block;width:44px}
+.sd .dplace{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.sd .hero{position:relative}
+.sd .over{position:absolute;left:0;right:0}
+@media (min-width:900px){
+ .door.sd{padding:0}
+ .sd .photo{height:min(46vh,440px);aspect-ratio:auto;margin:0}
+ .sd .band{padding-top:44px}
+ .sd .band .copy,.sd .body .copy{padding-bottom:18px}
+ .sd .facts .proof{padding:20px 0 32px}
+}
+/* Phones: Check availability and Call side by side, trust lines lined up on their ticks, and the small names in a
+   header bar keep "Inn · Strasburg" on one line when it fits (Dec 21, 2026 audit at 390 px). */
+@media (max-width:599px){
+ .sd .actions{gap:8px;width:100%}
+ .sd .actions .btn{flex:1 1 auto;gap:7px;padding:0 11px;font-size:clamp(12.5px,3.45vw,14.5px);letter-spacing:.05em;white-space:nowrap}
+ .sd .actions .btn .icon{width:18px;height:18px}
+ .sd .actions .more{flex-basis:100%;justify-content:center}
+ .sd .facts .trust{flex-direction:column;align-items:flex-start}
+}
+.sd .dbar .mark .at,.sd .dbar .mark .k{display:inline}
+.sd .dbar .mark .sep{display:inline}
+
+/* Tavern (option 4): an old inn's hanging sign. The name in IM Fell English (a revival of the Fell types cut in the
+   1600s) on a cream plaque hung by two brass chains from a dark band in the place's color, the words, phone and
+   buttons on the band, then the photo. Archivo for reading. */
+.mark .n{font-family:"IM Fell English","Fell Fallback",Georgia,serif;text-transform:uppercase;letter-spacing:.04em;line-height:1.06}
+.mark .t{margin-top:9px;font-size:12px}
+h2,.page-title{font-family:"IM Fell English","Fell Fallback",Georgia,serif;font-weight:400;font-size:clamp(28px,6.8vw,40px);line-height:1.15}
+.bigphone,.tb-phone{font-family:"IM Fell English","Fell Fallback",Georgia,serif;font-weight:400}
+.tb-name,.home,footer .mini{font-family:"IM Fell English","Fell Fallback",Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
+.tb-name{font-size:19px}
+.tb-name small,footer .mini .t,footer .mini small{font-family:"Archivo","Archivo Fallback",sans-serif;letter-spacing:.2em}
+footer .mini{font-size:22px;color:#fff}
+footer .mini small{text-transform:none;letter-spacing:0}
+.sd-tavern .band{background:var(--ink);color:var(--on-ink);padding-top:0}
+.sd-tavern .band::before{content:"";display:block;width:190px;height:6px;margin:0 auto;background:var(--text);border-radius:0 0 3px 3px}
+.sd-tavern .lockup{position:relative;margin-top:32px;padding:16px 16px 14px;background:var(--paper);border:3px solid var(--brass);border-radius:10px;outline:1px solid var(--brass);outline-offset:-9px}
+.sd-tavern .lockup::before{content:"";position:absolute;left:22%;right:22%;top:-35px;height:32px;border-left:2px solid var(--brass);border-right:2px solid var(--brass)}
+.sd-tavern .band .what{margin-top:20px;color:var(--on-ink)}
+.sd-tavern .band .what strong,.sd-tavern .band .rating{color:var(--on-ink)}
+.sd-tavern .band .bigphone{color:var(--on-ink)}
+.sd-tavern .band .btn-go{background:var(--paper);color:var(--ink)}
+.sd-tavern .band .btn-go:hover{background:var(--stone)}
+.sd-tavern .band .btn-line{border-color:var(--on-ink);color:var(--on-ink)}
+.sd-tavern .band .btn-line:hover{background:transparent}
+.sd-tavern .band .more{color:var(--on-ink)}
+/* the phone number in Archivo: IM Fell only has old-style figures, which jump up and down in a number */
+.bigphone{font-family:"Archivo","Archivo Fallback",system-ui,sans-serif;font-weight:560}
 </style>
 </head>
-<body class="look-clean stay">
-<aside class="sample" aria-label="Sample notice">Sample redesign of speedwellforge.com by Bishouy, not the official website.<nav class="versions" aria-label="Design options"><span>Try a look:</span><a href="./" aria-current="page">Clean</a><a href="classic/">Classic</a><a href="bold/">Bold</a></nav></aside>
+<body class="look-tavern stay">
+<aside class="sample" aria-label="Sample notice">Sample redesign of speedwellforge.com by Bishouy, not the official website.<nav class="versions" aria-label="Design options"><span>Try a look:</span><a href="heritage/">Heritage</a><a href="./" aria-current="page">Tavern</a><a href="quilt/">Quilt</a></nav></aside>
 <nav class="topbar" aria-label="Quick links" hidden>
  <div class="wrap">
   <a class="tb-name" href="#top">Speedwell Forge <small>Bed &amp; Breakfast</small></a>
@@ -333,28 +525,21 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
   <a class="btn btn-go tb-book" href="https://secure.thinkreservations.com/speedwellforge/reservations" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6"/> <path d="M16 3v4"/> <path d="M8 3v4"/> <path d="M4 11h16"/> <path d="M15 19l2 2l4 -4"/></svg>Check availability</a>
  </div>
 </nav>
-<header class="door bare" id="top">
- <div class="wrap">
-  <div class="copy">
-   <div class="lockup"><h1 class="mark"><span class="n">Speedwell</span><span class="n">Forge</span><span class="t">Bed &amp; Breakfast</span></h1></div>
-   <div class="stripes" aria-hidden="true"><span></span><span></span></div>
-   <p class="what"><strong>A bed and breakfast with private cottages in Lititz.</strong> Stay in a private cottage on 120 acres of woods and wildlife, just minutes from the small town of Lititz.</p>
-   <a class="bigphone" href="tel:+17176261760">(717) 626-1760</a>
-   <div class="actions"><a class="btn btn-go" href="https://secure.thinkreservations.com/speedwellforge/reservations" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6"/> <path d="M16 3v4"/> <path d="M8 3v4"/> <path d="M4 11h16"/> <path d="M15 19l2 2l4 -4"/></svg>Check availability</a><a class="btn btn-line" href="tel:+17176261760"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call</a></div>
-  </div>
-  <div class="proof">
+<header class="door sd sd-tavern bare" id="top">
+<div class="band"><div class="wrap"><div class="copy"><div class="lockup"><h1 class="mark"><span class="n">Speedwell</span><span class="n">Forge</span><span class="t"><span class="k">Bed &amp; Breakfast</span><span class="at"> <span class="sep" aria-hidden="true">·</span> Lititz</span></span></h1></div><div class="stripes" aria-hidden="true"><span></span><span></span></div><p class="what"><strong>Private cottages on a 1760 forge property near Lititz.</strong> Three cottages on 120 acres of woods and wildlife, ten minutes from town, with breakfast and a wolf sanctuary on the property.</p><a class="bigphone" href="tel:+17176261760">(717) 626-1760</a><div class="actions"><a class="btn btn-go" href="https://secure.thinkreservations.com/speedwellforge/reservations" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6"/> <path d="M16 3v4"/> <path d="M8 3v4"/> <path d="M4 11h16"/> <path d="M15 19l2 2l4 -4"/></svg>Check availability</a><a class="btn btn-line" href="tel:+17176261760"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call</a></div></div></div></div>
+<div class="wrap facts">  <div class="proof">
    <ul class="trust"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Private cottages</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Breakfast included</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Free wolf tour</li></ul>
   </div>
- </div>
+</div>
 </header>
 <main>
 <section class="plain" id="rooms">
  <div class="wrap">
   <h2>The rooms</h2>
   <ul class="prices rooms">
-   <li><h3>The Whyte House</h3><p>A private single-story cottage with a full kitchen, living room, large bedroom and radiant floor heating.</p></li>
-   <li><h3>The Paymaster’s Office</h3><p class="bedline">King bed</p><p>A private cottage with a floor-to-ceiling brick gas fireplace, a large air tub and a view of the creek.</p></li>
-   <li><h3>The Summer Kitchen</h3><p class="bedline">Queen bed</p><p>A private two-story cottage with a whirlpool tub upstairs, a kitchenette and a gas fireplace.</p></li>
+   <li><h3>The Whyte House</h3><p class="bedline">King bed, private bath with a claw-foot air tub and a corner shower</p><p>A private single-story cottage with a full kitchen, living room, large bedroom and radiant floor heating.</p></li>
+   <li><h3>The Paymaster’s Office</h3><p class="bedline">King bed, air tub in the bedroom, private bath with a shower</p><p>A private cottage with a floor-to-ceiling brick gas fireplace and a view of the creek.</p></li>
+   <li><h3>The Summer Kitchen</h3><p class="bedline">Queen bed, whirlpool tub in the bedroom, private bath with a shower</p><p>A private two-story cottage with a kitchenette and a gas fireplace.</p></li>
   </ul>
   <form class="dates" action="https://secure.thinkreservations.com/speedwellforge/reservations" method="get" target="_blank" aria-label="Check availability">
    <div class="f"><label for="d-in">Check in</label><input id="d-in" name="start_date" type="date" required></div>
@@ -413,8 +598,12 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
  <div class="cal-foot"><button type="button" class="clear">Clear dates</button><button type="button" class="btn btn-go done">Done</button></div>
 </div>`;
     f.after(dlg);
+    // The buttons at the top, in the bar and at the foot of the screen go to the same booking page (the link under
+    // the boxes): they open this calendar first, so the page opens on the guest's dates instead of on tonight.
+    const page = f.parentElement.querySelector('.book-all a');
+    let direct = false;  // opened from one of those buttons
     const cal = dlg.querySelector('calendar-range'), second = dlg.querySelectorAll('calendar-month')[1];
-    const sum = dlg.querySelector('.cal-sum'), done = dlg.querySelector('.done');
+    const sum = dlg.querySelector('.cal-sum'), done = dlg.querySelector('.done'), clear = dlg.querySelector('.clear');
 
     const show = () => {
       const s = a.value, e = b.value;
@@ -432,7 +621,10 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
       const n = wide.matches ? 2 : 1;
       if (cal.months !== n) { cal.months = n; second.hidden = n === 1; }
     };
-    const open = (msg) => {
+    const open = (msg, straight = false) => {
+      direct = straight;
+      done.textContent = direct ? 'See rooms' : 'Done';
+      clear.textContent = direct ? 'Skip the dates' : 'Clear dates';
       layout();
       cal.value = a.value && b.value ? `${a.value}/${b.value}` : '';
       cal.focusedDate = a.value || iso(new Date());  // opens on the stay's month, or this month
@@ -455,15 +647,32 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
       show();
     });
     pick.addEventListener('click', () => open());
-    done.addEventListener('click', () => dlg.close());
+    done.addEventListener('click', () => {
+      dlg.close();
+      if (!direct) return;
+      f.querySelector('[type=submit]').click();
+      if (f.dataset.note) f.scrollIntoView({block: 'center'});  // a demo's note says there's nothing to book
+    });
     dlg.querySelector('.x').addEventListener('click', () => dlg.close());
-    dlg.querySelector('.clear').addEventListener('click', () => { a.value = b.value = ''; cal.value = ''; show(); cal.focus(); });
+    clear.addEventListener('click', () => {
+      if (direct) { dlg.close(); page.click(); return; }
+      a.value = b.value = ''; cal.value = ''; show(); cal.focus();
+    });
     dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });  // a tap outside the sheet
     wide.addEventListener('change', layout);
     // No dates yet: the button opens the calendar instead of the booking page.
     f.querySelector('[type=submit]').addEventListener('click', (ev) => {
       if (!a.value || !b.value) { ev.preventDefault(); open('Pick your dates first: tap the day you check in.'); }
     });
+    if (page) {  // caught on the way down, so a tap that only opens the calendar isn't counted as a booking tap
+      document.addEventListener('click', (ev) => {
+        const l = ev.target.closest('.actions a, .dbook, .callbar a, .topbar a');
+        if (!l || l.getAttribute('href') !== page.getAttribute('href') || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        open('', true);
+      }, true);
+    }
     f.classList.add('cal-on');
     show();
   }
@@ -494,17 +703,17 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
    <h2>History and nature on 120 acres</h2>
    <p>Guests are welcome to walk the grounds and see the wildlife. The Wolf Sanctuary of PA shares our property and offers guided educational tours.</p>
   </div>
-  <ul class="ticks"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>120 acres of private land</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>Wolf Sanctuary of PA on the property</span></li></ul>
+  <ul class="ticks"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>Main house built in 1760</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>On the National Register of Historic Places</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>120 acres of private land</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>Wolf Sanctuary of PA on the property</span></li></ul>
  </div>
 </section>
 <section class="local" id="areas">
  <div class="wrap">
   <div>
    <h2>Nearby</h2>
-   <p>Speedwell Forge Bed &amp; Breakfast is in Lititz, Lancaster County.</p>
-   <ul class="towns near"><li>Wolf Sanctuary of PA <small>On our property</small></li><li>Speedwell Forge County Park <small>Across the road</small></li><li>Middle Creek Wildlife Management Area</li><li>Wilbur Chocolate</li></ul>
+   <p>Out in the country, on our own 120 acres.</p>
+   <ul class="towns near"><li>Wolf Sanctuary of PA <small>On our property</small></li><li>Speedwell Forge County Park <small>Across the road</small></li><li>Downtown Lititz <small>10 min by car</small></li><li>Downtown Lancaster <small>30 min by car</small></li></ul>
   </div>
-
+  <p class="addr"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/> <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0"/></svg><span>465 Speedwell Forge Rd, Lititz, PA 17543<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Speedwell+Forge+Bed+%26+Breakfast%2C+465+Speedwell+Forge+Rd%2C+Lititz%2C+PA+17543" target="_blank" rel="noopener">Get directions</a></span></p>
  </div>
 </section>
 <section class="plain" id="stay">
@@ -519,7 +728,13 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
   </ul>
  </div>
 </section>
-<section class="faq mist" id="faq">
+<section class="mist" id="access">
+ <div class="wrap">
+  <h2>Accessibility</h2>
+  <ul class="notes"><li>Summer Kitchen: no steps at the door, which is 42 inches wide. The bedroom and bath are up a narrow, turning stair.</li><li>Paymaster’s Office: one step at the door, then all on one level. The shower isn&#x27;t wheelchair accessible.</li><li>Whyte House: five steps up to the door, then all on one level.</li><li>The paths to the cottages are gravel.</li><li>These are historic buildings, so none of the cottages is fully accessible. Call us and we&#x27;ll talk it through.</li></ul>
+ </div>
+</section>
+<section class="faq" id="faq">
  <div class="wrap">
   <h2>Common questions</h2>
   <div class="qs">
@@ -530,13 +745,13 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
   </div>
  </div>
 </section>
-<section class="contact" id="contact">
+<section class="contact mist" id="contact">
  <div class="wrap">
   <div class="info">
    <h2>Questions before you book?</h2>
    <p class="lead">Call and you&#x27;ll get us, or leave your number and what you&#x27;d like to know.</p>
    <a class="bigphone" href="tel:+17176261760">(717) 626-1760</a>
-   <p>In Lititz, Lancaster County</p>
+   <p>465 Speedwell Forge Rd, Lititz, PA 17543</p>
    <p><a href="https://secure.thinkreservations.com/speedwellforge/reservations" target="_blank" rel="noopener">Check availability</a></p>
   </div>
   <form onsubmit="event.preventDefault();this.querySelector('.note').textContent=this.dataset.note" data-note="This is a sample, so the form isn't connected yet. Call (717) 626-1760 instead.">
@@ -557,6 +772,7 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
   </div>
   <div class="f-reach">
    <p><a href="tel:+17176261760">(717) 626-1760</a></p>
+   <p>465 Speedwell Forge Rd, Lititz, PA 17543</p>
   </div>
   <p class="fine">Sample design by Bishouy for Speedwell Forge Bed &amp; Breakfast, Lititz, Pennsylvania. This page shows what a website could look like. It is not Speedwell Forge Bed &amp; Breakfast's official website, which is at speedwellforge.com. The lettering and colors are a concept made for this sample.</p>
  </div>
