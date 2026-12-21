@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://risenpharaoh.github.io/samples/lakes-hvac-service-9558f4/classic/">
 <meta property="og:image" content="https://risenpharaoh.github.io/samples/lakes-hvac-service-9558f4/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230e3a57'/%3E%3Cpath%20d='M32%2013%2011%2031h6v20h30V31h6z'%20fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230e3a57'/%3E%3Cg%20transform='translate%2812.00%2012.00%29%20scale%280.4000%29'%3E%3Cpath%20fill='%23ff8a83'%20d='M0,100%20V50%20A50,50%200%200%201%2050,0%20H100%20V16%20H50%20A34,34%200%200%200%2016,50%20V100%20Z'/%3E%3Cpath%20fill='%234f8fe6'%20d='M25,100%20V50%20A25,25%200%200%201%2050,25%20H100%20V41%20H50%20A9,9%200%200%200%2041,50%20V100%20Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="../../fonts/ultra.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="../hero.webp" fetchpriority="high">
@@ -77,8 +77,16 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .mark{margin:0;font-stretch:125%;font-weight:860;text-transform:uppercase;line-height:.86;letter-spacing:0;color:var(--ink)}
 .mark span{display:block;white-space:nowrap}
 .mark .t{margin-top:.14em}
+/* the trade's symbol (the livery's stripes bent into a roof, a pipe bend or a bolt), above the name and beside it
+   in the top bar */
+.sym{display:block;width:auto;overflow:visible}
+.sym .a{fill:var(--s1)}
+.sym .b{fill:var(--s2)}
+.tb-name .sym{flex:none;height:.95em}
+.home .sym{flex:none;height:.9em;margin-right:.4em}
 .mark .n{font-size:min(18.72vw,125px);font-size:24.00cqi}
 .mark .t{font-size:min(9.36vw,62px);font-size:12.00cqi}
+.lockup .sym{font-size:min(10.14vw,68px);font-size:13.00cqi;height:1em;margin-bottom:.3em}
 .stripes{display:grid;gap:6px;margin:18px calc(-1 * var(--pad)) 0 0}
 .stripes span{display:block;height:11px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
 .stripes span:first-child{background:var(--s1)}
@@ -106,6 +114,16 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .emerg strong{color:var(--ink)}
 .door .photo{margin:28px calc(-1 * var(--pad)) 0;aspect-ratio:4/3;overflow:hidden;background:var(--mist)}
 .door .photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
+
+/* quick paths right under the hero: the visitor's situation, a line on what happens, and the next step */
+.paths{background:var(--mist);padding:24px 0}
+.paths ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.paths a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);text-decoration:none}
+.paths strong{font-stretch:108%;font-weight:700;font-size:18px;line-height:1.25}
+.paths span{color:var(--steel);font-size:16px;line-height:1.45}
+.paths .go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;color:var(--ink);font-weight:650;font-size:17px;text-decoration:underline;text-underline-offset:3px}
+.paths .go .icon{width:20px;height:20px;color:var(--s1-ink)}
+.paths a:hover .go{text-decoration-thickness:2px}
 
 /* service pages on client sites */
 .slim{padding-top:20px}
@@ -145,6 +163,10 @@ section.mist .panel{background:#fff}
 .steps p{margin:4px 0 0;color:var(--steel)}
 .story p{max-width:58ch;margin:0 0 14px;font-size:18px}
 .story .ticks{grid-template-columns:1fr;margin-top:18px;color:var(--ink);max-width:58ch}
+.hosts{margin:18px 0 0;max-width:520px}
+.hosts img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.hosts figcaption{margin-top:8px;font-size:15px;color:var(--steel)}
+.story .side .ticks{margin-top:18px}
 .specials{display:grid;gap:14px}
 .specials .panel{margin:0}
 .ends{display:block;margin-top:6px;font-size:14px;color:var(--steel)}
@@ -161,6 +183,69 @@ section.mist .panel{background:#fff}
 .notes li{margin:0 0 10px}
 .stay .book{margin:24px 0 0}
 .stay .panel .ticks{grid-template-columns:1fr;margin-top:10px}
+/* a place to stay's area guide (how far each place is, the hosts' picks, directions) and a room's features and photo */
+.guide .far{margin:2px 0 0;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--s1-ink)}
+.guide .pick{margin-left:8px;padding:1px 8px;border:1px solid currentColor;border-radius:999px}
+.guide h3 a{text-decoration:underline;text-decoration-thickness:1px}
+.guide .go a{display:inline-block;padding:10px 0;margin:0;text-decoration:underline;font-weight:600}
+.local .to-guide{margin-top:18px;font-weight:600}
+.local .fine{color:inherit}
+#here p+p{margin-top:12px}
+.feats{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.rooms .feats li{display:block;font-size:14px;font-weight:600;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.rooms li.ph img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin-bottom:8px}
+/* date boxes under the rooms: check in, check out and adults, sent to the owner's own booking page */
+.dates{max-width:760px;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:end;margin-top:28px}
+.dates .f{display:grid;gap:6px}
+.dates label{margin:0}
+.dates .who,.dates .btn,.dates .note{grid-column:1 / -1}
+.dates .btn{justify-self:stretch;margin-top:4px}
+.dates input,.dates select{min-width:0;height:52px;padding-top:0;padding-bottom:0;-webkit-appearance:none;appearance:none}
+.dates input::-webkit-date-and-time-value{text-align:left}
+.dates select{width:100%;font:inherit;font-size:17px;padding:0 40px 0 14px;border:1.5px solid #b4bfcc;border-radius:6px;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E") no-repeat right 14px center/16px}
+.book-all{margin:12px 0 0}
+.book-all a{display:inline-block;padding:10px 0;font-weight:600}
+@media (min-width:600px){.dates .who,.dates .btn{grid-column:auto}.dates .btn{margin-top:0}}
+@media (min-width:900px){.dates{grid-template-columns:1fr 1fr 120px auto}}
+/* the same boxes as one calendar (calendar.js): a field that shows the stay, and the calendar in a dialog */
+.dates .f[hidden]{display:none}
+.dates .when{grid-column:1 / -1}
+.dates .lab{font-weight:600;font-size:15px}
+.dates .pick{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;width:100%;min-height:52px;padding:8px 14px;border:1.5px solid #b4bfcc;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:17px;text-align:left;cursor:pointer}
+.dates .pick .ph{color:var(--steel)}
+.dates .pick .n{margin-left:auto;padding-left:8px;font-size:15px;color:var(--steel)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (min-width:900px){.dates .when{grid-column:span 2}}
+html:has(dialog.cal[open]){overflow:hidden}
+dialog.cal{padding:0;border:0;border-radius:14px;width:min(720px,calc(100% - 32px));max-height:calc(100% - 32px);color:var(--ink);background:#fff;box-shadow:0 20px 60px rgba(15,23,32,.3)}
+dialog.cal::backdrop{background:rgba(15,23,32,.55)}
+.cal .in{padding:16px 18px 18px}
+.cal-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cal-top h3{margin:0;font-size:20px}
+.cal .x{display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+.cal .x .icon{width:22px;height:22px}
+.cal-sum{margin:2px 0 10px;min-height:3em;font-size:15px;line-height:1.5;color:var(--steel)}
+.cal calendar-range{display:block}
+.cal calendar-range::part(header){display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.cal calendar-range::part(button){display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.cal calendar-range::part(disabled){opacity:.35;cursor:default}
+.cal calendar-range::part(heading){font-weight:700;font-size:17px}
+.cal .cal-months{display:grid;justify-content:center;gap:12px 36px}
+.cal calendar-month{--color-accent:var(--pick,var(--cta));--color-text-on-accent:var(--pick-ink,var(--cta-ink))}
+.cal calendar-month[hidden]{display:none}
+.cal calendar-month::part(heading){font-weight:700}
+.cal calendar-month::part(th){width:44px;height:32px;font-size:13px;font-weight:600;color:var(--steel)}
+.cal calendar-month::part(button){width:44px;height:44px;font-size:16px;border-radius:999px}
+.cal calendar-month::part(today){font-weight:800;text-decoration:underline}
+.cal calendar-month::part(range-inner){border-radius:0;background:var(--mist);background:color-mix(in srgb,var(--pick,var(--cta)) 24%,#fff);color:var(--ink)}
+.cal calendar-month::part(range-start){border-radius:999px 0 0 999px}
+.cal calendar-month::part(range-end){border-radius:0 999px 999px 0}
+.cal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.cal .clear{padding:12px 2px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.cal .done:disabled{opacity:.45;cursor:default}
+@media (min-width:700px){.cal .cal-months{grid-template-columns:auto auto}}
+@media (max-width:699px){.cal calendar-month::part(heading){display:none}dialog.cal{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:94%}.cal .in{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}}
+@media (min-width:900px){.rooms .feats{grid-column:1}.rooms li.ph{grid-template-columns:220px minmax(0,1fr) auto}.rooms li.ph img{grid-column:1;grid-row:1 / span 6;margin:0}.rooms li.ph h3,.rooms li.ph p:not(.amt),.rooms li.ph .feats{grid-column:2}.rooms li.ph .amt{grid-column:3}}
 .local{background:var(--ink);color:#fff}
 .local h2{color:#fff}
 .local p{margin:0;color:#dfe5ee;max-width:48ch}
@@ -227,6 +312,8 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
  .slim .copy{padding-bottom:40px}
  .stripes{margin-right:-56px}
  section{padding:80px 0}
+ .paths{padding:32px 0}
+ .paths ul{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px}
  .fix{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
  .fix li:nth-child(2){border-top:0}
  .steps{grid-template-columns:repeat(3,1fr);gap:40px}
@@ -239,7 +326,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 .door.bare .copy{max-width:660px}
 .stay.look-bold .door.bare .copy{max-width:520px}
  .story .wrap,.local .wrap,.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
- .story .ticks{margin-top:0}
+ .story .ticks,.story .hosts{margin-top:0}
  .local .wrap{align-items:center}
  .work{grid-template-columns:repeat(3,1fr)}
  .callbar,.callbar[hidden]{display:none}
@@ -271,6 +358,8 @@ body{font-family:"Bitter","Bitter Fallback",Georgia,serif;font-weight:400}
 .est{display:flex;align-items:center;gap:12px;margin:16px 0 0;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
 .est:before,.est:after{content:"";flex:1;height:1px;background:var(--brass)}
 .door .stripes{display:none}
+.lockup .sym{margin-left:auto;margin-right:auto}
+.sym .a,.sym .b{fill:var(--brass)}
 .what{margin-top:24px;color:#e3e8ef}
 .what strong{color:#fff;font-weight:700}
 .rating{color:#fff}
@@ -280,6 +369,7 @@ body{font-family:"Bitter","Bitter Fallback",Georgia,serif;font-weight:400}
 .btn{font-weight:700}
 .btn-go{background:var(--brass);color:var(--ink)}
 .btn-go:hover{background:#e9c26f}
+:root{--pick:var(--brass);--pick-ink:var(--ink)}
 .door .btn-line{background:transparent;border-color:#fff;color:#fff}
 .door .btn-line:hover{background:rgba(255,255,255,.1)}
 .trust{color:#fff;font-weight:600}
@@ -302,7 +392,7 @@ body{font-family:"Bitter","Bitter Fallback",Georgia,serif;font-weight:400}
 /* sections */
 h2{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;font-size:clamp(26px,6.4vw,36px);line-height:1.15;letter-spacing:0}
 h3{font-stretch:100%;font-weight:700}
-.fix .icon,.fix li:nth-child(odd) .icon,.ticks .icon{color:var(--brass-ink)}
+.fix .icon,.fix li:nth-child(odd) .icon,.ticks .icon,.paths .go .icon{color:var(--brass-ink)}
 .steps .no{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;font-size:38px;color:var(--brass-ink)}
 .panel .price,.rates .num{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%}
 .quote{font-weight:500;font-stretch:100%}
@@ -334,7 +424,7 @@ footer .stripes span:last-child{display:none}
 <aside class="sample" aria-label="Sample notice">Sample design by Bishouy, not the official website of Lakes HVAC Service.<nav class="versions" aria-label="Design options"><span>Try a look:</span><a href="../">Clean</a><a href="./" aria-current="page">Classic</a><a href="../bold/">Bold</a></nav></aside>
 <nav class="topbar" aria-label="Quick links" hidden>
  <div class="wrap">
-  <a class="tb-name" href="#top">Lakes <small>HVAC</small></a>
+  <a class="tb-name" href="#top"><svg class="sym" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true" data-symbol="pipes"><path class="a" d="M0,100 V50 A50,50 0 0 1 50,0 H100 V16 H50 A34,34 0 0 0 16,50 V100 Z"/><path class="b" d="M25,100 V50 A25,25 0 0 1 50,25 H100 V41 H50 A9,9 0 0 0 41,50 V100 Z"/></svg>Lakes <small>HVAC</small></a>
   <ul class="tb-links"><li data-keep="5"><a href="#services">Services</a></li><li data-keep="3"><a href="#contact">Contact</a></li></ul>
   <a class="tb-phone num-tab" href="tel:+17176605771">(717) 660-5771</a>
   <a class="btn btn-go" href="tel:+17176605771"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call now</a>
@@ -343,7 +433,7 @@ footer .stripes span:last-child{display:none}
 <header class="door" id="top">
  <div class="wrap">
   <div class="copy">
-   <div class="lockup"><h1 class="mark"><span class="n">Lakes</span><span class="t">HVAC</span></h1></div>
+   <div class="lockup"><svg class="sym" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true" data-symbol="pipes"><path class="a" d="M0,100 V50 A50,50 0 0 1 50,0 H100 V16 H50 A34,34 0 0 0 16,50 V100 Z"/><path class="b" d="M25,100 V50 A25,25 0 0 1 50,25 H100 V41 H50 A9,9 0 0 0 41,50 V100 Z"/></svg><h1 class="mark"><span class="n">Lakes</span><span class="t">HVAC</span></h1></div>
    <div class="stripes" aria-hidden="true"><span></span><span></span></div>
    <p class="what"><strong>Heating and cooling in Elizabethtown.</strong> No heat, no AC, or a system on its last legs: call a local team that picks up.</p>
    <a class="bigphone" href="tel:+17176605771">(717) 660-5771</a>

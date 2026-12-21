@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://risenpharaoh.github.io/samples/demo-roofing/denver-pa/">
 <meta property="og:image" content="https://risenpharaoh.github.io/samples/demo-roofing/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232d3a4a'/%3E%3Cpath%20d='M32%2013%2011%2031h6v20h30V31h6z'%20fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232d3a4a'/%3E%3Cg%20transform='translate%2812.00%2018.74%29%20scale%280.4000%29'%3E%3Cpath%20fill='%23f0a26b'%20d='M0.00,32.47%20L50.00,0.00%20L100.00,32.47%20L100.00,49.16%20L50.00,16.69%20L0.00,49.16%20Z'/%3E%3Cpath%20fill='%239aa6b3'%20d='M14.00,49.61%20L50.00,26.23%20L86.00,49.61%20L86.00,66.30%20L50.00,42.93%20L14.00,66.30%20Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="../../fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -77,8 +77,16 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .mark{margin:0;font-stretch:125%;font-weight:860;text-transform:uppercase;line-height:.86;letter-spacing:0;color:var(--ink)}
 .mark span{display:block;white-space:nowrap}
 .mark .t{margin-top:.14em}
+/* the trade's symbol (the livery's stripes bent into a roof, a pipe bend or a bolt), above the name and beside it
+   in the top bar */
+.sym{display:block;width:auto;overflow:visible}
+.sym .a{fill:var(--s1)}
+.sym .b{fill:var(--s2)}
+.tb-name .sym{flex:none;height:.95em}
+.home .sym{flex:none;height:.9em;margin-right:.4em}
 .mark .n{font-size:min(20.60vw,119px);font-size:22.89cqi}
 .mark .t{font-size:min(10.30vw,60px);font-size:11.45cqi}
+.lockup .sym{font-size:min(13.50vw,78px);font-size:15.00cqi;height:1em;margin-bottom:.3em}
 .stripes{display:grid;gap:6px;margin:18px calc(-1 * var(--pad)) 0 0}
 .stripes span{display:block;height:11px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
 .stripes span:first-child{background:var(--s1)}
@@ -347,6 +355,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 .lockup{order:0;align-self:stretch;margin:0 calc(-1 * var(--pad));padding:24px var(--pad) 20px;background:var(--sign)}
 .mark{font-family:"Big Shoulders Display","Big Shoulders Fallback",Impact,sans-serif;font-stretch:100%;font-weight:900;line-height:.84;color:var(--sign-ink)}
 .mark .t{font-weight:800;margin-top:.2em}
+.lockup .sym .a,.lockup .sym .b{fill:var(--sign-ink)}
 .door .bigphone{order:1;align-self:stretch;margin:0 calc(-1 * var(--pad));padding:10px var(--pad) 14px;background:var(--ink);color:#fff;font-family:"Big Shoulders Display","Big Shoulders Fallback",Impact,sans-serif;font-stretch:100%;font-weight:900;font-size:min(14vw,68px);letter-spacing:0;line-height:1}
 .door .stripes{display:none}
 .what{order:2;margin-top:24px}
@@ -357,6 +366,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 .topbar{background:var(--ink);border-bottom:0}
 .tb-name{font-family:"Big Shoulders Display","Big Shoulders Fallback",Impact,sans-serif;font-stretch:100%;font-weight:900;font-size:27px;color:#fff}
 .tb-name small{font-weight:800}
+.topbar .sym .a,.topbar .sym .b{fill:#fff}
 .tb-links a,.tb-phone{color:#fff}
 .topbar .btn-line{background:transparent;border-color:rgba(255,255,255,.85);color:#fff}
 .topbar .btn-line:hover{background:rgba(255,255,255,.12)}
@@ -394,7 +404,7 @@ footer .stripes{display:none}
 <aside class="sample" aria-label="Demo notice"><p>Demo site by Bishouy: Cobblehill Roofing is a made-up business, so you can see what a site like yours could look like. Want one like it? Call or text Bishouy at <a href="tel:+17173419042">(717) 341-9042</a>.</p></aside>
 <nav class="topbar" aria-label="Quick links" hidden>
  <div class="wrap">
-  <a class="tb-name" href="../">Cobblehill <small>Roofing</small></a>
+  <a class="tb-name" href="../"><svg class="sym" viewBox="0 0 100 66.3" width="100" height="66.3" aria-hidden="true" data-symbol="roof"><path class="a" d="M0.00,32.47 L50.00,0.00 L100.00,32.47 L100.00,49.16 L50.00,16.69 L0.00,49.16 Z"/><path class="b" d="M14.00,49.61 L50.00,26.23 L86.00,49.61 L86.00,66.30 L50.00,42.93 L14.00,66.30 Z"/></svg>Cobblehill <small>Roofing</small></a>
   <ul class="tb-links"><li data-keep="5"><a href="../#services">Services</a></li><li data-keep="4"><a href="../#prices">Prices</a></li><li data-keep="2"><a href="../#about">About</a></li><li data-keep="1"><a href="../#faq">Questions</a></li><li data-keep="3"><a href="#contact">Contact</a></li></ul>
   <a class="tb-phone num-tab" href="tel:+17175550117">(717) 555-0117</a>
   <a class="btn btn-go" href="tel:+17175550117"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call now</a>
@@ -403,7 +413,7 @@ footer .stripes{display:none}
 <header class="door slim" id="top">
  <div class="wrap">
   <div class="copy">
-   <a class="home" href="../">Cobblehill Roofing</a>
+   <a class="home" href="../"><svg class="sym" viewBox="0 0 100 66.3" width="100" height="66.3" aria-hidden="true" data-symbol="roof"><path class="a" d="M0.00,32.47 L50.00,0.00 L100.00,32.47 L100.00,49.16 L50.00,16.69 L0.00,49.16 Z"/><path class="b" d="M14.00,49.61 L50.00,26.23 L86.00,49.61 L86.00,66.30 L50.00,42.93 L14.00,66.30 Z"/></svg>Cobblehill Roofing</a>
    <h1 class="page-title">Roofing in Denver</h1>
    <div class="stripes" aria-hidden="true"><span></span><span></span></div>
    <p class="what">In Denver we work on plenty of newer developments where the first roofs are reaching their age, plus the older homes in the borough itself.</p>

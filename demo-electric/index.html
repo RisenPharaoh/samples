@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://risenpharaoh.github.io/samples/demo-electric/">
 <meta property="og:image" content="https://risenpharaoh.github.io/samples/demo-electric/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231d3b2f'/%3E%3Cpath%20d='M32%2013%2011%2031h6v20h30V31h6z'%20fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231d3b2f'/%3E%3Cg%20transform='translate%2818.01%2012.00%29%20scale%280.3636%29'%3E%3Cpath%20fill='%23ffd25a'%20d='M36.96,0.00%20L76.96,0.00%20L40.00,44.00%20L0.00,44.00%20Z'/%3E%3Cpath%20fill='%23ffffff'%20d='M20.96,51.00%20L70.96,51.00%20L4.96,110.00%20Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="../fonts/ultra.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="hero.webp" fetchpriority="high">
@@ -77,8 +77,16 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .mark{margin:0;font-stretch:125%;font-weight:860;text-transform:uppercase;line-height:.86;letter-spacing:0;color:var(--ink)}
 .mark span{display:block;white-space:nowrap}
 .mark .t{margin-top:.14em}
+/* the trade's symbol (the livery's stripes bent into a roof, a pipe bend or a bolt), above the name and beside it
+   in the top bar */
+.sym{display:block;width:auto;overflow:visible}
+.sym .a{fill:var(--s1)}
+.sym .b{fill:var(--s2)}
+.tb-name .sym{flex:none;height:.95em}
+.home .sym{flex:none;height:.9em;margin-right:.4em}
 .mark .n{font-size:min(7.86vw,52px);font-size:10.08cqi}
 .mark .t{font-size:min(3.93vw,26px);font-size:5.04cqi}
+.lockup .sym{font-size:min(7.80vw,52px);font-size:10.00cqi;height:1em;margin-bottom:.3em}
 .stripes{display:grid;gap:6px;margin:18px calc(-1 * var(--pad)) 0 0}
 .stripes span{display:block;height:11px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
 .stripes span:first-child{background:var(--s1)}
@@ -350,6 +358,8 @@ body{font-family:"Bitter","Bitter Fallback",Georgia,serif;font-weight:400}
 .est{display:flex;align-items:center;gap:12px;margin:16px 0 0;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
 .est:before,.est:after{content:"";flex:1;height:1px;background:var(--brass)}
 .door .stripes{display:none}
+.lockup .sym{margin-left:auto;margin-right:auto}
+.sym .a,.sym .b{fill:var(--brass)}
 .what{margin-top:24px;color:#e3e8ef}
 .what strong{color:#fff;font-weight:700}
 .rating{color:#fff}
@@ -414,7 +424,7 @@ footer .stripes span:last-child{display:none}
 <aside class="sample" aria-label="Demo notice"><p>Demo site by Bishouy: Lanternwood Electric is a made-up business, so you can see what a site like yours could look like. Want one like it? Call or text Bishouy at <a href="tel:+17173419042">(717) 341-9042</a>.</p><nav class="versions" aria-label="Design options"><span>Try a look:</span><a href="clean/">Clean</a><a href="./" aria-current="page">Classic</a><a href="bold/">Bold</a></nav></aside>
 <nav class="topbar" aria-label="Quick links" hidden>
  <div class="wrap">
-  <a class="tb-name" href="#top">Lanternwood <small>Electric</small></a>
+  <a class="tb-name" href="#top"><svg class="sym" viewBox="0 0 76.96 110" width="76.96" height="110" aria-hidden="true" data-symbol="bolt"><path class="a" d="M36.96,0.00 L76.96,0.00 L40.00,44.00 L0.00,44.00 Z"/><path class="b" d="M20.96,51.00 L70.96,51.00 L4.96,110.00 Z"/></svg>Lanternwood <small>Electric</small></a>
   <ul class="tb-links"><li data-keep="5"><a href="#services">Services</a></li><li data-keep="4"><a href="#prices">Prices</a></li><li data-keep="2"><a href="#about">About</a></li><li data-keep="1"><a href="#faq">Questions</a></li><li data-keep="3"><a href="#contact">Contact</a></li></ul>
   <a class="tb-phone num-tab" href="tel:+17175550193">(717) 555-0193</a>
   <a class="btn btn-go" href="tel:+17175550193"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call now</a>
@@ -423,7 +433,7 @@ footer .stripes span:last-child{display:none}
 <header class="door" id="top">
  <div class="wrap">
   <div class="copy">
-   <div class="lockup"><h1 class="mark"><span class="n">Lanternwood</span><span class="t">Electric</span></h1><p class="est">Since 2014</p></div>
+   <div class="lockup"><svg class="sym" viewBox="0 0 76.96 110" width="76.96" height="110" aria-hidden="true" data-symbol="bolt"><path class="a" d="M36.96,0.00 L76.96,0.00 L40.00,44.00 L0.00,44.00 Z"/><path class="b" d="M20.96,51.00 L70.96,51.00 L4.96,110.00 Z"/></svg><h1 class="mark"><span class="n">Lanternwood</span><span class="t">Electric</span></h1><p class="est">Since 2014</p></div>
    <div class="stripes" aria-hidden="true"><span></span><span></span></div>
    <p class="what"><strong>Electricians in Mount Joy.</strong> Panels, outlets, lighting and EV chargers, done safely and up to code, with the price agreed before we start.</p>
    <a class="bigphone" href="tel:+17175550193">(717) 555-0193</a>
