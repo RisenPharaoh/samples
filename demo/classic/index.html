@@ -84,13 +84,38 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .sym .b{fill:var(--s2)}
 .tb-name .sym{flex:none;height:.95em}
 .home .sym{flex:none;height:.9em;margin-right:.4em}
+/* the symbol worked into the name ("symbol_style": "integrated"): a roof over it, pipes around it, a bolt into the stripes */
+.integ{position:relative}
+.frame-roof{display:block;width:100%;height:auto;overflow:visible}
+.frame-roof .a{fill:var(--s1)}
+.frame-roof .b{fill:var(--s2)}
+.in-pipes .mark{container-type:inline-size;padding:0 0 42px 44px}
+.pipes-l{position:absolute;inset:0;pointer-events:none}
+.pipes-l span{position:absolute;display:block;box-sizing:border-box;border:0 solid var(--s2);border-width:0 0 11px 11px}
+.pipes-l .o{inset:0;border-bottom-left-radius:36px}
+.pipes-l .i{inset:0 0 17px 17px;border-color:var(--s1);border-bottom-left-radius:19px}
+.in-bolt{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.in-bolt .mark{container-type:inline-size}
+.in-bolt .sym{width:1em;height:auto;margin:0 .22em -18px 0;overflow:visible}
+/* a tool standing beside the name; the lower stripe as a plug's cord; a letter of the name as a tool */
+.in-side{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.in-side .mark{container-type:inline-size}
+.in-side .sym{width:1em;height:auto;margin:0 .22em 0 0;overflow:visible}
+.in-cord+.stripes{position:relative;margin-right:0;padding-right:39.5px}
+.in-cord+.stripes span:first-child{margin-right:8px}
+.plug-end{position:absolute;right:0;top:50%;width:40.5px;height:auto;transform:translateY(-50%);overflow:visible}
+.plug-end .a{fill:var(--s1)}
+.plug-end .b{fill:var(--s2)}
+.tl{display:inline-block;overflow:visible}
+.tl .a{fill:var(--s1)}
+.tl .b{fill:var(--s2)}
 .mark .n{font-size:min(11.66vw,78px);font-size:14.95cqi}
 .mark .t{font-size:min(5.50vw,37px);font-size:7.06cqi}
-.lockup .sym{font-size:min(8.16vw,54px);font-size:10.47cqi;height:1em;margin-bottom:.3em}
+.crest{font-size:min(8.16vw,54px);font-size:10.47cqi}
 .stripes{display:grid;gap:6px;margin:18px calc(-1 * var(--pad)) 0 0}
 .stripes span{display:block;height:11px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
 .stripes span:first-child{background:var(--s1)}
-.stripes span:last-child{background:var(--s2);margin-left:14px}
+.stripes span:nth-child(2){background:var(--s2);margin-left:14px}
 .what{margin:20px 0 0;font-size:19px;line-height:1.45;color:var(--steel);max-width:36ch}
 .what strong{color:var(--ink);font-weight:650}
 .rating{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;text-decoration:none;color:var(--ink);font-size:16px}
@@ -343,7 +368,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 @media (prefers-reduced-motion:reduce){.topbar,.callbar,.callbar[hidden],.topbar:not([hidden]){transition:none}}
 @media (prefers-reduced-motion:no-preference){
  .door .stripes span{animation:draw .7s cubic-bezier(.2,.8,.2,1) both}
- .door .stripes span:last-child{animation-delay:.08s}
+ .door .stripes span:nth-child(2){animation-delay:.08s}
  @keyframes draw{from{transform:translateX(40%);opacity:0}to{transform:none;opacity:1}}
 }
 /* Classic: a painted sign on a Main Street shop. The name in brass on the business's own dark color,
@@ -360,6 +385,11 @@ body{font-family:"Bitter","Bitter Fallback",Georgia,serif;font-weight:400}
 .door .stripes{display:none}
 .lockup .sym{margin-left:auto;margin-right:auto}
 .sym .a,.sym .b{fill:var(--brass)}
+/* integrated: the symbol set into the top of the frame, the frame broken around it (the inner line drawn under it) */
+.in-crest{outline:0}
+.in-crest::before{content:"";position:absolute;inset:5px;border:1px solid var(--brass);pointer-events:none}
+.crest{position:relative;display:block;width:max-content;margin:calc(-.5em - 27.5px) auto 10px;padding:0 .32em;background:var(--ink);line-height:0}
+.crest .sym{display:block;height:1em;width:auto}
 .what{margin-top:24px;color:#e3e8ef}
 .what strong{color:#fff;font-weight:700}
 .rating{color:#fff}
@@ -417,6 +447,7 @@ footer .stripes span:last-child{display:none}
 @media (min-width:900px){
  .door{padding-top:44px}
  .lockup{padding:34px 28px 30px}
+ .crest{margin-top:calc(-.5em - 35.5px)}
 }
 </style>
 </head>
@@ -433,7 +464,7 @@ footer .stripes span:last-child{display:none}
 <header class="door" id="top">
  <div class="wrap">
   <div class="copy">
-   <div class="lockup"><svg class="sym" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true" data-symbol="pipes"><path class="a" d="M0,100 V50 A50,50 0 0 1 50,0 H100 V16 H50 A34,34 0 0 0 16,50 V100 Z"/><path class="b" d="M25,100 V50 A25,25 0 0 1 50,25 H100 V41 H50 A9,9 0 0 0 41,50 V100 Z"/></svg><h1 class="mark"><span class="n">Fieldside</span><span class="t">Plumbing &amp; Heating</span></h1><p class="est">Since 2009</p></div>
+   <div class="lockup integ in-crest"><span class="crest"><svg class="sym" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true" data-symbol="pipes"><path class="a" d="M0,100 V50 A50,50 0 0 1 50,0 H100 V16 H50 A34,34 0 0 0 16,50 V100 Z"/><path class="b" d="M25,100 V50 A25,25 0 0 1 50,25 H100 V41 H50 A9,9 0 0 0 41,50 V100 Z"/></svg></span><h1 class="mark"><span class="n">Fieldside</span><span class="t">Plumbing &amp; Heating</span></h1><p class="est">Since 2009</p></div>
    <div class="stripes" aria-hidden="true"><span></span><span></span></div>
    <p class="what"><strong>Plumbing and heating in Lititz.</strong> Leaks, no heat, a water heater on its way out: call and you&#x27;ll talk to a real person, with a price before any work starts.</p>
    <a class="bigphone" href="tel:+17175550168">(717) 555-0168</a>

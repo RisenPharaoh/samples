@@ -81,13 +81,37 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .sym .b{fill:var(--s2)}
 .tb-name .sym{flex:none;height:.95em}
 .home .sym{flex:none;height:.9em;margin-right:.4em}
+/* the symbol worked into the name ("symbol_style": "integrated"): a roof over it, pipes around it, a bolt into the stripes */
+.integ{position:relative}
+.frame-roof{display:block;width:100%;height:auto;overflow:visible}
+.frame-roof .a{fill:var(--s1)}
+.frame-roof .b{fill:var(--s2)}
+.in-pipes .mark{container-type:inline-size;padding:0 0 42px 44px}
+.pipes-l{position:absolute;inset:0;pointer-events:none}
+.pipes-l span{position:absolute;display:block;box-sizing:border-box;border:0 solid var(--s2);border-width:0 0 11px 11px}
+.pipes-l .o{inset:0;border-bottom-left-radius:36px}
+.pipes-l .i{inset:0 0 17px 17px;border-color:var(--s1);border-bottom-left-radius:19px}
+.in-bolt{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.in-bolt .mark{container-type:inline-size}
+.in-bolt .sym{width:1em;height:auto;margin:0 .22em -18px 0;overflow:visible}
+/* a tool standing beside the name; the lower stripe as a plug's cord; a letter of the name as a tool */
+.in-side{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.in-side .mark{container-type:inline-size}
+.in-side .sym{width:1em;height:auto;margin:0 .22em 0 0;overflow:visible}
+.in-cord+.stripes{position:relative;margin-right:0;padding-right:39.5px}
+.in-cord+.stripes span:first-child{margin-right:8px}
+.plug-end{position:absolute;right:0;top:50%;width:40.5px;height:auto;transform:translateY(-50%);overflow:visible}
+.plug-end .a{fill:var(--s1)}
+.plug-end .b{fill:var(--s2)}
+.tl{display:inline-block;overflow:visible}
+.tl .a{fill:var(--s1)}
+.tl .b{fill:var(--s2)}
 .mark .n{font-size:min(12.88vw,74px);font-size:14.31cqi}
 .mark .t{font-size:min(5.93vw,34px);font-size:6.59cqi}
-.lockup .sym{font-size:min(9.90vw,57px);font-size:11.00cqi;height:1em;margin-bottom:.3em}
 .stripes{display:grid;gap:6px;margin:18px calc(-1 * var(--pad)) 0 0}
 .stripes span{display:block;height:11px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
 .stripes span:first-child{background:var(--s1)}
-.stripes span:last-child{background:var(--s2);margin-left:14px}
+.stripes span:nth-child(2){background:var(--s2);margin-left:14px}
 .what{margin:20px 0 0;font-size:19px;line-height:1.45;color:var(--steel);max-width:36ch}
 .what strong{color:var(--ink);font-weight:650}
 .rating{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;text-decoration:none;color:var(--ink);font-size:16px}
@@ -340,7 +364,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 @media (prefers-reduced-motion:reduce){.topbar,.callbar,.callbar[hidden],.topbar:not([hidden]){transition:none}}
 @media (prefers-reduced-motion:no-preference){
  .door .stripes span{animation:draw .7s cubic-bezier(.2,.8,.2,1) both}
- .door .stripes span:last-child{animation-delay:.08s}
+ .door .stripes span:nth-child(2){animation-delay:.08s}
  @keyframes draw{from{transform:translateX(40%);opacity:0}to{transform:none;opacity:1}}
 }
 </style>

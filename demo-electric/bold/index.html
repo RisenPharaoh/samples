@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://risenpharaoh.github.io/samples/demo-electric/bold/">
 <meta property="og:image" content="https://risenpharaoh.github.io/samples/demo-electric/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231d3b2f'/%3E%3Cg%20transform='translate%2818.01%2012.00%29%20scale%280.3636%29'%3E%3Cpath%20fill='%23ffd25a'%20d='M36.96,0.00%20L76.96,0.00%20L40.00,44.00%20L0.00,44.00%20Z'/%3E%3Cpath%20fill='%23ffffff'%20d='M20.96,51.00%20L70.96,51.00%20L4.96,110.00%20Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231d3b2f'/%3E%3Cg%20transform='translate%2821.67%2012.00%29%20scale%280.3333%29'%3E%3Cpath%20fill='%23ffd25a'%20d='M4.00,28.00%20L4.46,25.70%20L5.76,23.76%20L7.70,22.46%20L10.00,22.00%20L52.00,22.00%20L54.30,22.46%20L56.24,23.76%20L57.54,25.70%20L58.00,28.00%20L58.00,52.00%20L44.00,72.00%20L18.00,72.00%20L4.00,52.00%20Z'/%3E%3Cpath%20fill='%23ffffff'%20d='M17.00,0.00%20L25.00,0.00%20L25.00,22.00%20L17.00,22.00%20Z%20M37.00,0.00%20L45.00,0.00%20L45.00,22.00%20L37.00,22.00%20Z%20M25.00,72.00%20L37.00,72.00%20L37.00,96.00%20L37.41,99.11%20L38.61,102.00%20L40.51,104.49%20L43.00,106.39%20L45.89,107.59%20L49.00,108.00%20L62.00,108.00%20L62.00,120.00%20L49.00,120.00%20L44.32,119.54%20L39.82,118.17%20L35.67,115.96%20L32.03,112.97%20L29.04,109.33%20L26.83,105.18%20L25.46,100.68%20L25.00,96.00%20L25.00,96.00%20Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="../../fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="../hero.webp" fetchpriority="high">
@@ -85,13 +85,38 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .sym .b{fill:var(--s2)}
 .tb-name .sym{flex:none;height:.95em}
 .home .sym{flex:none;height:.9em;margin-right:.4em}
+/* the symbol worked into the name ("symbol_style": "integrated"): a roof over it, pipes around it, a bolt into the stripes */
+.integ{position:relative}
+.frame-roof{display:block;width:100%;height:auto;overflow:visible}
+.frame-roof .a{fill:var(--s1)}
+.frame-roof .b{fill:var(--s2)}
+.in-pipes .mark{container-type:inline-size;padding:0 0 42px 44px}
+.pipes-l{position:absolute;inset:0;pointer-events:none}
+.pipes-l span{position:absolute;display:block;box-sizing:border-box;border:0 solid var(--s2);border-width:0 0 11px 11px}
+.pipes-l .o{inset:0;border-bottom-left-radius:36px}
+.pipes-l .i{inset:0 0 17px 17px;border-color:var(--s1);border-bottom-left-radius:19px}
+.in-bolt{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.in-bolt .mark{container-type:inline-size}
+.in-bolt .sym{width:1em;height:auto;margin:0 .22em -18px 0;overflow:visible}
+/* a tool standing beside the name; the lower stripe as a plug's cord; a letter of the name as a tool */
+.in-side{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.in-side .mark{container-type:inline-size}
+.in-side .sym{width:1em;height:auto;margin:0 .22em 0 0;overflow:visible}
+.in-cord+.stripes{position:relative;margin-right:0;padding-right:39.5px}
+.in-cord+.stripes span:first-child{margin-right:8px}
+.plug-end{position:absolute;right:0;top:50%;width:40.5px;height:auto;transform:translateY(-50%);overflow:visible}
+.plug-end .a{fill:var(--s1)}
+.plug-end .b{fill:var(--s2)}
+.tl{display:inline-block;overflow:visible}
+.tl .a{fill:var(--s1)}
+.tl .b{fill:var(--s2)}
 .mark .n{font-size:min(15.79vw,91px);font-size:17.55cqi}
 .mark .t{font-size:min(7.90vw,46px);font-size:8.77cqi}
-.lockup .sym{font-size:min(11.84vw,68px);font-size:13.16cqi;height:1em;margin-bottom:.3em}
+.in-side .sym{font-size:min(9.65vw,56px);font-size:10.72cqi}
 .stripes{display:grid;gap:6px;margin:18px calc(-1 * var(--pad)) 0 0}
 .stripes span{display:block;height:11px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
 .stripes span:first-child{background:var(--s1)}
-.stripes span:last-child{background:var(--s2);margin-left:14px}
+.stripes span:nth-child(2){background:var(--s2);margin-left:14px}
 .what{margin:20px 0 0;font-size:19px;line-height:1.45;color:var(--steel);max-width:36ch}
 .what strong{color:var(--ink);font-weight:650}
 .rating{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;text-decoration:none;color:var(--ink);font-size:16px}
@@ -344,7 +369,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 @media (prefers-reduced-motion:reduce){.topbar,.callbar,.callbar[hidden],.topbar:not([hidden]){transition:none}}
 @media (prefers-reduced-motion:no-preference){
  .door .stripes span{animation:draw .7s cubic-bezier(.2,.8,.2,1) both}
- .door .stripes span:last-child{animation-delay:.08s}
+ .door .stripes span:nth-child(2){animation-delay:.08s}
  @keyframes draw{from{transform:translateX(40%);opacity:0}to{transform:none;opacity:1}}
 }
 /* Bold: the yard sign a contractor puts out at a job. The name huge and condensed on the trade's
@@ -357,6 +382,11 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 .mark{font-family:"Big Shoulders Display","Big Shoulders Fallback",Impact,sans-serif;font-stretch:100%;font-weight:900;line-height:.84;color:var(--sign-ink)}
 .mark .t{font-weight:800;margin-top:.2em}
 .lockup .sym .a,.lockup .sym .b{fill:var(--sign-ink)}
+.frame-roof .a,.frame-roof .b{fill:var(--sign-ink)}
+.pipes-l span{border-color:var(--sign-ink)}
+.pipes-l{inset:24px var(--pad) 20px}
+.in-bolt .sym{margin-bottom:0}
+.tl .a,.tl .b{fill:var(--sign-ink)}
 .door .bigphone{order:1;align-self:stretch;margin:0 calc(-1 * var(--pad));padding:10px var(--pad) 14px;background:var(--ink);color:#fff;font-family:"Big Shoulders Display","Big Shoulders Fallback",Impact,sans-serif;font-stretch:100%;font-weight:900;font-size:min(14vw,68px);letter-spacing:0;line-height:1}
 .door .stripes{display:none}
 .what{order:2;margin-top:24px}
@@ -397,15 +427,16 @@ footer .stripes{display:none}
 @media (min-width:900px){
  .door{padding-top:48px}
  .lockup,.door .bigphone{margin:0;padding-left:30px;padding-right:30px}
+ .pipes-l{left:30px;right:30px}
  .door .bigphone{font-size:62px}
 }
 </style>
 </head>
 <body class="look-bold">
-<aside class="sample" aria-label="Demo notice"><p>Demo site by Bishouy: Lanternwood Electric is a made-up business, so you can see what a site like yours could look like. Want one like it? Call or text Bishouy at <a href="tel:+17173419042">(717) 341-9042</a>.</p><nav class="versions" aria-label="Design options"><span>Try a look:</span><a href="../clean/">Clean</a><a href="../">Classic</a><a href="./" aria-current="page">Bold</a></nav></aside>
+<aside class="sample" aria-label="Demo notice"><p>Demo site by Bishouy: Lanternwood Electric is a made-up business, so you can see what a site like yours could look like. Want one like it? Call or text Bishouy at <a href="tel:+17173419042">(717) 341-9042</a>.</p><nav class="versions" aria-label="Design options"><span>Try a look:</span><a href="../">Clean</a><a href="../classic/">Classic</a><a href="./" aria-current="page">Bold</a></nav></aside>
 <nav class="topbar" aria-label="Quick links" hidden>
  <div class="wrap">
-  <a class="tb-name" href="#top"><svg class="sym" viewBox="0 0 76.96 110" width="76.96" height="110" aria-hidden="true" data-symbol="bolt"><path class="a" d="M36.96,0.00 L76.96,0.00 L40.00,44.00 L0.00,44.00 Z"/><path class="b" d="M20.96,51.00 L70.96,51.00 L4.96,110.00 Z"/></svg>Lanternwood <small>Electric</small></a>
+  <a class="tb-name" href="#top"><svg class="sym" viewBox="0 0 62 120" width="62" height="120" aria-hidden="true" data-symbol="plug"><path class="a" d="M4.00,28.00 L4.46,25.70 L5.76,23.76 L7.70,22.46 L10.00,22.00 L52.00,22.00 L54.30,22.46 L56.24,23.76 L57.54,25.70 L58.00,28.00 L58.00,52.00 L44.00,72.00 L18.00,72.00 L4.00,52.00 Z"/><path class="b" d="M17.00,0.00 L25.00,0.00 L25.00,22.00 L17.00,22.00 Z M37.00,0.00 L45.00,0.00 L45.00,22.00 L37.00,22.00 Z M25.00,72.00 L37.00,72.00 L37.00,96.00 L37.41,99.11 L38.61,102.00 L40.51,104.49 L43.00,106.39 L45.89,107.59 L49.00,108.00 L62.00,108.00 L62.00,120.00 L49.00,120.00 L44.32,119.54 L39.82,118.17 L35.67,115.96 L32.03,112.97 L29.04,109.33 L26.83,105.18 L25.46,100.68 L25.00,96.00 L25.00,96.00 Z"/></svg>Lanternwood <small>Electric</small></a>
   <ul class="tb-links"><li data-keep="5"><a href="#services">Services</a></li><li data-keep="4"><a href="#prices">Prices</a></li><li data-keep="2"><a href="#about">About</a></li><li data-keep="1"><a href="#faq">Questions</a></li><li data-keep="3"><a href="#contact">Contact</a></li></ul>
   <a class="tb-phone num-tab" href="tel:+17175550193">(717) 555-0193</a>
   <a class="btn btn-go" href="tel:+17175550193"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call now</a>
@@ -414,7 +445,7 @@ footer .stripes{display:none}
 <header class="door" id="top">
  <div class="wrap">
   <div class="copy">
-   <div class="lockup"><svg class="sym" viewBox="0 0 76.96 110" width="76.96" height="110" aria-hidden="true" data-symbol="bolt"><path class="a" d="M36.96,0.00 L76.96,0.00 L40.00,44.00 L0.00,44.00 Z"/><path class="b" d="M20.96,51.00 L70.96,51.00 L4.96,110.00 Z"/></svg><h1 class="mark"><span class="n">Lanternwood</span><span class="t">Electric</span></h1></div>
+   <div class="lockup integ in-side"><svg class="sym" viewBox="0 0 62 120" width="62" height="120" aria-hidden="true" data-symbol="plug"><path class="a" d="M4.00,28.00 L4.46,25.70 L5.76,23.76 L7.70,22.46 L10.00,22.00 L52.00,22.00 L54.30,22.46 L56.24,23.76 L57.54,25.70 L58.00,28.00 L58.00,52.00 L44.00,72.00 L18.00,72.00 L4.00,52.00 Z"/><path class="b" d="M17.00,0.00 L25.00,0.00 L25.00,22.00 L17.00,22.00 Z M37.00,0.00 L45.00,0.00 L45.00,22.00 L37.00,22.00 Z M25.00,72.00 L37.00,72.00 L37.00,96.00 L37.41,99.11 L38.61,102.00 L40.51,104.49 L43.00,106.39 L45.89,107.59 L49.00,108.00 L62.00,108.00 L62.00,120.00 L49.00,120.00 L44.32,119.54 L39.82,118.17 L35.67,115.96 L32.03,112.97 L29.04,109.33 L26.83,105.18 L25.46,100.68 L25.00,96.00 L25.00,96.00 Z"/></svg><h1 class="mark"><span class="n">Lanternwood</span><span class="t">Electric</span></h1></div>
    <div class="stripes" aria-hidden="true"><span></span><span></span></div>
    <p class="what"><strong>Electricians in Mount Joy.</strong> Panels, outlets, lighting and EV chargers, done safely and up to code, with the price agreed before we start.</p>
    <a class="bigphone" href="tel:+17175550193">(717) 555-0193</a>

@@ -82,13 +82,37 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .sym .b{fill:var(--s2)}
 .tb-name .sym{flex:none;height:.95em}
 .home .sym{flex:none;height:.9em;margin-right:.4em}
+/* the symbol worked into the name ("symbol_style": "integrated"): a roof over it, pipes around it, a bolt into the stripes */
+.integ{position:relative}
+.frame-roof{display:block;width:100%;height:auto;overflow:visible}
+.frame-roof .a{fill:var(--s1)}
+.frame-roof .b{fill:var(--s2)}
+.in-pipes .mark{container-type:inline-size;padding:0 0 42px 44px}
+.pipes-l{position:absolute;inset:0;pointer-events:none}
+.pipes-l span{position:absolute;display:block;box-sizing:border-box;border:0 solid var(--s2);border-width:0 0 11px 11px}
+.pipes-l .o{inset:0;border-bottom-left-radius:36px}
+.pipes-l .i{inset:0 0 17px 17px;border-color:var(--s1);border-bottom-left-radius:19px}
+.in-bolt{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.in-bolt .mark{container-type:inline-size}
+.in-bolt .sym{width:1em;height:auto;margin:0 .22em -18px 0;overflow:visible}
+/* a tool standing beside the name; the lower stripe as a plug's cord; a letter of the name as a tool */
+.in-side{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.in-side .mark{container-type:inline-size}
+.in-side .sym{width:1em;height:auto;margin:0 .22em 0 0;overflow:visible}
+.in-cord+.stripes{position:relative;margin-right:0;padding-right:39.5px}
+.in-cord+.stripes span:first-child{margin-right:8px}
+.plug-end{position:absolute;right:0;top:50%;width:40.5px;height:auto;transform:translateY(-50%);overflow:visible}
+.plug-end .a{fill:var(--s1)}
+.plug-end .b{fill:var(--s2)}
+.tl{display:inline-block;overflow:visible}
+.tl .a{fill:var(--s1)}
+.tl .b{fill:var(--s2)}
 .mark .n{font-size:min(12.88vw,74px);font-size:14.31cqi}
 .mark .t{font-size:min(5.93vw,34px);font-size:6.59cqi}
-.lockup .sym{font-size:min(9.90vw,57px);font-size:11.00cqi;height:1em;margin-bottom:.3em}
 .stripes{display:grid;gap:6px;margin:18px calc(-1 * var(--pad)) 0 0}
 .stripes span{display:block;height:11px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
 .stripes span:first-child{background:var(--s1)}
-.stripes span:last-child{background:var(--s2);margin-left:14px}
+.stripes span:nth-child(2){background:var(--s2);margin-left:14px}
 .what{margin:20px 0 0;font-size:19px;line-height:1.45;color:var(--steel);max-width:36ch}
 .what strong{color:var(--ink);font-weight:650}
 .rating{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;text-decoration:none;color:var(--ink);font-size:16px}
@@ -341,7 +365,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 @media (prefers-reduced-motion:reduce){.topbar,.callbar,.callbar[hidden],.topbar:not([hidden]){transition:none}}
 @media (prefers-reduced-motion:no-preference){
  .door .stripes span{animation:draw .7s cubic-bezier(.2,.8,.2,1) both}
- .door .stripes span:last-child{animation-delay:.08s}
+ .door .stripes span:nth-child(2){animation-delay:.08s}
  @keyframes draw{from{transform:translateX(40%);opacity:0}to{transform:none;opacity:1}}
 }
 </style>
@@ -359,7 +383,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 <header class="door" id="top">
  <div class="wrap">
   <div class="copy">
-   <div class="lockup"><svg class="sym" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true" data-symbol="pipes"><path class="a" d="M0,100 V50 A50,50 0 0 1 50,0 H100 V16 H50 A34,34 0 0 0 16,50 V100 Z"/><path class="b" d="M25,100 V50 A25,25 0 0 1 50,25 H100 V41 H50 A9,9 0 0 0 41,50 V100 Z"/></svg><h1 class="mark"><span class="n">Fieldside</span><span class="t">Plumbing &amp; Heating</span></h1></div>
+   <div class="lockup integ in-letter"><h1 class="mark"><span class="n">Fie<span class="vh">l</span><svg class="tl" viewBox="0 0 773.0 688.0" width="0.7730em" height="0.6880em" aria-hidden="true" data-tool="elbow"><path class="a" d="M130.83,110.08 L325.11,110.08 L325.11,318.88 L328.47,352.99 L338.42,385.79 L354.57,416.02 L376.32,442.51 L402.81,464.26 L433.04,480.42 L465.84,490.37 L499.95,493.73 L616.12,493.73 L616.12,688.00 L442.21,683.46 L385.89,669.93 L332.38,647.77 L282.99,617.50 L238.95,579.89 L201.33,535.84 L171.06,486.46 L148.90,432.94 L135.38,376.62 L130.83,318.88 Z"/><path class="b" d="M95.86,0.00 L360.08,0.00 L360.08,89.44 L95.86,89.44 Z"/><path class="b" d="M636.76,458.76 L726.20,458.76 L726.20,688.00 L636.76,688.00 Z"/></svg>dside</span><span class="t">Plumbing &amp; Heating</span></h1></div>
    <div class="stripes" aria-hidden="true"><span></span><span></span></div>
    <p class="what"><strong>Plumbing and heating in Lititz.</strong> Leaks, no heat, a water heater on its way out: call and you&#x27;ll talk to a real person, with a price before any work starts.</p>
    <a class="bigphone" href="tel:+17175550168">(717) 555-0168</a>
