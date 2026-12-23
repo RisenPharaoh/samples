@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://risenpharaoh.github.io/samples/dons-electric-aa613f/bold/">
 <meta property="og:image" content="https://risenpharaoh.github.io/samples/dons-electric-aa613f/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23101d68'/%3E%3Cg%20transform='translate%2818.01%2012.00%29%20scale%280.3636%29'%3E%3Cpath%20fill='%23ffd25a'%20d='M36.96,0.00%20L76.96,0.00%20L40.00,44.00%20L0.00,44.00%20Z'/%3E%3Cpath%20fill='%23ffffff'%20d='M20.96,51.00%20L70.96,51.00%20L4.96,110.00%20Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23101d68'/%3E%3Cg%20transform='translate%2810.88%208.00%29%20scale%280.2112%29'%3E%3Cpath%20fill='%23ffffff'%20d='M0%200L0%20227.3L0.3%20227.3C25.3%20227.3%2050.3%20227.3%2075.3%20227.3C81.5%20227.3%2087.8%20227.3%2094.1%20227.3C96.1%20227.3%2098.2%20227.3%20100.3%20227.2C111.4%20226.6%20122.4%20224.2%20132.6%20219.9C140.8%20216.5%20148.6%20212%20155.7%20206.6C176.9%20190.4%20191.6%20166.1%20197.2%20140C203.5%20111.1%20199.2%2080%20184.6%2054.2C179.7%2045.7%20173.8%2037.7%20166.9%2030.7C149.5%2012.8%20125.3%201.3%20100.3%200.1C98.2%200%2096.1%200%2094.1%200C87.8%200%2081.5%200%2075.3%200C50.3%200%2025.3%200%200.3%200L0%200ZM58.7%2030.7L82.7%2030.7L82.7%2071.7L112.7%2071.7L112.7%2030.7L136.8%2030.7L136.8%2071.7L147.8%2071.7L147.8%2071.9C147.8%2082%20147.7%2092%20147.8%20102C147.8%20105.3%20147.7%20108.7%20147%20111.9C146.1%20115.8%20144.6%20119.6%20142.4%20122.9C135.7%20133%20123.5%20138.4%20111.6%20138.6L111.4%20138.6L111.4%20196.6L84.1%20196.6L84.1%20138.6L83.9%20138.6C72%20138.4%2059.8%20133%2053.1%20122.9C50.9%20119.6%2049.4%20115.8%2048.5%20111.9C47.8%20108.7%2047.7%20105.3%2047.7%20102C47.8%2092%2047.7%2082%2047.7%2072L47.7%2071.7L58.7%2071.7L58.7%2030.7Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="../../fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="../hero.webp" fetchpriority="high">
@@ -28,7 +28,7 @@
    livery stripes (hot and cold for plumbing and HVAC). That lockup is the one bold thing on the page;
    everything after it stays quiet. The other looks (looks/*.css) are added after these rules and
    override them. See DESIGN_RULES.md. */
-:root{--ink:#101d68;--ink-deep:#0c164e;--s1:#f2b100;--s1-ink:#9a6c00;--s1-light:#ffd25a;--s2:#1c2430;--s2-foot:#ffffff;--cta:#f2b100;--cta-ink:#1c2430;--cta-hover:#dba000;--focus:62% 50%;--steel:#4b5563;--line:#d8dee6;--mist:#eef2f6;--pad:clamp(20px,5vw,48px)}
+:root{--ink:#101d68;--ink-deep:#0c164e;--s1:#f2b100;--s1-ink:#8c6600;--s1-light:#f2b100;--s2:#101d68;--s2-foot:#485fe3;--cta:#f2b100;--cta-ink:#1c2430;--cta-hover:#ffbe0d;--focus:62% 50%;--steel:#4b5563;--line:#d8dee6;--mist:#eef2f6;--pad:clamp(20px,5vw,48px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:16px;scroll-padding-bottom:96px}
 .num-tab{font-variant-numeric:tabular-nums}
@@ -47,12 +47,6 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .sample{background:var(--mist);color:var(--steel);font-size:13px;line-height:1.4;padding:8px var(--pad);text-align:center}
 .sample p{margin:0 auto;max-width:31em}
 .sample a{color:var(--ink);font-weight:650;white-space:nowrap}
-/* a finished site to look at: words and a link beside a phone-sized picture of it */
-.show{display:grid;gap:28px;align-items:center}
-.show-copy p{margin:0 0 20px}
-.show-links{display:flex;flex-wrap:wrap;gap:12px}
-.show-shot{margin:0;justify-self:center;width:min(100%,300px)}
-.show-shot img{display:block;width:100%;height:auto;border:10px solid var(--ink-deep);border-radius:34px;background:var(--mist)}
 .versions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:6px}
 .versions span{margin-right:4px}
 .versions a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;text-decoration:none;font-weight:600;color:var(--ink);border:1px solid #c3ccd8;background:#fff}
@@ -78,26 +72,34 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .mark{margin:0;font-stretch:125%;font-weight:860;text-transform:uppercase;line-height:.86;letter-spacing:0;color:var(--ink)}
 .mark span{display:block;white-space:nowrap}
 .mark .t{margin-top:.14em}
-/* the trade's symbol (the livery's stripes bent into a roof, a pipe bend or a bolt), above the name and beside it
-   in the top bar */
+/* the trade's symbol with the lettering, for a business without a drawn logo (looks/drawn.css has those) */
 .sym{display:block;width:auto;overflow:visible}
 .sym .a{fill:var(--s1)}
 .sym .b{fill:var(--s2)}
 .tb-name .sym{flex:none;height:.95em}
 .home .sym{flex:none;height:.9em;margin-right:.4em}
-.mark .n{font-size:min(32.40vw,187px);font-size:36.00cqi}
-.mark .t{font-size:min(16.20vw,94px);font-size:18.00cqi}
-.lockup .sym{font-size:min(13.50vw,78px);font-size:15.00cqi;height:1em;margin-bottom:.3em}
+.integ{position:relative}
+/* the symbol beside the name */
+.in-side{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.in-side .mark{container-type:inline-size}
+.in-side .sym{width:1em;height:auto;margin:0 .22em 0 0;overflow:visible}
+/* the symbol on a disc of the business's color, the name beside it and the trade on a band */
+.in-disc{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+.in-disc .mark{container-type:inline-size}
+.in-disc .disc{display:block;width:1em;height:auto;margin-right:.1em;overflow:visible}
+.in-disc .mark .t{margin-top:.2em;padding:.22em .4em .2em;background:var(--cta);color:var(--cta-ink);clip-path:polygon(0 0,100% 0,calc(100% - .35em) 100%,0 100%)}
+@media (min-width:900px){.lockup .lg{width:391px}}
 .stripes{display:grid;gap:6px;margin:18px calc(-1 * var(--pad)) 0 0}
 .stripes span{display:block;height:11px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
 .stripes span:first-child{background:var(--s1)}
-.stripes span:last-child{background:var(--s2);margin-left:14px}
+.stripes span:nth-child(2){background:var(--s2);margin-left:14px}
 .what{margin:20px 0 0;font-size:19px;line-height:1.45;color:var(--steel);max-width:36ch}
 .what strong{color:var(--ink);font-weight:650}
 .rating{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;text-decoration:none;color:var(--ink);font-size:16px}
 .rating b{font-weight:750}
 .stars{width:100px;height:20px}
 .bigphone{display:inline-block;white-space:nowrap;margin-top:10px;padding:4px 0;font-stretch:112%;font-weight:800;font-size:clamp(34px,10vw,52px);line-height:1;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.what+.bigphone{margin-top:20px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:6px;border:2px solid transparent;font:inherit;font-weight:650;font-size:17px;line-height:1.2;text-decoration:none;cursor:pointer}
 .btn .icon{width:20px;height:20px}
@@ -250,7 +252,7 @@ dialog.cal::backdrop{background:rgba(15,23,32,.55)}
 .local{background:var(--ink);color:#fff}
 .local h2{color:#fff}
 .local p{margin:0;color:#dfe5ee;max-width:48ch}
-.towns{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600;font-size:18px}
+.towns{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;font-weight:600;font-size:18px}
 .towns a{display:inline-block;padding:10px 0}
 .addr{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:18px;font-weight:560;color:#fff;max-width:none}
 .addr .icon{width:26px;height:26px;color:var(--s1-light)}
@@ -319,7 +321,6 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
  .fix li:nth-child(2){border-top:0}
  .steps{grid-template-columns:repeat(3,1fr);gap:40px}
  .steps li{grid-template-columns:1fr}
-.show{grid-template-columns:minmax(0,1fr) 300px;gap:64px}
 .prices li{grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:baseline}
 .prices .amt{grid-column:2;grid-row:1;text-align:right}
 .prices li p:not(.amt){grid-column:1}
@@ -344,7 +345,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 @media (prefers-reduced-motion:reduce){.topbar,.callbar,.callbar[hidden],.topbar:not([hidden]){transition:none}}
 @media (prefers-reduced-motion:no-preference){
  .door .stripes span{animation:draw .7s cubic-bezier(.2,.8,.2,1) both}
- .door .stripes span:last-child{animation-delay:.08s}
+ .door .stripes span:nth-child(2){animation-delay:.08s}
  @keyframes draw{from{transform:translateX(40%);opacity:0}to{transform:none;opacity:1}}
 }
 /* Bold: the yard sign a contractor puts out at a job. The name huge and condensed on the trade's
@@ -399,13 +400,55 @@ footer .stripes{display:none}
  .lockup,.door .bigphone{margin:0;padding-left:30px;padding-right:30px}
  .door .bigphone{font-size:62px}
 }
+
+/* on a computer the sign goes across the whole page: the name on the left, the number on the right */
+@media (min-width:900px){
+ .door:not(.slim){padding-top:0;background:linear-gradient(90deg,var(--sign) 50%,var(--ink) 50%) 0 0/100% var(--sign-h,232px) no-repeat}
+ .door:not(.slim) .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:var(--sign-h,232px) auto auto 1fr auto;column-gap:56px}
+ .door:not(.slim) .copy{display:contents}
+ .door:not(.slim) .lockup{grid-column:1;grid-row:1;align-self:center;padding:0;background:none}
+ .door:not(.slim) .bigphone{grid-column:2;grid-row:1;align-self:center;justify-self:start;padding:0;background:none;font-size:clamp(60px,6vw,78px)}
+ .door:not(.slim) .what{grid-column:1;grid-row:2;margin-top:40px}
+ .door:not(.slim) .rating{grid-column:1;grid-row:3;justify-self:start}
+ .door:not(.slim) .actions{grid-column:1;grid-row:4;align-self:start;margin-bottom:44px}
+ .door:not(.slim) .photo{grid-column:2;grid-row:2 / span 3;min-height:380px;margin:40px 0 44px}
+ .door:not(.slim) .proof{grid-row:5}
+}
+
+:root{--logo-ink:#101d68;--logo-main:#101d68;--logo-accent:#f2b100;--logo-on-dark:#f2b100}
+/* A drawn logo (drawn_logo.py) at the top of a contractor's page: one picture in place of the lettering. The page keeps its
+   layout; the frame, the stripes under the name and the symbol step aside. The shapes take their colors from the place
+   they're in: the business's own on white, in brass on Classic's sign, in one color on Bold's, white in the footer. */
+.lg-all{position:absolute}
+.lg{display:block;max-width:100%;height:auto}
+.li{fill:var(--li)}
+.lm{fill:var(--lm)}
+.la{fill:var(--la)}
+.lw{fill:var(--lw)}
+.ls{fill:var(--ls)}
+:root{--li:var(--logo-ink);--lm:var(--logo-main);--la:var(--logo-accent);--lw:#fff;--ls:#eee}
+.drawn .mark{font-size:inherit;margin:0}
+.stripes{display:none}
+.tb-name.drawn{padding:0;gap:0;flex:none}
+.home.drawn{padding:0}
+footer{--li:#fff;--lm:#fff;--la:var(--logo-on-dark);--lw:var(--ink-deep);--ls:var(--ink-deep)}
+footer .mini{margin-bottom:18px}
+footer .mini .lg{margin-bottom:12px}
+.look-classic .door,.look-classic .topbar{--li:var(--brass);--lm:var(--brass);--la:#fff;--lw:var(--ink);--ls:var(--ink)}
+.look-classic footer{--li:var(--brass);--lm:var(--brass);--la:#fff}
+.look-classic .lockup.drawn{border:0;outline:0;padding:0}
+.look-classic .lockup.drawn .lg{margin:0 auto}
+.look-bold .lockup{--li:var(--sign-ink);--lm:var(--sign-ink);--la:var(--sign-ink);--lw:var(--sign);--ls:var(--sign)}
+.look-bold .topbar{--li:#fff;--lm:#fff;--la:var(--logo-on-dark);--lw:var(--ink);--ls:var(--ink)}
+@media (max-width:899px){.look-bold .slim{padding-top:18px}}
 </style>
 </head>
 <body class="look-bold">
 <aside class="sample" aria-label="Sample notice">Sample redesign of donselectricpa.com by Bishouy, not the official website.<nav class="versions" aria-label="Design options"><span>Try a look:</span><a href="../">Clean</a><a href="../classic/">Classic</a><a href="./" aria-current="page">Bold</a></nav></aside>
+<svg class="lg-all" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="logo-stack" viewBox="0 0 1000 405.1"><path class="lm" d="M57.3 0L942.7 0C974.4 0 1000 25.6 1000 57.3L1000 347.9C1000 379.5 974.4 405.1 942.7 405.1L57.3 405.1C25.6 405.1 0 379.5 0 347.9L0 57.3C0 25.6 25.6 0 57.3 0Z"/><path class="lw" d="M57.3 60.2L57.3 346.5L57.6 346.5C89.1 346.5 120.6 346.5 152.1 346.5C159.9 346.5 167.8 346.5 175.7 346.5C178.3 346.5 180.9 346.5 183.5 346.3C197.5 345.6 211.4 342.6 224.3 337.2C234.6 332.9 244.4 327.2 253.3 320.4C280.1 299.9 298.5 269.3 305.6 236.5C313.5 200.2 308.1 160.9 289.7 128.5C283.6 117.7 276.1 107.7 267.4 98.9C245.5 76.3 215.1 61.9 183.6 60.4C180.9 60.2 178.3 60.2 175.7 60.2C167.8 60.2 159.9 60.2 152.1 60.2C120.6 60.2 89.1 60.2 57.6 60.2L57.3 60.2ZM131.2 98.9L161.5 98.9L161.5 150.5L199.2 150.5L199.2 98.9L229.5 98.9L229.5 150.5L243.3 150.5L243.3 150.8C243.3 163.4 243.3 176 243.3 188.7C243.3 192.8 243.2 197.1 242.3 201.2C241.3 206.1 239.4 210.8 236.6 215C228.2 227.7 212.8 234.5 197.9 234.7L197.5 234.7L197.5 307.8L163.2 307.8L163.2 234.7L162.9 234.7C147.9 234.6 132.6 227.7 124.1 215C121.4 210.8 119.4 206.1 118.4 201.2C117.5 197.1 117.4 192.9 117.4 188.7C117.4 176.1 117.4 163.4 117.4 150.8L117.4 150.5L131.2 150.5L131.2 98.9Z"/><path class="lw" d="M420.8 232.8C402.3 232.8 386.4 229.6 373.1 223.1C359.9 216.7 349.7 206.9 342.6 193.9C335.6 180.8 332 164.5 332 145.1C332 125.4 335.6 109.1 342.6 96.1C349.7 83.2 359.9 73.4 373.1 67C386.4 60.5 402.3 57.3 420.8 57.3C439.5 57.3 455.5 60.5 468.7 67C482 73.4 492.1 83.2 499.2 96.1C506.2 109.1 509.8 125.4 509.8 145.1C509.8 164.5 506.2 180.8 499.2 193.9C492.1 206.9 482 216.7 468.7 223.1C455.5 229.6 439.5 232.8 420.8 232.8ZM420.8 198.3C428 198.3 434.2 197.2 439.7 195.1C445.1 192.9 449.6 189.8 453.3 185.7C457 181.6 459.8 176.6 461.7 170.7C463.5 164.8 464.5 158.1 464.5 150.7L464.5 139.6C464.5 132.1 463.5 125.4 461.7 119.5C459.8 113.5 457 108.5 453.3 104.4C449.6 100.3 445.1 97.2 439.7 95C434.2 92.9 428 91.8 420.8 91.8C413.7 91.8 407.4 92.9 402 95C396.6 97.2 392 100.3 388.4 104.4C384.8 108.5 382 113.5 380.2 119.5C378.4 125.4 377.5 132.1 377.5 139.6L377.5 150.7C377.5 158.1 378.4 164.8 380.2 170.7C382 176.6 384.8 181.6 388.4 185.7C392 189.8 396.6 192.9 402 195.1C407.4 197.2 413.7 198.3 420.8 198.3ZM420.8 198.3M539.6 229.9L539.6 60.2L578.8 60.2L640.5 139C641.7 140.4 643.3 142.3 645.1 144.8C647 147.2 648.8 149.7 650.7 152.2C652.5 154.7 653.9 156.8 654.7 158.3L656 158C655.9 154.4 655.8 151 655.8 147.5C655.8 144.1 655.8 141.2 655.8 139L655.8 60.2L696.9 60.2L696.9 229.9L657.9 229.9L592.5 147C590.3 144.3 588.3 141.6 586.5 138.7C584.6 136 583 133.6 581.8 131.8L580.5 132.1C580.6 134.7 580.6 137.4 580.6 140.1C580.6 142.9 580.6 145.1 580.6 147L580.6 229.9ZM539.6 229.9M738.3 130.6L730.2 96.5L730.2 60.2L766.5 60.2L766.5 96.5L757.5 130.6ZM738.3 130.6M869.4 232.8C858.7 232.8 848.7 231.9 839.3 230C829.9 228.2 821.6 225.1 814.4 220.8C807.3 216.5 801.6 210.9 797.5 203.8C793.4 196.8 791.4 188.1 791.4 177.9C791.4 177.3 791.4 176.6 791.4 175.8C791.5 175.1 791.5 174.4 791.6 173.8L834.4 173.8C834.4 174.3 834.3 174.9 834.3 175.7C834.2 176.4 834.2 177 834.2 177.6C834.2 182.8 835.6 186.9 838.2 190.1C840.9 193.3 844.7 195.7 849.7 197.1C854.7 198.5 860.5 199.2 867 199.2C870.6 199.2 873.9 199.1 877 198.7C880.2 198.4 883 197.8 885.5 197C888 196.3 890.2 195.2 892 194C893.8 192.7 895.3 191.3 896.2 189.5C897.2 187.8 897.6 185.8 897.6 183.5C897.6 179.6 896.2 176.5 893.3 174.1C890.4 171.6 886.6 169.6 881.7 167.9C876.8 166.2 871.3 164.6 865.2 163.2C859.1 161.8 852.8 160.3 846.2 158.6C839.7 156.9 833.4 154.8 827.2 152.3C821.1 149.8 815.6 146.7 810.7 142.9C805.9 139.2 802 134.4 799.1 128.7C796.2 123.1 794.8 116.2 794.8 108.2C794.8 99.2 796.7 91.5 800.4 85.1C804.2 78.6 809.5 73.3 816.2 69.2C822.9 65.1 830.6 62.1 839.3 60.2C848.1 58.2 857.3 57.3 867.3 57.3C876.9 57.3 886 58.2 894.6 60.2C903.1 62.2 910.6 65.3 917.1 69.5C923.7 73.6 928.8 78.9 932.5 85.3C936.3 91.7 938.2 99.3 938.2 108.1L938.2 111.1L895.9 111.1L895.9 109.4C895.9 105.6 894.9 102.3 892.8 99.4C890.6 96.4 887.5 94.1 883.4 92.4C879.3 90.6 874.2 89.8 868.2 89.8C862.1 89.8 857 90.4 852.8 91.6C848.5 92.7 845.3 94.4 843.1 96.6C841 98.8 839.9 101.3 839.9 104.2C839.9 107.7 841.3 110.7 844.2 113.1C847.1 115.4 850.9 117.4 855.8 119C860.7 120.6 866.2 122.1 872.3 123.5C878.4 124.9 884.8 126.4 891.3 128C897.8 129.6 904.2 131.6 910.3 134C916.4 136.4 921.9 139.4 926.8 143.1C931.7 146.9 935.5 151.4 938.4 156.8C941.3 162.3 942.7 168.9 942.7 176.6C942.7 190 939.6 200.8 933.2 209.1C926.9 217.4 918.1 223.4 907.1 227.2C896 231 883.5 232.8 869.4 232.8ZM869.4 232.8"/><path class="lw" d="M332 346.5L332 267.1L397.6 267.1L397.6 283.3L352.8 283.3L352.8 298.2L391.9 298.2L391.9 314L352.8 314L352.8 330.3L398.4 330.3L398.4 346.5ZM332 346.5M415 346.5L415 267.1L435.8 267.1L435.8 329.5L476.1 329.5L476.1 346.5ZM415 346.5M489.6 346.5L489.6 267.1L555.2 267.1L555.2 283.3L510.3 283.3L510.3 298.2L549.5 298.2L549.5 314L510.3 314L510.3 330.3L555.9 330.3L555.9 346.5ZM489.6 346.5M609.1 347.9C600.5 347.9 593.2 346.4 587.3 343.4C581.4 340.4 576.8 335.9 573.8 329.8C570.7 323.7 569.1 316.1 569.1 306.8C569.1 293.1 572.6 282.8 579.5 275.9C586.3 269.1 596.2 265.7 609.1 265.7C616.3 265.7 622.6 266.9 628.2 269.3C633.7 271.8 638 275.4 641.2 280.2C644.3 285 645.9 291 645.9 298.2L625.6 298.2C625.6 294.8 624.9 291.9 623.6 289.4C622.3 287 620.4 285.1 617.9 283.8C615.5 282.5 612.5 281.9 609.1 281.9C604.8 281.9 601.2 282.8 598.5 284.5C595.7 286.3 593.6 288.8 592.3 292.2C591 295.5 590.4 299.5 590.4 304.2L590.4 309.4C590.4 314.1 591 318.1 592.4 321.5C593.7 324.8 595.7 327.3 598.5 329.1C601.2 330.8 604.7 331.7 609 331.7C612.7 331.7 615.8 331.1 618.4 329.9C620.9 328.6 622.9 326.8 624.3 324.4C625.6 322 626.3 319.1 626.3 315.7L645.9 315.7C645.9 322.8 644.4 328.7 641.3 333.5C638.3 338.3 634 341.9 628.5 344.3C623 346.7 616.5 347.9 609.1 347.9ZM609.1 347.9M679.4 346.5L679.4 284.1L653.7 284.1L653.7 267.1L725.9 267.1L725.9 284.1L700.2 284.1L700.2 346.5ZM679.4 346.5M740 346.5L740 267.1L786.1 267.1C792 267.1 796.9 268.2 800.8 270.4C804.7 272.6 807.7 275.6 809.6 279.4C811.6 283.2 812.6 287.4 812.6 292.2C812.6 297.3 811.4 301.8 809 305.8C806.7 309.7 803.4 312.8 799.1 315L815.1 346.5L792 346.5L778.8 318.5L760.7 318.5L760.7 346.5ZM760.7 303.2L782.1 303.2C784.9 303.2 787.2 302.2 788.9 300.4C790.6 298.5 791.5 295.9 791.5 292.7C791.5 290.7 791.1 288.9 790.3 287.5C789.6 286 788.5 284.9 787.1 284C785.7 283.2 784 282.8 782.1 282.8L760.7 282.8ZM760.7 303.2M829 267.1L849.8 267.1L849.8 346.5L829 346.5ZM829 267.1M906 347.9C897.4 347.9 890.1 346.4 884.2 343.4C878.2 340.4 873.7 335.9 870.6 329.8C867.5 323.7 866 316.1 866 306.8C866 293.1 869.4 282.8 876.3 275.9C883.2 269.1 893.1 265.7 906 265.7C913.1 265.7 919.5 266.9 925 269.3C930.6 271.8 934.9 275.4 938 280.2C941.2 285 942.7 291 942.7 298.2L922.5 298.2C922.5 294.8 921.8 291.9 920.5 289.4C919.1 287 917.2 285.1 914.8 283.8C912.3 282.5 909.4 281.9 906 281.9C901.6 281.9 898.1 282.8 895.3 284.5C892.5 286.3 890.5 288.8 889.2 292.2C887.9 295.5 887.3 299.5 887.3 304.2L887.3 309.4C887.3 314.1 887.9 318.1 889.2 321.5C890.5 324.8 892.6 327.3 895.3 329.1C898.1 330.8 901.6 331.7 905.9 331.7C909.6 331.7 912.7 331.1 915.2 329.9C917.8 328.6 919.8 326.8 921.1 324.4C922.5 322 923.2 319.1 923.2 315.7L942.7 315.7C942.7 322.8 941.2 328.7 938.2 333.5C935.1 338.3 930.9 341.9 925.4 344.3C919.9 346.7 913.4 347.9 906 347.9ZM906 347.9"/></symbol><symbol id="logo-wide" viewBox="0 0 1000 188.4"><path class="lm" d="M28.7 0L971.3 0C987.2 0 1000 12.8 1000 28.7L1000 159.7C1000 175.6 987.2 188.4 971.3 188.4L28.7 188.4C12.8 188.4 0 175.6 0 159.7L0 28.7C0 12.8 12.8 0 28.7 0Z"/><path class="lw" d="M20.1 22.6L20.1 165.8L20.2 165.8C36 165.8 51.7 165.8 67.5 165.8C71.5 165.8 75.4 165.8 79.3 165.8C80.6 165.8 82 165.8 83.3 165.8C90.2 165.4 97.2 163.9 103.6 161.2C108.8 159 113.7 156.2 118.2 152.8C131.6 142.5 140.8 127.2 144.4 110.8C148.3 92.6 145.6 73 136.4 56.7C133.3 51.3 129.6 46.3 125.2 41.9C114.3 30.6 99 23.4 83.3 22.6C82 22.6 80.7 22.6 79.3 22.6C75.4 22.6 71.5 22.6 67.5 22.6C51.7 22.6 36 22.6 20.2 22.6L20.1 22.6ZM57.1 41.9L72.2 41.9L72.2 67.7L91.1 67.7L91.1 41.9L106.2 41.9L106.2 67.7L113.2 67.7L113.2 67.9C113.2 74.2 113.2 80.5 113.2 86.8C113.2 88.9 113.1 91 112.7 93.1C112.2 95.6 111.2 97.9 109.8 100C105.6 106.4 97.9 109.8 90.4 109.9L90.3 109.9L90.3 146.5L73.1 146.5L73.1 109.9L72.9 109.9C65.4 109.8 57.7 106.4 53.5 100C52.1 97.9 51.2 95.6 50.6 93.1C50.2 91.1 50.1 88.9 50.1 86.8C50.2 80.5 50.1 74.2 50.1 67.9L50.1 67.7L57.1 67.7L57.1 41.9Z"/><path class="lw" d="M235.4 168.3C219.8 168.3 206.4 165.6 195.2 160.1C183.9 154.7 175.4 146.4 169.4 135.4C163.4 124.4 160.4 110.7 160.4 94.2C160.4 77.6 163.4 63.8 169.4 52.9C175.4 41.9 183.9 33.7 195.2 28.3C206.4 22.8 219.8 20.1 235.4 20.1C251.2 20.1 264.7 22.8 275.9 28.3C287.1 33.7 295.6 41.9 301.6 52.9C307.5 63.8 310.5 77.6 310.5 94.2C310.5 110.7 307.5 124.4 301.6 135.4C295.6 146.4 287.1 154.7 275.9 160.1C264.7 165.6 251.2 168.3 235.4 168.3ZM235.4 139.2C241.5 139.2 246.7 138.2 251.3 136.4C255.9 134.6 259.8 132 262.9 128.5C266 125.1 268.3 120.8 269.9 115.8C271.5 110.8 272.3 105.2 272.3 99L272.3 89.6C272.3 83.3 271.5 77.6 269.9 72.6C268.3 67.6 266 63.3 262.9 59.9C259.8 56.4 255.9 53.8 251.3 52C246.7 50.1 241.5 49.2 235.4 49.2C229.4 49.2 224.1 50.1 219.5 52C214.9 53.8 211.1 56.4 208 59.9C205 63.3 202.6 67.6 201.1 72.6C199.6 77.6 198.8 83.3 198.8 89.6L198.8 99C198.8 105.2 199.6 110.8 201.1 115.8C202.6 120.8 205 125.1 208 128.5C211.1 132 214.9 134.6 219.5 136.4C224.1 138.2 229.4 139.2 235.4 139.2ZM235.4 139.2M335.7 165.8L335.7 22.6L368.8 22.6L421 89.1C422 90.3 423.2 91.9 424.8 94C426.4 96.1 428 98.2 429.5 100.3C431.1 102.4 432.2 104.1 432.9 105.4L434 105.1C433.9 102.1 433.9 99.2 433.9 96.3C433.9 93.4 433.9 91 433.9 89.1L433.9 22.6L468.5 22.6L468.5 165.8L435.6 165.8L380.3 95.8C378.6 93.5 376.9 91.3 375.3 88.9C373.7 86.5 372.4 84.6 371.3 83L370.3 83.2C370.4 85.5 370.4 87.7 370.4 90C370.4 92.3 370.4 94.3 370.4 95.8L370.4 165.8ZM335.7 165.8M503.5 82L496.7 53.2L496.7 22.6L527.3 22.6L527.3 53.2L519.7 82ZM503.5 82M614.2 168.3C605.2 168.3 596.7 167.5 588.8 166C580.8 164.4 573.8 161.8 567.8 158.1C561.8 154.5 557 149.8 553.5 143.8C550.1 137.9 548.3 130.6 548.3 121.9C548.3 121.4 548.4 120.8 548.4 120.2C548.4 119.5 548.5 119 548.5 118.5L584.7 118.5C584.6 118.9 584.6 119.4 584.5 120C584.5 120.7 584.5 121.2 584.5 121.7C584.5 126 585.6 129.6 587.9 132.3C590.2 135 593.4 136.9 597.6 138.1C601.8 139.3 606.7 140 612.2 140C615.2 140 618 139.8 620.7 139.5C623.3 139.2 625.7 138.7 627.8 138.1C629.9 137.4 631.7 136.6 633.3 135.5C634.9 134.5 636 133.2 636.9 131.8C637.6 130.3 638.1 128.6 638.1 126.6C638.1 123.4 636.8 120.7 634.4 118.7C632 116.6 628.7 114.9 624.6 113.5C620.5 112.1 615.8 110.7 610.6 109.6C605.5 108.3 600.1 107 594.6 105.6C589.1 104.2 583.8 102.4 578.6 100.3C573.4 98.2 568.8 95.6 564.7 92.4C560.5 89.2 557.3 85.2 554.8 80.4C552.4 75.6 551.2 69.8 551.2 63.1C551.2 55.5 552.8 49 556 43.5C559.2 38.1 563.6 33.6 569.3 30.1C574.9 26.7 581.5 24.1 588.8 22.5C596.2 20.9 604 20.1 612.4 20.1C620.6 20.1 628.3 20.9 635.5 22.6C642.6 24.3 649 26.8 654.5 30.4C660.1 33.9 664.4 38.3 667.5 43.7C670.7 49.1 672.3 55.6 672.3 63L672.3 65.5L636.6 65.5L636.6 64.1C636.6 60.9 635.7 58.1 633.9 55.6C632.1 53.1 629.5 51.2 626 49.7C622.6 48.2 618.3 47.5 613.2 47.5C608.1 47.5 603.7 48 600.1 49C596.6 50 593.9 51.4 592 53.3C590.2 55.1 589.3 57.2 589.3 59.7C589.3 62.7 590.5 65.2 592.9 67.2C595.4 69.2 598.6 70.8 602.8 72.2C606.9 73.6 611.5 74.9 616.7 76C621.9 77.2 627.2 78.4 632.7 79.8C638.2 81.2 643.6 82.9 648.7 84.9C653.9 86.9 658.5 89.5 662.7 92.6C666.8 95.7 670.1 99.6 672.5 104.1C674.9 108.7 676.1 114.3 676.1 120.9C676.1 132.2 673.5 141.3 668.1 148.3C662.7 155.3 655.4 160.4 646 163.6C636.7 166.7 626.1 168.3 614.2 168.3ZM614.2 168.3"/><path class="lw" d="M699.1 165.8L699.1 112.8L728.3 112.8L728.3 123L710.8 123L710.8 133.8L725.7 133.8L725.7 144L710.8 144L710.8 155.7L728.7 155.7L728.7 165.8ZM699.1 165.8M736.3 165.8L736.3 112.8L748 112.8L748 155.7L763.6 155.7L763.6 165.8ZM736.3 165.8M770.3 165.8L770.3 112.8L799.5 112.8L799.5 123L782 123L782 133.8L796.9 133.8L796.9 144L782 144L782 155.7L799.9 155.7L799.9 165.8ZM770.3 165.8M824.1 166.8C819.9 166.8 816.4 165.8 813.8 163.8C811.2 161.8 809.3 158.8 808.2 154.8C807 150.7 806.4 145.5 806.4 139.3C806.4 129.9 807.9 122.9 810.9 118.5C813.9 114.1 818.6 111.9 824.9 111.9C828.4 111.9 831.3 112.6 833.6 114C836 115.5 837.7 117.8 838.9 121.1C840.2 124.3 840.8 128.6 840.8 133.9L829.4 133.9C829.4 131.3 829.3 129.2 829 127.4C828.8 125.6 828.3 124.3 827.5 123.4C826.7 122.4 825.6 122 824.2 122C822.8 122 821.6 122.5 820.7 123.4C819.8 124.3 819.2 125.7 818.9 127.6C818.5 129.5 818.4 131.9 818.4 134.9L818.4 143.8C818.4 146.8 818.5 149.3 818.9 151.1C819.2 153 819.8 154.4 820.7 155.3C821.5 156.2 822.7 156.7 824.1 156.7C825.6 156.7 826.7 156.2 827.5 155.4C828.3 154.5 828.9 153.2 829.2 151.5C829.5 149.7 829.7 147.6 829.7 145L840.7 145C840.7 150.2 840.1 154.4 838.8 157.6C837.5 160.8 835.7 163.1 833.2 164.6C830.8 166 827.7 166.8 824.1 166.8ZM824.1 166.8M855.5 165.8L855.5 123L844.8 123L844.8 112.8L877.9 112.8L877.9 123L867.3 123L867.3 165.8ZM855.5 165.8M884.8 165.8L884.8 112.8L902.6 112.8C906.5 112.8 909.5 113.5 911.7 114.9C913.9 116.3 915.4 118.2 916.3 120.6C917.1 123 917.6 125.7 917.6 128.6C917.6 131.7 917.2 134.5 916.5 137C915.7 139.5 914.4 141.5 912.6 143.1L919.4 165.8L907.2 165.8L902.1 147L896.6 147L896.6 165.8ZM896.6 137.4L901 137.4C902.8 137.4 904.1 136.7 904.8 135.3C905.4 133.8 905.8 132 905.8 129.7C905.8 128.2 905.6 127 905.3 125.9C905 124.8 904.5 124 903.8 123.5C903.1 122.9 902.1 122.6 900.8 122.6L896.6 122.6ZM896.6 137.4M925.6 112.8L937.3 112.8L937.3 165.8L925.6 165.8ZM925.6 112.8M963.3 166.8C959 166.8 955.6 165.8 953 163.8C950.4 161.8 948.5 158.8 947.3 154.8C946.2 150.7 945.6 145.5 945.6 139.3C945.6 129.9 947.1 122.9 950.1 118.5C953.1 114.1 957.7 111.9 964.1 111.9C967.5 111.9 970.4 112.6 972.8 114C975.1 115.5 976.9 117.8 978.1 121.1C979.3 124.3 979.9 128.6 979.9 133.9L968.6 133.9C968.6 131.3 968.5 129.2 968.2 127.4C968 125.6 967.4 124.3 966.7 123.4C965.9 122.4 964.8 122 963.4 122C961.9 122 960.8 122.5 959.9 123.4C959 124.3 958.4 125.7 958.1 127.6C957.7 129.5 957.5 131.9 957.5 134.9L957.5 143.8C957.5 146.8 957.7 149.3 958.1 151.1C958.4 153 959 154.4 959.9 155.3C960.7 156.2 961.9 156.7 963.3 156.7C964.7 156.7 965.8 156.2 966.6 155.4C967.5 154.5 968 153.2 968.4 151.5C968.7 149.7 968.9 147.6 968.9 145L979.9 145C979.9 150.2 979.3 154.4 978 157.6C976.7 160.8 974.9 163.1 972.4 164.6C970 166 966.9 166.8 963.3 166.8ZM963.3 166.8"/></symbol></svg>
 <nav class="topbar" aria-label="Quick links" hidden>
  <div class="wrap">
-  <a class="tb-name" href="#top"><svg class="sym" viewBox="0 0 76.96 110" width="76.96" height="110" aria-hidden="true" data-symbol="bolt"><path class="a" d="M36.96,0.00 L76.96,0.00 L40.00,44.00 L0.00,44.00 Z"/><path class="b" d="M20.96,51.00 L70.96,51.00 L4.96,110.00 Z"/></svg>Don’s <small>Electric</small></a>
+  <a class="tb-name drawn" href="#top"><span class="vh"><span class="n">Don’s </span><span class="t">Electric</span></span><svg class="lg" viewBox="0 0 1000 188.4" width="258" height="49" aria-hidden="true" focusable="false" data-logo="cut-out-initial"><use href="#logo-wide"/></svg></a>
   <ul class="tb-links"><li data-keep="5"><a href="#services">Services</a></li><li data-keep="2"><a href="#about">About</a></li><li data-keep="4"><a href="#reviews">Reviews</a></li><li data-keep="1"><a href="#faq">Questions</a></li><li data-keep="3"><a href="#contact">Contact</a></li></ul>
   <a class="tb-phone num-tab" href="tel:+17176694646">(717) 669-4646</a>
   <a class="btn btn-go" href="tel:+17176694646"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call now</a>
@@ -414,23 +457,31 @@ footer .stripes{display:none}
 <header class="door" id="top">
  <div class="wrap">
   <div class="copy">
-   <div class="lockup"><svg class="sym" viewBox="0 0 76.96 110" width="76.96" height="110" aria-hidden="true" data-symbol="bolt"><path class="a" d="M36.96,0.00 L76.96,0.00 L40.00,44.00 L0.00,44.00 Z"/><path class="b" d="M20.96,51.00 L70.96,51.00 L4.96,110.00 Z"/></svg><h1 class="mark"><span class="n">Don’s</span><span class="t">Electric</span></h1></div>
+   <div class="lockup drawn"><h1 class="mark"><span class="vh"><span class="n">Don’s </span><span class="t">Electric</span></span><svg class="lg" viewBox="0 0 1000 405.1" width="333" height="135" aria-hidden="true" focusable="false" data-logo="cut-out-initial"><use href="#logo-stack"/></svg></h1></div>
    <div class="stripes" aria-hidden="true"><span></span><span></span></div>
-   <p class="what"><strong>Electrician serving Manheim since 1988.</strong> One licensed electrician from start to finish. Call or text Don about wiring, a panel upgrade or a generator.</p>
+   <p class="what"><strong>Electrician serving Manheim since 1988.</strong> Don does the work himself, in Manheim and the towns around it: wiring, panel upgrades, lighting and generator hookups.</p>
    <a class="bigphone" href="tel:+17176694646">(717) 669-4646</a>
-   <div class="actions"><a class="btn btn-go" href="tel:+17176694646"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call now</a><a class="btn btn-line" href="sms:+17176694646"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9h8"/> <path d="M8 13h6"/> <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12"/></svg>Text us</a></div>
+   <div class="actions"><a class="btn btn-go" href="tel:+17176694646"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call now</a><a class="btn btn-line" href="sms:+17176694646"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9h8"/> <path d="M8 13h6"/> <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12"/></svg>Text Don</a></div>
   </div>
   <div class="proof">
-   <ul class="trust"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Licensed and insured</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Electrical work since 1983</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>PA HIC PA018878</li></ul>
+   <ul class="trust"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Licensed and insured</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Homes and light commercial</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>PA HIC PA018878</li></ul>
   </div>
   <figure class="photo"><img src="../hero.webp" alt="An open breaker panel with neatly run wiring" width="1536" height="1024" fetchpriority="high"></figure>
  </div>
 </header>
 <main>
+<nav class="paths" aria-label="Where to start">
+ <div class="wrap">
+  <ul>
+   <li><a href="tel:+17176694646"><strong>Something stopped working?</strong><span>Call Don and tell him what&#x27;s going on.</span><span class="go"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call now</span></a></li>
+   <li><a href="sms:+17176694646"><strong>Planning a new panel or a generator?</strong><span>Text Don what you have now and what you&#x27;d like.</span><span class="go"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9h8"/> <path d="M8 13h6"/> <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12"/></svg>Text Don</span></a></li>
+  </ul>
+ </div>
+</nav>
 <section class="plain" id="services">
  <div class="wrap">
   <h2>What we do</h2>
-  <p class="lead">The jobs we get called for most.</p>
+  <p class="lead">Most of Don&#x27;s work is in homes.</p>
   <ul class="fix">
    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054"/> <path d="M4 20l3.5 -3.5"/> <path d="M15 4l-3.5 3.5"/> <path d="M20 9l-3.5 3.5"/></svg><div><h3>New wiring and rewiring</h3><p>Wiring for homes, additions and older houses.</p></div></li>
    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></svg><div><h3>Service upgrades</h3><p>Panel and service upgrades.</p></div></li>
@@ -467,7 +518,7 @@ footer .stripes{display:none}
    <h2>Local to Manheim</h2>
    <p>Don&#x27;s Electric works in Manheim and the towns around it.</p>
   </div>
-  <p class="addr"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/> <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0"/></svg><span>1196 Mastersonville Rd, Manheim, PA</span></p>
+
  </div>
 </section>
 <section class="faq" id="faq">
@@ -484,10 +535,10 @@ footer .stripes{display:none}
 <section class="contact mist" id="contact">
  <div class="wrap">
   <div class="info">
-   <h2>Request service</h2>
-   <p class="lead">Call for the fastest answer, or leave your number and say what&#x27;s going on.</p>
+   <h2>Call or text Don</h2>
+   <p class="lead">Say what you have now and what you&#x27;d like done.</p>
    <a class="bigphone" href="tel:+17176694646">(717) 669-4646</a>
-   <p>1196 Mastersonville Rd, Manheim, PA</p>
+   <p>Serving Manheim and the surrounding communities</p>
    <p><a href="sms:+17176694646">Or text (717) 669-4646</a></p>
    <p><a href="mailto:donselectricpa@gmail.com">donselectricpa@gmail.com</a></p>
   </div>
@@ -504,15 +555,14 @@ footer .stripes{display:none}
 <footer>
  <div class="wrap">
   <div class="f-name">
-   <div class="mini"><span>Don’s</span><span class="t">Electric</span><small>Manheim, Pennsylvania</small></div>
+   <div class="mini"><span class="vh"><span class="n">Don’s </span><span class="t">Electric</span></span><svg class="lg" viewBox="0 0 1000 405.1" width="192" height="78" aria-hidden="true" focusable="false" data-logo="cut-out-initial"><use href="#logo-stack"/></svg><small>Manheim, Pennsylvania</small></div>
    <div class="stripes" aria-hidden="true"><span></span><span></span></div>
   </div>
   <div class="f-reach">
    <p><a href="tel:+17176694646">(717) 669-4646</a></p>
-   <p>1196 Mastersonville Rd, Manheim, PA</p>
    <p><a href="mailto:donselectricpa@gmail.com">donselectricpa@gmail.com</a></p>
   </div>
-  <p class="fine">Sample design by Bishouy for Don&#x27;s Electric, Manheim, Pennsylvania. This page shows what a website could look like. It is not Don&#x27;s Electric's official website, which is at donselectricpa.com. The lettering and colors are a concept made for this sample. The photo is a stand-in, not Don&#x27;s Electric's work.</p>
+  <p class="fine">Sample design by Bishouy for Don&#x27;s Electric, Manheim, Pennsylvania. This page shows what a website could look like. It is not Don&#x27;s Electric's official website, which is at donselectricpa.com. The logo and colors are ideas made for this sample. Don&#x27;s Electric has a logo already, and a real site would use that one. The photo is a stand-in, not Don&#x27;s Electric's work.</p>
  </div>
 </footer>
 <aside class="callbar" aria-label="Call"><a class="btn btn-go" href="tel:+17176694646"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call</a><a class="btn btn-line" href="sms:+17176694646">Text</a></aside>

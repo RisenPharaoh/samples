@@ -44,12 +44,6 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .sample{background:var(--mist);color:var(--steel);font-size:13px;line-height:1.4;padding:8px var(--pad);text-align:center}
 .sample p{margin:0 auto;max-width:31em}
 .sample a{color:var(--ink);font-weight:650;white-space:nowrap}
-/* a finished site to look at: words and a link beside a phone-sized picture of it */
-.show{display:grid;gap:28px;align-items:center}
-.show-copy p{margin:0 0 20px}
-.show-links{display:flex;flex-wrap:wrap;gap:12px}
-.show-shot{margin:0;justify-self:center;width:min(100%,300px)}
-.show-shot img{display:block;width:100%;height:auto;border:10px solid var(--ink-deep);border-radius:34px;background:var(--mist)}
 .versions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:6px}
 .versions span{margin-right:4px}
 .versions a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;text-decoration:none;font-weight:600;color:var(--ink);border:1px solid #c3ccd8;background:#fff}
@@ -75,42 +69,72 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .mark{margin:0;font-stretch:125%;font-weight:860;text-transform:uppercase;line-height:.86;letter-spacing:0;color:var(--ink)}
 .mark span{display:block;white-space:nowrap}
 .mark .t{margin-top:.14em}
-/* the trade's symbol (the livery's stripes bent into a roof, a pipe bend or a bolt), above the name and beside it
-   in the top bar */
+/* the trade's symbol with the lettering, for a business without a drawn logo (looks/drawn.css has those) */
 .sym{display:block;width:auto;overflow:visible}
 .sym .a{fill:var(--s1)}
 .sym .b{fill:var(--s2)}
 .tb-name .sym{flex:none;height:.95em}
 .home .sym{flex:none;height:.9em;margin-right:.4em}
-/* the symbol worked into the name ("symbol_style": "integrated"): a roof over it, pipes around it, a bolt into the stripes */
 .integ{position:relative}
-.frame-roof{display:block;width:100%;height:auto;overflow:visible}
-.frame-roof .a{fill:var(--s1)}
-.frame-roof .b{fill:var(--s2)}
-.in-pipes .mark{container-type:inline-size;padding:0 0 42px 44px}
-.pipes-l{position:absolute;inset:0;pointer-events:none}
-.pipes-l span{position:absolute;display:block;box-sizing:border-box;border:0 solid var(--s2);border-width:0 0 11px 11px}
-.pipes-l .o{inset:0;border-bottom-left-radius:36px}
-.pipes-l .i{inset:0 0 17px 17px;border-color:var(--s1);border-bottom-left-radius:19px}
-.in-bolt{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
-.in-bolt .mark{container-type:inline-size}
-.in-bolt .sym{width:1em;height:auto;margin:0 .22em -18px 0;overflow:visible}
-/* a tool standing beside the name; the lower stripe as a plug's cord; a letter of the name as a tool */
+/* the symbol beside the name */
 .in-side{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
 .in-side .mark{container-type:inline-size}
 .in-side .sym{width:1em;height:auto;margin:0 .22em 0 0;overflow:visible}
-.in-cord+.stripes{position:relative;margin-right:0;padding-right:39.5px}
-.in-cord+.stripes span:first-child{margin-right:8px}
-.plug-end{position:absolute;right:0;top:50%;width:40.5px;height:auto;transform:translateY(-50%);overflow:visible}
-.plug-end .a{fill:var(--s1)}
-.plug-end .b{fill:var(--s2)}
-.tl{display:inline-block;overflow:visible}
-.tl .a{fill:var(--s1)}
-.tl .b{fill:var(--s2)}
-.lockup{max-width:371px}
-.mark .n{font-size:min(10.67vw,46px);font-size:12.41cqi}
+/* the symbol on a disc of the business's color, the name beside it and the trade on a band */
+.in-disc{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+.in-disc .mark{container-type:inline-size}
+.in-disc .disc{display:block;width:1em;height:auto;margin-right:.1em;overflow:visible}
+.in-disc .mark .t{margin-top:.2em;padding:.22em .4em .2em;background:var(--cta);color:var(--cta-ink);clip-path:polygon(0 0,100% 0,calc(100% - .35em) 100%,0 100%)}
+.lockup{max-width:409px}
+.mark .n{font-size:min(9.68vw,46px);font-size:11.26cqi}
 .mark .at{display:block}
 .mark .sep{display:none}
+.sd .ask{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;align-items:end;width:100%;max-width:560px;margin:18px auto 0;text-align:left}
+.sd .ask .dates{display:contents}
+.sd .ask .dates .f,.sd .ask .dates .btn,.sd .ask .actions{grid-column:auto;min-width:0;margin:0}
+.sd .ask .dates label,.sd .ask .dates .lab{font-size:14px;color:inherit}
+.sd .ask .dates .note{order:4;grid-column:1/-1;margin:0;color:inherit}
+.sd .ask .dates .btn{order:3;grid-column:1/-1;height:52px;min-height:52px;padding:0 8px;gap:8px;white-space:nowrap}
+.sd .ask .actions{order:2;display:flex;width:auto}
+.sd .ask .actions .btn{flex:1;min-height:52px;padding:0 14px}
+.sd .ask .actions .btn-go{display:none}
+.sd .ask .actions .more{display:none}
+.cal-soon .sd .ask,.sd .ask:has(.cal-on){grid-template-columns:minmax(0,1fr) 112px}
+.cal-soon .sd .ask .dates .btn,.sd .ask .cal-on .btn{order:0;grid-column:auto}
+.cal-soon .sd .ask .dates:not(.cal-on) .f:nth-of-type(2){display:none}
+.sd .ask .dates .pick{flex-wrap:nowrap;white-space:nowrap}
+.sd .ask .dates .pick .n{display:none}
+@media (max-width:599px){.sd .ask .dates .btn,.sd .ask .actions .btn{font-size:clamp(12px,3.4vw,14.5px);letter-spacing:.04em}}
+.sd .ask .dates .note:empty{display:none}
+.sd .ask .actions,.sd .card .ask .actions{margin:0;padding:0}
+@media (max-width:599px){.sd .ask .dates .pick{padding-top:5px;padding-bottom:5px}.sd .ask .dates .pick .d{font-size:15.5px;line-height:1.25;white-space:normal}}
+@media (max-width:389px){
+ .cal-soon .sd .ask,.sd .ask:has(.cal-on){grid-template-columns:minmax(0,1fr) 84px;gap:10px 8px}
+ .sd .ask .dates .pick{padding:6px 9px;font-size:15px}
+ .sd .ask .dates .pick .d{font-size:14.5px}
+ .sd .ask .dates select{padding:0 30px 0 12px;background-position:right 10px center}
+ .sd .ask .dates .btn,.sd .ask .actions .btn{padding:0 6px;font-size:12.5px;letter-spacing:.02em}
+ .sd .ask .dates .btn .icon,.sd .ask .actions .btn .icon{display:none}
+ .stay .callbar .btn{padding:0 12px;font-size:13px;letter-spacing:.05em}
+}
+.sd .photo{position:relative}
+.sd .photo figcaption{position:absolute;right:0;bottom:0;margin:0;padding:3px 9px;background:rgba(20,24,20,.78);color:#fff;font-size:12px;line-height:1.45}
+@media (max-width:599px){.door.sd-townhouse .photo,.door.sd-modern .photo,.door.sd-medallion .photo,.door.sd-romantic .photo{height:clamp(180px,31vh,300px)}}
+.cal calendar-range{width:max-content;max-width:100%;margin:0 auto}
+.sd-townhouse .body .ask,.sd-modern .body .ask{margin-left:0}
+.sd .copy>.ask:first-child{margin-top:0}
+.sd .ask+.what{margin-top:22px}
+@media (min-width:600px){.cal-soon .sd .ask,.sd .ask:has(.cal-on){grid-template-columns:minmax(0,1fr) 130px}.sd .ask .dates .pick .n{display:block}}
+@media (min-width:900px){.door.sd.tall>.photo{width:min(520px,100%);height:min(50vh,440px);margin:0 auto}}
+.cal .cal-who{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 6px;font-weight:600;font-size:16px}
+.cal .cal-who select{width:76px;height:44px;font:inherit;padding:0 12px;border:1.5px solid #b8a990;border-radius:6px;background:#fff;color:inherit}
+@media (max-width:899px){.stay .local .addr{margin-top:22px}}
+
+.sd.sd-quilt .lockup{position:relative;margin-top:36px;padding:38px 10px 16px;border:2px solid var(--ink);outline:1px solid var(--brass);outline-offset:-8px}
+.sd.sd-quilt .lockup .sym{position:absolute;left:50%;top:-37px;width:72px;height:72px;margin:0;padding:0 6px;box-sizing:content-box;transform:translateX(-50%);background:var(--paper)}
+.sd.sd-quilt .mark .orn{display:none}
+
+body.stay{--focus:50% 58%}
 body.stay{--ink:#394227;--ink-deep:#2b321d;--paper:#f8f3e6;--stone:#eeeadc;--mist:#eeeadc;--line:#d9d7c7;--text:#1a1e12;--steel:#5d5e52;--brass:#b5561a;--brass-ink:#a34d17;--brass-light:#d6a281;--second:#eeeadc;--on-second:#394227;--on-ink:#f8f3e6;--ink-faint:rgba(57,66,39,.16);--pick:#394227;--pick-ink:#fff;--foot:#2b321d}
 .stripes{display:grid;gap:6px;margin:18px calc(-1 * var(--pad)) 0 0}
 .stripes span{display:block;height:11px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
@@ -122,6 +146,7 @@ body.stay{--ink:#394227;--ink-deep:#2b321d;--paper:#f8f3e6;--stone:#eeeadc;--mis
 .rating b{font-weight:750}
 .stars{width:100px;height:20px}
 .bigphone{display:inline-block;white-space:nowrap;margin-top:10px;padding:4px 0;font-stretch:112%;font-weight:800;font-size:clamp(34px,10vw,52px);line-height:1;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.what+.bigphone{margin-top:20px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:6px;border:2px solid transparent;font:inherit;font-weight:650;font-size:17px;line-height:1.2;text-decoration:none;cursor:pointer}
 .btn .icon{width:20px;height:20px}
@@ -274,7 +299,7 @@ dialog.cal::backdrop{background:rgba(15,23,32,.55)}
 .local{background:var(--ink);color:#fff}
 .local h2{color:#fff}
 .local p{margin:0;color:#dfe5ee;max-width:48ch}
-.towns{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600;font-size:18px}
+.towns{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;font-weight:600;font-size:18px}
 .towns a{display:inline-block;padding:10px 0}
 .addr{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:18px;font-weight:560;color:#fff;max-width:none}
 .addr .icon{width:26px;height:26px;color:var(--s1-light)}
@@ -343,7 +368,6 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
  .fix li:nth-child(2){border-top:0}
  .steps{grid-template-columns:repeat(3,1fr);gap:40px}
  .steps li{grid-template-columns:1fr}
-.show{grid-template-columns:minmax(0,1fr) 300px;gap:64px}
 .prices li{grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:baseline}
 .prices .amt{grid-column:2;grid-row:1;text-align:right}
 .prices li p:not(.amt){grid-column:1}
@@ -516,7 +540,7 @@ footer .mini small{letter-spacing:0}
 </style>
 </head>
 <body class="look-quilt stay">
-<aside class="sample" aria-label="Sample notice">Sample redesign of speedwellforge.com by Bishouy, not the official website.<nav class="versions" aria-label="Design options"><span>Try a look:</span><a href="../heritage/">Heritage</a><a href="../">Tavern</a><a href="./" aria-current="page">Quilt</a></nav></aside>
+<aside class="sample" aria-label="Sample notice">Sample redesign of speedwellforge.com by Bishouy, not the official website.<nav class="versions" aria-label="Design options"><span>Try a look:</span><a href="../landing/">Landing</a><a href="../">Tavern</a><a href="./" aria-current="page">Quilt</a></nav></aside>
 <nav class="topbar" aria-label="Quick links" hidden>
  <div class="wrap">
   <a class="tb-name" href="#top">Speedwell Forge <small>Bed &amp; Breakfast</small></a>
@@ -526,7 +550,12 @@ footer .mini small{letter-spacing:0}
  </div>
 </nav>
 <header class="door sd sd-quilt bare" id="top">
-<div class="band"><div class="wrap"><div class="copy"><div class="lockup"><svg class="sym quilt" viewBox="0 0 100 100" aria-hidden="true"><path class="q1" d="M50 50L39.64 25.00L50.00 0.00L60.36 25.00Z"/><path class="q2" d="M50 50L60.36 25.00L85.36 14.64L75.00 39.64Z"/><path class="q1" d="M50 50L75.00 39.64L100.00 50.00L75.00 60.36Z"/><path class="q2" d="M50 50L75.00 60.36L85.36 85.36L60.36 75.00Z"/><path class="q1" d="M50 50L60.36 75.00L50.00 100.00L39.64 75.00Z"/><path class="q2" d="M50 50L39.64 75.00L14.64 85.36L25.00 60.36Z"/><path class="q1" d="M50 50L25.00 60.36L-0.00 50.00L25.00 39.64Z"/><path class="q2" d="M50 50L25.00 39.64L14.64 14.64L39.64 25.00Z"/></svg><h1 class="mark"><span class="n">Speedwell Forge</span><span class="orn" aria-hidden="true"><i></i><b></b><i></i></span><span class="t"><span class="k">Bed &amp; Breakfast</span><span class="at"> <span class="sep" aria-hidden="true">·</span> Lititz, PA</span></span></h1></div><div class="stripes" aria-hidden="true"><span></span><span></span></div><div class="actions"><a class="btn btn-go" href="https://secure.thinkreservations.com/speedwellforge/reservations" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6"/> <path d="M16 3v4"/> <path d="M8 3v4"/> <path d="M4 11h16"/> <path d="M15 19l2 2l4 -4"/></svg>Check availability</a><a class="btn btn-line" href="tel:+17176261760"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call</a></div></div></div></div>
+<div class="band"><div class="wrap"><div class="copy"><div class="lockup"><svg class="sym quilt" viewBox="0 0 100 100" aria-hidden="true"><path class="q1" d="M50 50L39.64 25.00L50.00 0.00L60.36 25.00Z"/><path class="q2" d="M50 50L60.36 25.00L85.36 14.64L75.00 39.64Z"/><path class="q1" d="M50 50L75.00 39.64L100.00 50.00L75.00 60.36Z"/><path class="q2" d="M50 50L75.00 60.36L85.36 85.36L60.36 75.00Z"/><path class="q1" d="M50 50L60.36 75.00L50.00 100.00L39.64 75.00Z"/><path class="q2" d="M50 50L39.64 75.00L14.64 85.36L25.00 60.36Z"/><path class="q1" d="M50 50L25.00 60.36L-0.00 50.00L25.00 39.64Z"/><path class="q2" d="M50 50L25.00 39.64L14.64 14.64L39.64 25.00Z"/></svg><h1 class="mark"><span class="n">Speedwell Forge</span><span class="orn" aria-hidden="true"><i></i><b></b><i></i></span><span class="t"><span class="k">Bed &amp; Breakfast</span><span class="at"> <span class="sep" aria-hidden="true">·</span> Lititz, PA</span></span></h1></div><div class="stripes" aria-hidden="true"><span></span><span></span></div><div class="ask"><script>if(window.HTMLDialogElement&&window.customElements)document.documentElement.classList.add('cal-soon')</script><form class="dates" action="https://secure.thinkreservations.com/speedwellforge/reservations" method="get" target="_blank" aria-label="Check availability">
+   <div class="f"><label for="d-in">Check in</label><input id="d-in" name="start_date" type="date" required></div>
+   <div class="f"><label for="d-out">Check out</label><input id="d-out" name="end_date" type="date" required></div>
+   <div class="f who"><label for="d-adults">Adults</label><select id="d-adults" name="number_of_adults"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+   <button class="btn btn-go btn-dates" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6"/> <path d="M16 3v4"/> <path d="M8 3v4"/> <path d="M4 11h16"/> <path d="M15 19l2 2l4 -4"/></svg>Check availability</button>
+  </form><div class="actions"><a class="btn btn-go" href="https://secure.thinkreservations.com/speedwellforge/reservations" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6"/> <path d="M16 3v4"/> <path d="M8 3v4"/> <path d="M4 11h16"/> <path d="M15 19l2 2l4 -4"/></svg>Check availability</a><a class="btn btn-line" href="tel:+17176261760"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>Call</a></div></div></div></div></div>
 <div class="wrap facts">  <div class="proof">
    <ul class="trust"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Private cottages</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Breakfast included</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Free wolf tour</li></ul>
   </div>
@@ -542,12 +571,8 @@ footer .mini small{letter-spacing:0}
    <li><h3>The Paymaster’s Office</h3><p class="bedline">King bed, air tub in the bedroom, private bath with a shower</p><p>A private cottage with a floor-to-ceiling brick gas fireplace and a view of the creek.</p></li>
    <li><h3>The Summer Kitchen</h3><p class="bedline">Queen bed, whirlpool tub in the bedroom, private bath with a shower</p><p>A private two-story cottage with a kitchenette and a gas fireplace.</p></li>
   </ul>
-  <form class="dates" action="https://secure.thinkreservations.com/speedwellforge/reservations" method="get" target="_blank" aria-label="Check availability">
-   <div class="f"><label for="d-in">Check in</label><input id="d-in" name="start_date" type="date" required></div>
-   <div class="f"><label for="d-out">Check out</label><input id="d-out" name="end_date" type="date" required></div>
-   <div class="f who"><label for="d-adults">Adults</label><select id="d-adults" name="number_of_adults"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
-   <button class="btn btn-go btn-dates" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6"/> <path d="M16 3v4"/> <path d="M8 3v4"/> <path d="M4 11h16"/> <path d="M15 19l2 2l4 -4"/></svg>Check availability</button>
-  </form>
+  <p class="book"><a class="btn btn-go" href="https://secure.thinkreservations.com/speedwellforge/reservations" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6"/> <path d="M16 3v4"/> <path d="M8 3v4"/> <path d="M4 11h16"/> <path d="M15 19l2 2l4 -4"/></svg>Check availability</a></p>
+  <p class="book-all"><a href="https://secure.thinkreservations.com/speedwellforge/reservations" target="_blank" rel="noopener">Or open the booking page</a></p>
 <script>
 (function(){var a=document.getElementById('d-in'),b=document.getElementById('d-out');if(!a||!b)return;
 function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
@@ -561,6 +586,7 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
 // The date boxes as one calendar (Cally, inlined before this): tap the dates, then pick check-in and check-out on
 // one calendar, two months side by side on wide screens and one at a time on phones. The same two dates go to the
 // booking page as before. The plain date boxes stay in the page for any browser that can't run this.
+// Most inn designs have the boxes at the top of the page (stay.py, TOP_DATES), the rest under the rooms.
 // The builder fills in the arrow and close icons where the template below asks for them.
 {
   const f = document.querySelector('form.dates');
@@ -596,12 +622,19 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
   <calendar-heading slot="heading" month="long" year="numeric"></calendar-heading>
   <div class="cal-months"><calendar-month></calendar-month><calendar-month offset="1"${wide.matches ? '' : ' hidden'}></calendar-month></div>
  </calendar-range>
+ <label class="cal-who">Adults <select></select></label>
  <div class="cal-foot"><button type="button" class="clear">Clear dates</button><button type="button" class="btn btn-go done">Done</button></div>
 </div>`;
-    f.after(dlg);
+    document.body.append(dlg);  // outside the header, so it doesn't take its colors
+    // The adults, here too, for a guest who came in by another button. The two boxes always say the same.
+    const adults = f.querySelector('#d-adults'), who = dlg.querySelector('.cal-who select');
+    who.innerHTML = adults.innerHTML;
+    who.value = adults.value;
+    who.addEventListener('change', () => { adults.value = who.value; });
+    adults.addEventListener('change', () => { who.value = adults.value; });
     // The buttons at the top, in the bar and at the foot of the screen go to the same booking page (the link under
     // the boxes): they open this calendar first, so the page opens on the guest's dates instead of on tonight.
-    const page = f.parentElement.querySelector('.book-all a');
+    const page = document.querySelector('.book-all a');
     let direct = false;  // opened from one of those buttons
     const cal = dlg.querySelector('calendar-range'), second = dlg.querySelectorAll('calendar-month')[1];
     const sum = dlg.querySelector('.cal-sum'), done = dlg.querySelector('.done'), clear = dlg.querySelector('.clear');
@@ -609,7 +642,8 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
     const show = () => {
       const s = a.value, e = b.value;
       if (s && e) {
-        pick.innerHTML = `<span class="vh">Dates: </span><span class="d">${day(s)} – ${day(e)}</span>`
+        const whole = (x) => day(x).replace(/ /g, '\u00a0');  // on a narrow phone the line breaks between the days, not in one
+        pick.innerHTML = `<span class="vh">Dates: </span><span class="d">${whole(s)} – ${whole(e)}</span>`
           + `<span class="n">${plural(nights(s, e))}</span>`;
         sum.textContent = `${plural(nights(s, e))}: check in ${day(s)}, check out ${day(e)}.`;
       } else {
@@ -661,13 +695,17 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
     });
     dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });  // a tap outside the sheet
     wide.addEventListener('change', layout);
-    // No dates yet: the button opens the calendar instead of the booking page.
-    f.querySelector('[type=submit]').addEventListener('click', (ev) => {
-      if (!a.value || !b.value) { ev.preventDefault(); open('Pick your dates first: tap the day you check in.'); }
-    });
+    // No dates yet: the button opens the calendar instead of the booking page, and See rooms there goes on to it. Caught
+    // on the way down, so it isn't counted as a booking tap yet.
+    document.addEventListener('click', (ev) => {
+      if ((a.value && b.value) || ev.target.closest('[type=submit]') !== f.querySelector('[type=submit]')) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      open('Pick your dates first: tap the day you check in.', !!page);
+    }, true);
     if (page) {  // caught on the way down, so a tap that only opens the calendar isn't counted as a booking tap
       document.addEventListener('click', (ev) => {
-        const l = ev.target.closest('.actions a, .dbook, .callbar a, .topbar a');
+        const l = ev.target.closest('.actions a, .dbook, .book a, .callbar a, .topbar a');
         if (!l || l.getAttribute('href') !== page.getAttribute('href') || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
         ev.preventDefault();
         ev.stopPropagation();
@@ -679,7 +717,6 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
   }
 }
 </script>
-  <p class="book-all"><a href="https://secure.thinkreservations.com/speedwellforge/reservations" target="_blank" rel="noopener">Or open the booking page</a></p>
  </div>
 </section>
 <section class="mist" id="services">
