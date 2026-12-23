@@ -431,6 +431,7 @@ footer .stripes span:last-child{display:none}
 .door .lockup{align-self:stretch}
 .door .actions{justify-content:center}
 .door .proof{display:grid;justify-content:center}
+.door.bare{padding-bottom:32px}
 .door .photo{margin:28px 0;border:3px solid var(--brass);aspect-ratio:3/2}
 @media (min-width:900px){
  .door .wrap{display:block}
@@ -467,6 +468,22 @@ footer .mini .lg{margin-bottom:12px}
 .look-bold .lockup{--li:var(--sign-ink);--lm:var(--sign-ink);--la:var(--sign-ink);--lw:var(--sign);--ls:var(--sign)}
 .look-bold .topbar{--li:#fff;--lm:#fff;--la:var(--logo-on-dark);--lw:var(--ink);--ls:var(--ink)}
 @media (max-width:899px){.look-bold .slim{padding-top:18px}}
+
+/* With a logo on the page (drawn_logo.py, own_logo.py) the top is centered on a phone and a tablet, on the home page and the others:
+   on the left, a small logo left half the screen beside it empty (Bishouy, Dec 23, 2026: "Shouldnt the logos be centered?"). A name in
+   lettering fills the width by itself, so it stays as it was. On a computer Clean and Bold stay on the left, beside the photo. Classic
+   always has this file: its ticks fell to the left as soon as there was an emergency line under them. */
+@media (max-width:899px){
+ .door .copy{align-items:center;text-align:center}
+ .lockup .lg,.lockup .own{margin:0 auto}
+ .door .what{margin-left:auto;margin-right:auto}
+ .look-clean .door .bigphone{display:block;width:max-content;margin-left:auto;margin-right:auto}
+ .door .actions{justify-content:center}
+ .door .proof{display:block}
+ .door .trust{width:max-content;max-width:100%;margin-left:auto;margin-right:auto}
+ .door .emerg{display:block;margin-left:auto;margin-right:auto;text-align:center;text-wrap:balance}
+ .door .emerg .icon{display:inline-block;margin:0 7px 0 0;vertical-align:-.32em}
+}
 </style>
 </head>
 <body class="look-classic">
