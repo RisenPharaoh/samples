@@ -90,7 +90,9 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .sd .ask .dates{display:contents}
 .sd .ask .dates .f,.sd .ask .dates .btn,.sd .ask .actions{grid-column:auto;min-width:0;margin:0}
 .sd .ask .dates label,.sd .ask .dates .lab{font-size:14px;color:inherit}
-.sd .ask .dates .note{order:4;grid-column:1/-1;margin:0;color:inherit}
+.stay .dates .least{grid-column:1/-1;margin:0;font-size:14.5px;line-height:1.4;color:inherit}
+.sd .ask .dates .least{order:4}
+.sd .ask .dates .note{order:5;grid-column:1/-1;margin:0;color:inherit}
 .sd .ask .dates .btn{order:3;grid-column:1/-1;height:52px;min-height:52px;padding:0 8px;gap:8px;white-space:nowrap}
 .sd .ask .actions{order:2;display:flex;width:auto}
 .sd .ask .actions .btn{flex:1;min-height:52px;padding:0 14px}
@@ -582,7 +584,8 @@ footer .mini small{text-transform:none;letter-spacing:0}
 <script>
 (function(){var a=document.getElementById('d-in'),b=document.getElementById('d-out');if(!a||!b)return;
 function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-function next(s){var d=new Date(s+'T12:00:00');d.setDate(d.getDate()+1);return iso(d)}
+var n=(a.form.getAttribute('data-nights')||'').split(',');
+function next(s){var d=new Date(s+'T12:00:00');d.setDate(d.getDate()+(+n[d.getDay()]||1));return iso(d)}
 a.min=iso(new Date());b.min=next(a.min);
 a.addEventListener('change',function(){if(!a.value)return;b.min=next(a.value);if(!b.value||b.value<b.min)b.value=b.min})})();
 </script>
@@ -601,10 +604,13 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
     const pad = (n) => String(n).padStart(2, '0');
     const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     const at = (s) => new Date(`${s}T12:00:00`);
-    const next = (s) => { const d = at(s); d.setDate(d.getDate() + 1); return iso(d); };
+    const after = (s, n) => { const d = at(s); d.setDate(d.getDate() + n); return iso(d); };
     const day = (s) => at(s).toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'});
     const nights = (s, e) => Math.round((at(e) - at(s)) / 864e5);
     const plural = (n) => `${n} night${n === 1 ? '' : 's'}`;
+    // A place's shortest stay: the form's data-nights has the least nights for an arrival on each weekday, Sunday first.
+    const least = (f.dataset.nights || '').split(',').map(Number);
+    const need = (s) => least[at(s).getDay()] || 1;
 
     // The field: one button that shows the stay, where the two date boxes were.
     const when = document.createElement('div');
@@ -676,16 +682,19 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
     };
 
     cal.addEventListener('rangestart', (ev) => {  // the day comes as midnight UTC
-      sum.textContent = `Check in ${day(ev.detail.toISOString().slice(0, 10))}. Now tap the day you check out.`;
+      const s = ev.detail.toISOString().slice(0, 10), n = need(s);
+      sum.textContent = `Check in ${day(s)}. Now tap the day you check out${n > 1 ? `, ${n} nights later or more` : ''}.`;
       done.disabled = true;
     });
     cal.addEventListener('change', () => {
       let [s, e] = cal.value.split('/');
       if (!s || !e) return;
-      if (e <= s) { e = next(s); cal.value = `${s}/${e}`; }  // a stay is at least one night
+      const n = need(s), few = nights(s, e) < n;
+      if (few) { e = after(s, n); cal.value = `${s}/${e}`; }  // a stay is at least one night, or as many as the place asks for
       a.value = s;
       b.value = e;
       show();
+      if (few && n > 1) sum.textContent = `A stay from ${day(s)} is at least ${plural(n)}, so check-out is ${day(e)}.`;
     });
     pick.addEventListener('click', () => open());
     done.addEventListener('click', () => {
@@ -742,7 +751,7 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
    <h2>The house on Main Street</h2>
    <p>The house was built shortly before 1850, and Lititz&#x27;s town doctor once saw his patients on the first floor. It has been a bed and breakfast since 1987.</p>
   </div>
-  <ul class="ticks"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>2 guest rooms, 4 suites and a Carriage House</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>Balcony, gardens and pond</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>Open year round</span></li></ul>
+  <ul class="ticks"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>2 guest rooms, 4 suites and a Carriage House</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span>Balcony, gardens and pond</span></li></ul>
  </div>
 </section>
 <section class="mist">
@@ -808,7 +817,7 @@ class wt{#e;#t=new Set;constructor(e){this.#e=e}get current(){return this.#e}set
    <p><a href="tel:+17176273363">(717) 627-3363</a></p>
    <p>62 East Main Street, Lititz, PA</p>
   </div>
-  <p class="fine">Sample design by Bishouy for The Alden House, Lititz, Pennsylvania. This page shows what a website could look like. It is not The Alden House's official website, which is at aldenhouse.com. The lettering and colors are a concept made for this sample.</p>
+  <p class="fine">Sample design by Bishouy for The Alden House, Lititz, Pennsylvania. This page shows what a website could look like. It is not The Alden House's official website, which is at aldenhouse.com. The lettering and colors are a concept made for this sample. The Alden House has a logo already, and a real site would use that one.</p>
  </div>
 </footer>
 <aside class="callbar" aria-label="Call"><a class="btn btn-go" href="https://secure.thinkreservations.com/aldenhouse/reservations" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6"/> <path d="M16 3v4"/> <path d="M8 3v4"/> <path d="M4 11h16"/> <path d="M15 19l2 2l4 -4"/></svg>Check dates</a><a class="btn btn-line" href="tel:+17176273363">Call</a></aside>
