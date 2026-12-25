@@ -23,10 +23,7 @@
 @font-face{font-family:"Bitter Fallback";src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Liberation Serif Bold"),local("LiberationSerif-Bold");font-weight:600 900;size-adjust:108.0%;ascent-override:86.6%;descent-override:24.5%;line-gap-override:0%}
 @font-face{font-family:"Ultra";src:url(../../fonts/ultra.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Ultra Fallback";src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Liberation Serif Bold"),local("LiberationSerif-Bold");font-weight:100 900;size-adjust:144.5%;ascent-override:69.8%;descent-override:19.0%;line-gap-override:0%}
-/* The Clean look: the business name set like the lettering on its work truck, with the trade's two
-   livery stripes (hot and cold for plumbing and HVAC). That lockup is the one bold thing on the page;
-   everything after it stays quiet. The other looks (looks/*.css) are added after these rules and
-   override them. See DESIGN_RULES.md. */
+
 :root{--ink:#43307a;--ink-deep:#32245c;--s1:#e08a1e;--s1-ink:#985e14;--s1-light:#e59a3d;--s2:#43307a;--s2-foot:#846ec6;--cta:#e08a1e;--cta-ink:#1c2430;--cta-hover:#e49634;--focus:32% 50%;--steel:#4b5563;--line:#d8dee6;--mist:#eef2f6;--pad:clamp(20px,5vw,48px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:16px;scroll-padding-bottom:96px}
@@ -42,7 +39,7 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 ::selection{background:var(--ink);color:#fff}
 .icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* sample notice (required on every sample) */
+
 .sample{background:var(--mist);color:var(--steel);font-size:13px;line-height:1.4;padding:8px var(--pad);text-align:center}
 .sample p{margin:0 auto;max-width:31em}
 .sample a{color:var(--ink);font-weight:650;white-space:nowrap}
@@ -51,7 +48,7 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .versions a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;text-decoration:none;font-weight:600;color:var(--ink);border:1px solid #c3ccd8;background:#fff}
 .versions a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
 
-/* desktop top bar: shows once the hero's buttons scroll away, like the phone call bar */
+
 .topbar{position:fixed;top:0;left:0;right:0;z-index:6;background:#fff;border-bottom:1px solid var(--line);transform:translateY(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
 .topbar:not([hidden]){transform:none;visibility:visible;transition:transform .25s ease,visibility 0s}
 .topbar[hidden]{display:block}
@@ -65,24 +62,24 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .tb-links + .tb-phone{margin-left:10px}
 .topbar .btn{flex:none;white-space:nowrap;min-height:46px;padding:0 18px;font-size:16px}
 
-/* the truck door */
+
 .door{padding:28px 0 0;overflow:hidden}
 .lockup{container-type:inline-size}
 .mark{margin:0;font-stretch:125%;font-weight:860;text-transform:uppercase;line-height:.86;letter-spacing:0;color:var(--ink)}
 .mark span{display:block;white-space:nowrap}
 .mark .t{margin-top:.14em}
-/* the trade's symbol with the lettering, for a business without a drawn logo (looks/drawn.css has those) */
+
 .sym{display:block;width:auto;overflow:visible}
 .sym .a{fill:var(--s1)}
 .sym .b{fill:var(--s2)}
 .tb-name .sym{flex:none;height:.95em}
 .home .sym{flex:none;height:.9em;margin-right:.4em}
 .integ{position:relative}
-/* the symbol beside the name */
+
 .in-side{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
 .in-side .mark{container-type:inline-size}
 .in-side .sym{width:1em;height:auto;margin:0 .22em 0 0;overflow:visible}
-/* the symbol on a disc of the business's color, the name beside it and the trade on a band */
+
 .in-disc{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
 .in-disc .mark{container-type:inline-size}
 .in-disc .disc{display:block;width:1em;height:auto;margin-right:.1em;overflow:visible}
@@ -117,7 +114,7 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .door .photo{margin:28px calc(-1 * var(--pad)) 0;aspect-ratio:4/3;overflow:hidden;background:var(--mist)}
 .door .photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
 
-/* quick paths right under the hero: the visitor's situation, a line on what happens, and the next step */
+
 .paths{background:var(--mist);padding:24px 0}
 .paths ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .paths a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);text-decoration:none}
@@ -127,13 +124,13 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .paths .go .icon{width:20px;height:20px;color:var(--s1-ink)}
 .paths a:hover .go{text-decoration-thickness:2px}
 
-/* service pages on client sites */
+
 .slim{padding-top:20px}
 .home{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-stretch:125%;font-weight:860;text-transform:uppercase;font-size:20px;color:var(--ink)}
 .page-title{margin:18px 0 0;font-stretch:112%;font-weight:800;font-size:clamp(32px,8vw,52px);line-height:1.05;letter-spacing:-.01em}
 .slim .stripes{margin-top:16px}
 
-/* sections */
+
 section{padding:56px 0}
 section.mist{background:var(--mist)}
 h2{margin:0 0 8px;font-stretch:112%;font-weight:780;font-size:clamp(27px,6.6vw,38px);line-height:1.1;letter-spacing:-.01em}
@@ -172,20 +169,20 @@ section.mist .panel{background:#fff}
 .specials{display:grid;gap:14px}
 .specials .panel{margin:0}
 .ends{display:block;margin-top:6px;font-size:14px;color:var(--steel)}
-/* prices: name, price and what it includes, ruled like a price sheet */
+
 .prices{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .prices li{display:grid;gap:2px;padding:18px 0;border-bottom:1px solid var(--line)}
 .prices .amt{margin:0;font-stretch:112%;font-weight:800;font-size:21px;line-height:1.25;color:var(--ink)}
 .prices p{margin:0;color:var(--steel);max-width:58ch}
 .prices-note{margin:18px 0 0;color:var(--steel);max-width:58ch}
-/* places to stay: the rooms as a ruled list, what's nearby with how far, and plain notes */
+
 .rooms .bedline{color:var(--ink);font-weight:600}
 .near small{font-weight:420;font-size:16px;color:#dfe5ee;margin-left:6px}
 .notes{margin:0;padding:0 0 0 22px;max-width:58ch;color:var(--steel)}
 .notes li{margin:0 0 10px}
 .stay .book{margin:24px 0 0}
 .stay .panel .ticks{grid-template-columns:1fr;margin-top:10px}
-/* a place to stay's area guide (how far each place is, the hosts' picks, directions) and a room's features and photo */
+
 .guide .far{margin:2px 0 0;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--s1-ink)}
 .guide .pick{margin-left:8px;padding:1px 8px;border:1px solid currentColor;border-radius:999px}
 .guide h3 a{text-decoration:underline;text-decoration-thickness:1px}
@@ -196,7 +193,7 @@ section.mist .panel{background:#fff}
 .feats{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .rooms .feats li{display:block;font-size:14px;font-weight:600;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
 .rooms li.ph img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin-bottom:8px}
-/* date boxes under the rooms: check in, check out and adults, sent to the owner's own booking page */
+
 .dates{max-width:760px;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:end;margin-top:28px}
 .dates .f{display:grid;gap:6px}
 .dates label{margin:0}
@@ -209,7 +206,7 @@ section.mist .panel{background:#fff}
 .book-all a{display:inline-block;padding:10px 0;font-weight:600}
 @media (min-width:600px){.dates .who,.dates .btn{grid-column:auto}.dates .btn{margin-top:0}}
 @media (min-width:900px){.dates{grid-template-columns:1fr 1fr 120px auto}}
-/* the same boxes as one calendar (calendar.js): a field that shows the stay, and the calendar in a dialog */
+
 .dates .f[hidden]{display:none}
 .dates .when{grid-column:1 / -1}
 .dates .lab{font-weight:600;font-size:15px}
@@ -283,7 +280,7 @@ textarea{min-height:110px;resize:vertical}
 form .btn{justify-self:start;margin-top:10px}
 .note{margin:0;min-height:1.4em;font-size:15px;color:var(--steel)}
 
-/* footer */
+
 footer{background:var(--ink-deep);color:#cdd5e1;padding:44px 0 120px;font-size:15px}
 footer .mini{font-stretch:125%;font-weight:860;text-transform:uppercase;color:#fff;font-size:24px;line-height:.95}
 footer .mini span{display:block}
@@ -296,7 +293,7 @@ footer p{margin:0 0 6px}
 footer a{display:inline-block;padding:6px 0}
 footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 
-/* call bar: phones only, once the buttons at the top have scrolled away */
+
 .callbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);transition:transform .25s ease,visibility 0s}
 .callbar[hidden]{display:flex;transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
 .callbar .btn{flex:1;min-height:54px;font-size:18px}
@@ -338,7 +335,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
  footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:24px 56px;align-items:start}
  footer .fine{margin-top:0}
 }
-/* phones: one trust line per row, since lines that only just fit side by side jump to a new row when the font loads */
+
 @media (max-width:899px){.topbar{display:none!important}.trust{flex-direction:column}}
 @media (min-width:1180px){.tb-links{display:flex}}
 @media (prefers-reduced-motion:reduce){.topbar,.callbar,.callbar[hidden],.topbar:not([hidden]){transition:none}}
@@ -347,9 +344,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
  .door .stripes span:nth-child(2){animation-delay:.08s}
  @keyframes draw{from{transform:translateX(40%);opacity:0}to{transform:none;opacity:1}}
 }
-/* Classic: a painted sign on a Main Street shop. The name in brass on the business's own dark color,
-   inside a double frame, with the year they started when the source says it. Ultra (a Clarendon-style
-   wood type) for the sign and headings, Bitter for reading. */
+
 :root{--brass:#dcae55;--brass-ink:#7a5a14;--mist:#f1f3f5}
 body{font-family:"Bitter","Bitter Fallback",Georgia,serif;font-weight:400}
 .door{background:var(--ink);color:#fff;padding-top:24px}
@@ -361,7 +356,7 @@ body{font-family:"Bitter","Bitter Fallback",Georgia,serif;font-weight:400}
 .door .stripes{display:none}
 .lockup .sym{margin-left:auto;margin-right:auto}
 .sym .a,.sym .b{fill:var(--brass)}
-/* integrated: the symbol set into the top of the frame, the frame broken around it (the inner line drawn under it) */
+
 .in-crest{outline:0}
 .in-crest::before{content:"";position:absolute;inset:5px;border:1px solid var(--brass);pointer-events:none}
 .crest{position:relative;display:block;width:max-content;margin:calc(-.5em - 27.5px) auto 10px;padding:0 .32em;background:var(--ink);line-height:0}
@@ -386,7 +381,7 @@ body{font-family:"Bitter","Bitter Fallback",Georgia,serif;font-weight:400}
 .door .photo{background:var(--ink-deep)}
 .door .proof{border-top-color:rgba(220,174,85,.45)}
 
-/* desktop top bar */
+
 .topbar{background:var(--ink);border-bottom-color:var(--ink-deep)}
 .tb-name{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;font-size:18px;color:var(--brass)}
 .tb-name small{color:#fff}
@@ -395,7 +390,7 @@ body{font-family:"Bitter","Bitter Fallback",Georgia,serif;font-weight:400}
 .topbar .btn-line:hover{background:rgba(255,255,255,.12)}
 .tb-phone{font-stretch:100%;font-weight:800}
 
-/* sections */
+
 h2{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;font-size:clamp(26px,6.4vw,36px);line-height:1.15;letter-spacing:0}
 h3{font-stretch:100%;font-weight:700}
 .fix .icon,.fix li:nth-child(odd) .icon,.ticks .icon,.paths .go .icon{color:var(--brass-ink)}
@@ -409,11 +404,11 @@ h3{font-stretch:100%;font-weight:700}
 .story p,.story .ticks,.faq details p{max-width:54ch}
 .lead{max-width:48ch}
 
-/* service pages on client sites */
+
 .home{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;color:var(--brass)}
 .page-title{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;line-height:1.12;color:#fff}
 
-/* footer */
+
 footer .mini{font-family:"Ultra","Ultra Fallback",Georgia,serif;font-weight:400;font-stretch:100%;color:var(--brass);line-height:1.05}
 footer .mini .t{color:#fff}
 footer .mini small{font-family:"Bitter","Bitter Fallback",Georgia,serif;font-weight:600;line-height:1.4}
@@ -426,7 +421,7 @@ footer .stripes span:last-child{display:none}
  .crest{margin-top:calc(-.5em - 35.5px)}
 }
 
-/* the sign hangs in the middle of the page, with everything centered under it, and the photo is a framed band below */
+
 .door .copy{display:flex;flex-direction:column;align-items:center;text-align:center}
 .door .lockup{align-self:stretch}
 .door .actions{justify-content:center}
@@ -443,9 +438,7 @@ footer .stripes span:last-child{display:none}
 }
 
 :root{--logo-ink:#43307a;--logo-main:#43307a;--logo-accent:#e08a1e;--logo-on-dark:#e08a1e}
-/* A drawn logo (drawn_logo.py) at the top of a contractor's page: one picture in place of the lettering. The page keeps its
-   layout; the frame, the stripes under the name and the symbol step aside. The shapes take their colors from the place
-   they're in: the business's own on white, in brass on Classic's sign, in one color on Bold's, white in the footer. */
+
 .lg-all{position:absolute}
 .lg{display:block;max-width:100%;height:auto}
 .li{fill:var(--li)}
@@ -469,10 +462,7 @@ footer .mini .lg{margin-bottom:12px}
 .look-bold .topbar{--li:#fff;--lm:#fff;--la:var(--logo-on-dark);--lw:var(--ink);--ls:var(--ink)}
 @media (max-width:899px){.look-bold .slim{padding-top:18px}}
 
-/* With a logo on the page (drawn_logo.py, own_logo.py) the top is centered on a phone and a tablet, on the home page and the others:
-   on the left, a small logo left half the screen beside it empty (Bishouy, Dec 23, 2026: "Shouldnt the logos be centered?"). A name in
-   lettering fills the width by itself, so it stays as it was. On a computer Clean and Bold stay on the left, beside the photo. Classic
-   always has this file: its ticks fell to the left as soon as there was an emergency line under them. */
+
 @media (max-width:899px){
  .door .copy{align-items:center;text-align:center}
  .lockup .lg,.lockup .own{margin:0 auto}

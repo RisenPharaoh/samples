@@ -21,10 +21,7 @@
 @font-face{font-family:"Archivo Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("LiberationSans");font-weight:100 599;size-adjust:98.4%;ascent-override:89.2%;descent-override:21.3%;line-gap-override:0%}
 @font-face{font-family:"Archivo Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:600 749;size-adjust:97.7%;ascent-override:89.9%;descent-override:21.5%;line-gap-override:0%}
 @font-face{font-family:"Archivo Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:750 900;size-adjust:115.5%;ascent-override:76.0%;descent-override:18.2%;line-gap-override:0%}
-/* The Clean look: the business name set like the lettering on its work truck, with the trade's two
-   livery stripes (hot and cold for plumbing and HVAC). That lockup is the one bold thing on the page;
-   everything after it stays quiet. The other looks (looks/*.css) are added after these rules and
-   override them. See DESIGN_RULES.md. */
+
 :root{--ink:#525e44;--ink-deep:#3e4633;--s1:#b8862f;--s1-ink:#855c12;--s1-light:#ecc97c;--s2:#5b6b5e;--s2-foot:#b3c2b6;--cta:#9b3d24;--cta-ink:#ffffff;--cta-hover:#822f19;--focus:50% 50%;--steel:#4b5563;--line:#d8dee6;--mist:#eef2f6;--pad:clamp(20px,5vw,48px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:16px;scroll-padding-bottom:96px}
@@ -40,7 +37,7 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 ::selection{background:var(--ink);color:#fff}
 .icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* sample notice (required on every sample) */
+
 .sample{background:var(--mist);color:var(--steel);font-size:13px;line-height:1.4;padding:8px var(--pad);text-align:center}
 .sample p{margin:0 auto;max-width:31em}
 .sample a{color:var(--ink);font-weight:650;white-space:nowrap}
@@ -49,7 +46,7 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .versions a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;text-decoration:none;font-weight:600;color:var(--ink);border:1px solid #c3ccd8;background:#fff}
 .versions a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
 
-/* desktop top bar: shows once the hero's buttons scroll away, like the phone call bar */
+
 .topbar{position:fixed;top:0;left:0;right:0;z-index:6;background:#fff;border-bottom:1px solid var(--line);transform:translateY(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
 .topbar:not([hidden]){transform:none;visibility:visible;transition:transform .25s ease,visibility 0s}
 .topbar[hidden]{display:block}
@@ -63,24 +60,24 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 .tb-links + .tb-phone{margin-left:10px}
 .topbar .btn{flex:none;white-space:nowrap;min-height:46px;padding:0 18px;font-size:16px}
 
-/* the truck door */
+
 .door{padding:28px 0 0;overflow:hidden}
 .lockup{container-type:inline-size}
 .mark{margin:0;font-stretch:125%;font-weight:860;text-transform:uppercase;line-height:.86;letter-spacing:0;color:var(--ink)}
 .mark span{display:block;white-space:nowrap}
 .mark .t{margin-top:.14em}
-/* the trade's symbol with the lettering, for a business without a drawn logo (looks/drawn.css has those) */
+
 .sym{display:block;width:auto;overflow:visible}
 .sym .a{fill:var(--s1)}
 .sym .b{fill:var(--s2)}
 .tb-name .sym{flex:none;height:.95em}
 .home .sym{flex:none;height:.9em;margin-right:.4em}
 .integ{position:relative}
-/* the symbol beside the name */
+
 .in-side{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
 .in-side .mark{container-type:inline-size}
 .in-side .sym{width:1em;height:auto;margin:0 .22em 0 0;overflow:visible}
-/* the symbol on a disc of the business's color, the name beside it and the trade on a band */
+
 .in-disc{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
 .in-disc .mark{container-type:inline-size}
 .in-disc .disc{display:block;width:1em;height:auto;margin-right:.1em;overflow:visible}
@@ -131,13 +128,7 @@ h2,h3,.what strong,.page-title,.quote{text-wrap:balance}
 @media (max-width:899px){.stay .local .addr{margin-top:22px}}
 
 body.stay{--go:#525e44;--night:#3e4633;--pale:#fbf3e2;--fs:66;--fsp:54}
-/* The nine website fronts on concepts/inn-logos-2.pdf, moved over as they were drawn (Dec 22, 2026). The sizes are the sheet's own: its
-   phone is 390 px wide and its computer page 900 px, and bigger screens grow from there. Two things differ on purpose. The small words
-   (menu, buttons) are drawn extra big on the sheet so they can be read on paper, and here they have a web page's size. And the left edge is
-   the one the rest of the page has. stay.py (front_door) builds the parts and adds this file to the nine designs that say "front"; each
-   design's own file, looks/<design>.css, sets its type. "side" and "dark": words left, photo right. "center": the same under a centered
-   name. "photo": the photo, then the words. "words": the words, then the photo. With no photo saved, a panel in the place's color holds the
-   dates where the photo goes. */
+
 .door.sd .fr{text-align:left;color:var(--ink)}
 .door.sd .fr .fhead{--hb:var(--paper);position:relative;z-index:3;background:var(--hb)}
 .door.sd .fr-dark .fhead{--hb:var(--night);color:var(--pale)}
@@ -199,8 +190,7 @@ body.stay{--go:#525e44;--night:#3e4633;--pale:#fbf3e2;--fs:66;--fsp:54}
  .door.sd .fr .frow .ftext{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px var(--pad) 30px}
  .door.sd .fr .frow .actions{flex:none;margin:0}
  .door.sd .fr>.photo{height:min(35vw,460px)}
- /* The photo first: it gives way on a low screen, so the buttons under it stay in sight. Their box reaches up over the photo, for the
-    page's slim top bar: it comes in when the buttons have gone by, not before a guest has scrolled to them. */
+
  body:has(.sample) .door.sd .fr{--banner:110px}
  .door.sd .fr-photo>.photo{height:clamp(300px,100vh - 330px - var(--banner,0px),min(35vw,460px))}
  .door.sd .fr-photo .frow .actions{margin-top:-60vh;padding-top:60vh;pointer-events:none}
@@ -240,7 +230,7 @@ body.stay{--ink:#525e44;--ink-deep:#3e4633;--paper:#f6f0e3;--stone:#eee9db;--mis
 .door .photo{margin:28px calc(-1 * var(--pad)) 0;aspect-ratio:4/3;overflow:hidden;background:var(--mist)}
 .door .photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
 
-/* quick paths right under the hero: the visitor's situation, a line on what happens, and the next step */
+
 .paths{background:var(--mist);padding:24px 0}
 .paths ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .paths a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);text-decoration:none}
@@ -250,13 +240,13 @@ body.stay{--ink:#525e44;--ink-deep:#3e4633;--paper:#f6f0e3;--stone:#eee9db;--mis
 .paths .go .icon{width:20px;height:20px;color:var(--s1-ink)}
 .paths a:hover .go{text-decoration-thickness:2px}
 
-/* service pages on client sites */
+
 .slim{padding-top:20px}
 .home{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-stretch:125%;font-weight:860;text-transform:uppercase;font-size:20px;color:var(--ink)}
 .page-title{margin:18px 0 0;font-stretch:112%;font-weight:800;font-size:clamp(32px,8vw,52px);line-height:1.05;letter-spacing:-.01em}
 .slim .stripes{margin-top:16px}
 
-/* sections */
+
 section{padding:56px 0}
 section.mist{background:var(--mist)}
 h2{margin:0 0 8px;font-stretch:112%;font-weight:780;font-size:clamp(27px,6.6vw,38px);line-height:1.1;letter-spacing:-.01em}
@@ -295,20 +285,20 @@ section.mist .panel{background:#fff}
 .specials{display:grid;gap:14px}
 .specials .panel{margin:0}
 .ends{display:block;margin-top:6px;font-size:14px;color:var(--steel)}
-/* prices: name, price and what it includes, ruled like a price sheet */
+
 .prices{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .prices li{display:grid;gap:2px;padding:18px 0;border-bottom:1px solid var(--line)}
 .prices .amt{margin:0;font-stretch:112%;font-weight:800;font-size:21px;line-height:1.25;color:var(--ink)}
 .prices p{margin:0;color:var(--steel);max-width:58ch}
 .prices-note{margin:18px 0 0;color:var(--steel);max-width:58ch}
-/* places to stay: the rooms as a ruled list, what's nearby with how far, and plain notes */
+
 .rooms .bedline{color:var(--ink);font-weight:600}
 .near small{font-weight:420;font-size:16px;color:#dfe5ee;margin-left:6px}
 .notes{margin:0;padding:0 0 0 22px;max-width:58ch;color:var(--steel)}
 .notes li{margin:0 0 10px}
 .stay .book{margin:24px 0 0}
 .stay .panel .ticks{grid-template-columns:1fr;margin-top:10px}
-/* a place to stay's area guide (how far each place is, the hosts' picks, directions) and a room's features and photo */
+
 .guide .far{margin:2px 0 0;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--s1-ink)}
 .guide .pick{margin-left:8px;padding:1px 8px;border:1px solid currentColor;border-radius:999px}
 .guide h3 a{text-decoration:underline;text-decoration-thickness:1px}
@@ -319,7 +309,7 @@ section.mist .panel{background:#fff}
 .feats{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .rooms .feats li{display:block;font-size:14px;font-weight:600;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
 .rooms li.ph img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin-bottom:8px}
-/* date boxes under the rooms: check in, check out and adults, sent to the owner's own booking page */
+
 .dates{max-width:760px;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:end;margin-top:28px}
 .dates .f{display:grid;gap:6px}
 .dates label{margin:0}
@@ -332,7 +322,7 @@ section.mist .panel{background:#fff}
 .book-all a{display:inline-block;padding:10px 0;font-weight:600}
 @media (min-width:600px){.dates .who,.dates .btn{grid-column:auto}.dates .btn{margin-top:0}}
 @media (min-width:900px){.dates{grid-template-columns:1fr 1fr 120px auto}}
-/* the same boxes as one calendar (calendar.js): a field that shows the stay, and the calendar in a dialog */
+
 .dates .f[hidden]{display:none}
 .dates .when{grid-column:1 / -1}
 .dates .lab{font-weight:600;font-size:15px}
@@ -406,7 +396,7 @@ textarea{min-height:110px;resize:vertical}
 form .btn{justify-self:start;margin-top:10px}
 .note{margin:0;min-height:1.4em;font-size:15px;color:var(--steel)}
 
-/* footer */
+
 footer{background:var(--ink-deep);color:#cdd5e1;padding:44px 0 120px;font-size:15px}
 footer .mini{font-stretch:125%;font-weight:860;text-transform:uppercase;color:#fff;font-size:24px;line-height:.95}
 footer .mini span{display:block}
@@ -419,7 +409,7 @@ footer p{margin:0 0 6px}
 footer a{display:inline-block;padding:6px 0}
 footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
 
-/* call bar: phones only, once the buttons at the top have scrolled away */
+
 .callbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);transition:transform .25s ease,visibility 0s}
 .callbar[hidden]{display:flex;transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
 .callbar .btn{flex:1;min-height:54px;font-size:18px}
@@ -461,7 +451,7 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
  footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:24px 56px;align-items:start}
  footer .fine{margin-top:0}
 }
-/* phones: one trust line per row, since lines that only just fit side by side jump to a new row when the font loads */
+
 @media (max-width:899px){.topbar{display:none!important}.trust{flex-direction:column}}
 @media (min-width:1180px){.tb-links{display:flex}}
 @media (prefers-reduced-motion:reduce){.topbar,.callbar,.callbar[hidden],.topbar:not([hidden]){transition:none}}
@@ -470,17 +460,14 @@ footer .fine{color:#a9b5c6;max-width:54ch;font-size:13px;margin-top:18px}
  .door .stripes span:nth-child(2){animation-delay:.08s}
  @keyframes draw{from{transform:translateX(40%);opacity:0}to{transform:none;opacity:1}}
 }
-/* Places to stay (the fifteen inn designs) share these rules. They come from how Lancaster County's inns and
-   boutique hotels present themselves (December 2026, skills/context/research.md): warm paper instead of white,
-   the name centered like a letterhead in the place's own color, a thin brass rule, quiet sections, and small
-   spaced capitals only for the name's second line and the buttons. Each look's file comes after this one. */
+
 :root{--paper:#fbf8f2;--stone:#f2ece2;--mist:#f2ece2;--line:#e2d8c8;--steel:#5a5148;--text:#2a241f;--brass:#a8875a;--brass-ink:#7a5f36;--brass-light:#e3c992;--pick:var(--ink);--pick-ink:#fff}
 body{background:var(--paper);color:var(--text)}
 :focus-visible{outline-color:var(--ink)}
 .sample{background:var(--stone)}
 .versions a{border-color:#d3c6b1;background:#fff}
 
-/* the top: the name as a letterhead, centered */
+
 .door{background:var(--paper);padding:34px 0 10px;text-align:center}
 .door .copy{display:flex;flex-direction:column;align-items:center}
 .lockup{width:100%}
@@ -505,14 +492,14 @@ body{background:var(--paper);color:var(--text)}
 .trust .icon,.emerg .icon{color:var(--brass-ink)}
 .door .photo{background:var(--stone)}
 
-/* desktop top bar and the phone's bottom bar */
+
 .topbar{background:var(--paper);border-bottom-color:var(--line)}
 .tb-name{font-stretch:100%;font-weight:400;text-transform:none;color:var(--ink)}
 .tb-phone{font-stretch:100%;font-weight:500;color:var(--ink)}
 .callbar{background:rgba(251,248,242,.97);border-top-color:var(--line)}
 .callbar .btn{font-size:14.5px;letter-spacing:.1em;white-space:nowrap}
 
-/* sections */
+
 section.mist{background:var(--stone)}
 h2{font-stretch:100%;font-weight:400;letter-spacing:0;color:var(--ink)}
 h3{font-stretch:100%;color:var(--text)}
@@ -527,7 +514,7 @@ h3{font-stretch:100%;color:var(--text)}
 .cal calendar-month::part(range-inner){color:var(--text)}
 .local .addr .icon{color:var(--brass-light)}
 
-/* footer */
+
 footer{background:var(--foot,var(--ink-deep))}
 footer .mini{font-stretch:100%;font-weight:400;text-transform:none;line-height:1.1}
 footer .mini .t{margin-top:.6em;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
@@ -543,9 +530,7 @@ footer .stripes span:last-child{display:none}
  .door .photo{grid-column:1;grid-row:3;margin:0 0 48px;aspect-ratio:16/7;min-height:0}
 }
 
-/* The fifteen designs' tops of the page (stay_door in stay.py): the same pieces in each design's own order,
-   placed by its file. The buttons always come inside the first phone screen, and the place's own photo starts inside
-   it, the way every local inn's site opens with a photo (December 21, 2026 research). */
+
 .door.sd{padding:0;text-align:center}
 .sd .lockup{margin-left:auto;margin-right:auto}
 .sd .band{padding:30px 0 0}
@@ -574,8 +559,7 @@ footer .stripes span:last-child{display:none}
  .sd .band .copy,.sd .body .copy{padding-bottom:18px}
  .sd .facts .proof{padding:20px 0 32px}
 }
-/* Phones: Check availability and Call side by side, trust lines lined up on their ticks, and the small names in a
-   header bar keep "Inn · Strasburg" on one line when it fits (Dec 21, 2026 audit at 390 px). */
+
 @media (max-width:599px){
  .sd .actions{gap:8px;width:100%}
  .sd .actions .btn{flex:1 1 auto;gap:7px;padding:0 11px;font-size:clamp(12.5px,3.45vw,14.5px);letter-spacing:.05em;white-space:nowrap}
@@ -586,7 +570,7 @@ footer .stripes span:last-child{display:none}
 .sd .dbar .mark .at,.sd .dbar .mark .k{display:inline}
 .sd .dbar .mark .sep{display:inline}
 
-/* Stair: no. 8 on concepts/inn-logos-2.pdf (The Old Stair): a centered name, words left, photo right. The top of the page is looks/fronts.css. */
+
 .mark .n,.tb-name,.home,footer .mini{font-family:"Libre Caslon Display","Libre Caslon Fallback",Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.05em}
 .mark .n{line-height:1.08}
 h2,.page-title,.fr .say strong,.bigphone,.tb-phone{font-family:"Libre Caslon Display","Libre Caslon Fallback",Georgia,serif;font-weight:400}
